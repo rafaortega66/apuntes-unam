@@ -352,15 +352,10 @@ ASI además tiene `examen-final.html`, hecha a mano (repaso del examen del 18 no
 **Escritorio y Descargas** (ordenados el 17 nov 2026): lo escolar va a `decimo/`; lo demás a `~/Desktop/Fuera-del-sitio/` y
 `~/Downloads/Fuera-del-sitio/` (cada una con su `LEEME.md`). En el escritorio solo quedan los repos git.
 
-## Tablero «En qué estoy trabajando» (portada, desde el 3 nov 2026)
+## Tablero «En qué estoy trabajando» — quitado (28 nov 2026)
 
-La portada (`index.html`) muestra arriba de las materias un tablero con el trabajo en curso en los
-**Projects de claude.ai** (un chat por tarea). Los datos viven en **`assets/trabajo.json`** y los pinta
-`initTrabajo()` en `assets/app.js`. Cada ítem: `materia`, `color`, `titulo`, `chat`, `chat_url`, `fecha`,
-`estado` (`en-curso` | `esperando` | `listo` | `entregado`), `resumen`, `falta` [lista] y `link` opcional.
-Para actualizarlo: leer con Claude en Chrome los chats del día (API de claude.ai,
-`/api/organizations/<org>/chat_conversations`), editar el JSON y cambiar `actualizado`. Quitar un ítem
-(u `oculto: true`) cuando se entregue. **Servicio social nunca va aquí** (sitio público).
+A petición del usuario (ya solo queda el final de SIB) se quitó el tablero de la portada: su código en
+`assets/app.js` y `assets/style.css` y los datos `assets/trabajo.json`. Está en el historial de git.
 
 ## Sección global "Pendientes" — oculta (29 sep 2026)
 
