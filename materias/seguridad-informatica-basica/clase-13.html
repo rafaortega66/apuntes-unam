@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Volver a SIB</a>
 <div class="detail-head" style="border-color:#E8735C">
@@ -19,8 +21,61 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase13.m4a</code>, 19 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase13-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase13-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c13-atacantes">Perpetradores o atacantes</a></li><li><a href="#c13-ubicacion">Internos (insiders) y externos (outsiders)</a></li><li><a href="#c13-tipos">Tipos de atacantes según su acción</a></li><li><a href="#c13-equipos">Red Team y Blue Team</a></li><li><a href="#c13-intrusion">Técnicas de intrusión y cómo mitigarlas</a></li></ol></nav>
+<details class="section-block sec lx-txt" id="c13-apuntes"><summary><span class="stitle">✍️ Mis apuntes de esta clase (.txt)</span></summary>
+<pre>Perpretadores o atacantes
 
-<details class="section-block sec" id="c13-examen" open><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
+Otros términos: ciberdelincuentes, tercera entidad maliciosa, atacanta informático, agente atacante, delincuentes informáticos.
+
+Toda aquella entidad maliciosa o sujeto que causa daño o ha causado algún tipo de daño.
+
+Tipos:
+a) Internos/insiders
+b) Externos/outsiders
+
+Atacantes 	(símbolo diferente de) 	Atques
+Sujetos								Acciones
+
+Spammer								Spam
+Spooffer							Spoofing
+Ingeniero Social					Ingeniería social
+Phisher								Phishing
+Hackers								Hacking
+Cracker								
+Hackivistas							Hacktivista
+
+------------------------
+-Técnicas de intrusión.-
+------------------------
+Definició
+Mnétodos utilizados por atacantes para acceder, modificar o dañar sistemas informáticos sin autorización. Para mitigar las técnicas de intrusión es esencial implementar una combinación de medidad preventivas, correctivas y de monitoreo.
+-------
+-Tipos-
+-------
+1.-Ataque Basados en Redes
+-Escaneo de Puertos		-Man-in-the-Middle (MITM)	-Sniffing
+-Denegación de Servicio (DoS/DDos)
+
+Algunas técnicas de mitigación: Cortafuegos (Firewalls),IDS/IPS (Sistema de Detección y Prevención de intrusos), segmentación de Red.
+
+2.-Ataques Basados en Software y Sistemas
+-Exploits de Vulnerabilidades
+-Desbordamiento de Buffer
+-Inyección SQL
+
+Algunas técnicas de mitigación: Actualizaciones y Parches, Sandboxing.
+
+3.-Ataques Basados en Ingeniería Social
+-Phishing
+-Spear Phishing
+-Pretexting
+
+Algunas técnicas de mitigación: concienciación y capacitación, autenticación multifactor (MFA).</pre>
+<p><a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase13-2026-10-13.txt" target="_blank">Abrir el archivo .txt</a></p>
+</details><!--/lx:arriba-->
+
+<details class="section-block sec" id="c13-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
 <li><strong>Agente amenazante ≠ atacante.</strong><span class="evid">Evidencia: «No confundamos con su cuadrito del contexto de la relación de seguridad que acaban de ver otra vez en el examen, donde los agentes amenazantes no es lo mismo que un atacante».</span></li>
 <li><strong>Hacker (sombreros) frente a cracker.</strong><span class="evid">Evidencia: corrigió el uso popular de «hacker» y desglosó las motivaciones de cada uno.</span></li>
@@ -30,7 +85,17 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c13-atacantes"><summary><span class="stitle">1 · Perpetradores o atacantes</span></summary>
+<details class="section-block sec" id="c13-atacantes" open><summary><span class="stitle">1 · Perpetradores o atacantes</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Perpetrador o atacante:</strong> toda entidad maliciosa o sujeto que causa o ha causado algún daño. Otros términos: ciberdelincuente, tercera entidad maliciosa, atacante informático, agente atacante, delincuente informático.</li>
+<li>Tipos: internos (insiders) y externos (outsiders).</li>
+</ul>
+<table>
+<tr><th>Atacante (sujeto) ≠</th><th>Ataque (acción)</th></tr>
+<tr><td>Spammer</td><td>Spam</td></tr><tr><td>Spoofer</td><td>Spoofing</td></tr><tr><td>Ingeniero social</td><td>Ingeniería social</td></tr><tr><td>Phisher</td><td>Phishing</td></tr><tr><td>Hacker</td><td>Hacking</td></tr><tr><td>Cracker</td><td>—</td></tr><tr><td>Hacktivista</td><td>Hacktivismo</td></tr>
+</table>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Los sujetos o entidades maliciosas que realizan o ya realizaron una actividad maliciosa o ilícita contra la organización o sus bienes. Otros nombres: ciberdelincuentes, atacantes informáticos, agentes atacantes, delincuentes informáticos.</p>
@@ -45,7 +110,7 @@
 <div class="errores"><p><strong>Error común:</strong> usar «agente amenazante» y «atacante» como sinónimos.</p></div>
 </details>
 
-<details class="section-block sec" id="c13-ubicacion"><summary><span class="stitle">2 · Internos (insiders) y externos (outsiders)</span></summary>
+<details class="section-block sec" id="c13-ubicacion" open><summary><span class="stitle">2 · Internos (insiders) y externos (outsiders)</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p><strong>Internos:</strong> atacantes dentro de la organización, junto al bien o con conocimiento íntimo del entorno. <strong>Externos:</strong> operan desde fuera del perímetro físico o lógico.</p>
@@ -60,7 +125,7 @@
 <div class="errores"><p><strong>Error común:</strong> creer que el atacante externo entra «por magia», sin información de adentro.</p></div>
 </details>
 
-<details class="section-block sec" id="c13-tipos"><summary><span class="stitle">3 · Tipos de atacantes según su acción</span></summary>
+<details class="section-block sec" id="c13-tipos" open><summary><span class="stitle">3 · Tipos de atacantes según su acción</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>La clasificación de los atacantes por la técnica o acción que realizan. El atacante es el sujeto; el ataque, la acción.</p>
@@ -78,7 +143,7 @@
 <div class="errores"><p><strong>Error común:</strong> suponer que todo hacker es malo o que todo ataque lo hace un hacker.</p></div>
 </details>
 
-<details class="section-block sec" id="c13-equipos"><summary><span class="stitle">4 · Red Team y Blue Team</span></summary>
+<details class="section-block sec" id="c13-equipos" open><summary><span class="stitle">4 · Red Team y Blue Team</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p><strong>Red Team:</strong> expertos con enfoque ofensivo, atacan los sistemas para evaluar sus defensas. <strong>Blue Team:</strong> enfoque defensivo y de recuperación.</p>
@@ -89,7 +154,19 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c13-intrusion"><summary><span class="stitle">5 · Técnicas de intrusión y cómo mitigarlas</span></summary>
+<details class="section-block sec" id="c13-intrusion" open><summary><span class="stitle">5 · Técnicas de intrusión y cómo mitigarlas</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>Técnicas de intrusión:</strong> métodos usados por atacantes para acceder, modificar o dañar sistemas informáticos sin autorización. Se mitigan combinando medidas <strong>preventivas, correctivas y de monitoreo</strong>.</p>
+<table>
+<tr><th>Tipo</th><th>Técnicas</th><th>Mitigación</th></tr>
+<tr><td>1. Basados en redes</td><td>Escaneo de puertos, Man-in-the-Middle, sniffing, DoS/DDoS</td><td>Firewalls, IDS/IPS, segmentación de red</td></tr>
+<tr><td>2. Software y sistemas</td><td>Exploits de vulnerabilidades, desbordamiento de búfer, inyección SQL</td><td>Actualizaciones y parches, sandboxing</td></tr>
+<tr><td>3. Ingeniería social</td><td>Phishing, spear phishing, pretexting</td><td>Concienciación y capacitación, MFA</td></tr>
+<tr><td>4. Malware</td><td>Troyanos, ransomware, spyware, rootkits</td><td>Antivirus/antimalware, lista blanca de aplicaciones, control de USB</td></tr>
+<tr><td>5. Físicos</td><td>Robo de dispositivos, keyloggers de hardware, inyección de hardware malicioso</td><td>Control de acceso físico, cifrado de dispositivos, bloqueo automático de sesión</td></tr>
+</table>
+<p class="lx-ojo">La presentación asigna las mitigaciones por <em>grupo</em>, no una por técnica.</p>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Las metodologías y técnicas con que los perpetradores acceden, modifican o dañan bienes sin autorización. Seguridad las estudia para prevenirlas, corregirlas y monitorearlas, no para ejecutarlas.</p>
@@ -150,7 +227,7 @@
 <li>Red Team ataca, Blue Team defiende.</li>
 <li>Redes (puertos, MITM, sniffing, DoS), software (exploits, buffer overflow, SQLi), ingeniería social (phishing, spear phishing, pretexting) y cómo mitigar cada uno.</li>
 </ul></div>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-12.html">← Clase 12</a><button type="button" data-lx="leida" data-pagina="clase-13">Marcar como estudiada</button><a href="clase-14.html">Clase 14 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

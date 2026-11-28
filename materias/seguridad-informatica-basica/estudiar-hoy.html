@@ -166,8 +166,8 @@ pre.code { white-space: pre; font-size: calc(var(--fs) * .72); line-height: 1.55
 <div class="eh">
 <header class="eh-head">
   <a class="back" href="index.html">← Seguridad Informática Básica</a>
-  <h1>Examen final de SIB: mañana</h1>
-  <p class="sub">Martes 24 nov 2026 · 9:00 · salón de siempre (A206) · individual · entra todo el curso.</p>
+  <h1>Examen final de SIB: martes</h1>
+  <p class="sub">Martes 1 dic 2026 · 9:00 · Laboratorio de Redes y Seguridad (Q208) · prepara todo el curso.</p>
   <div class="eh-count">
     <div class="box"><div class="big" id="cd">--:--</div><div class="lbl">para el examen (9:00)</div></div>
     <div class="box"><div class="big" id="fcst">0/0</div><div class="lbl">tarjetas que ya sabes</div></div>
@@ -187,7 +187,7 @@ pre.code { white-space: pre; font-size: calc(var(--fs) * .72); line-height: 1.55
 <div class="eh">
 
 <section class="panel" id="p-plan">
-  <h2 class="t">Plan: unas 2 horas esta noche y repaso mañana</h2>
+  <h2 class="t">Plan: repaso de unas 2 horas para el lunes en la noche</h2>
   <p class="lead">Bloques en orden; toca uno cuando lo termines. En cada bloque: tarjetas de ese tema (elígelo arriba) y luego el test filtrado por ese tema. Si algo no queda claro, ve a la <a href="guia-final.html">guía</a>.</p>
   <ol class="plan" id="plan">
     <li data-s="0"><span class="chk"></span><span class="h">20 min</span><span><b>Fundamentos + normas</b><span class="d">En Tarjetas elige esos temas. Lo clave: PDCA continuo (el error del examen pasado), auditorías de 3 niveles y hallazgos, TCSEC → ITSEC → CTCPEC → Common Criteria, 27001 contra 27002.</span></span></li>
@@ -234,7 +234,7 @@ pre.code { white-space: pre; font-size: calc(var(--fs) * .72); line-height: 1.55
     document.querySelectorAll('.panel').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p)});put('sib-tab',p);window.scrollTo(0,0)}
   tabs.forEach(function(t){t.onclick=function(){show(t.dataset.p)}});
   show(get('sib-tab','tarjetas'));
-  var EX=new Date('2026-11-24T09:00:00-06:00');
+  var EX=new Date('2026-12-01T09:00:00-06:00');
   function tick(){var ms=EX-new Date(),el=document.getElementById('cd');
     if(ms<=0){el.textContent='¡Ya!'}else{var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);el.textContent=h+' h '+(m<10?'0':'')+m+' min'}}
   tick(); setInterval(tick,30000);

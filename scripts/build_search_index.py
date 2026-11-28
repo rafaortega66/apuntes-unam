@@ -159,6 +159,8 @@ def main():
         for filename in sorted(os.listdir(mdir)):
             if not filename.endswith(".html"):
                 continue
+            if re.match(r"(tema-\d|por-tema|listas)\.html$", filename):
+                continue  # copias de las clases (build_sib_lector.py)
             fpath = os.path.join(mdir, filename)
             with open(fpath, encoding="utf-8") as f:
                 raw = f.read()

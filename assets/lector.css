@@ -1,0 +1,54 @@
+/* Vistas de lectura (scripts/build_sib_lector.py) */
+body.lector .wrap { max-width: 860px; }
+body.lector .detail-head { position: static; box-shadow: none; clip-path: none; }
+:root { --lx: 17px; }
+body.lector .section-block p, body.lector .section-block ul, body.lector .section-block ol,
+body.lector .section-block li, body.lector .section-block table, body.lector .qa { font-size: var(--lx); line-height: 1.7; }
+body.lector .section-block li { margin: 3px 0; }
+body.lector .section-block th { font-size: calc(var(--lx) - 4px); }
+body.lector .section-block td:last-child, body.lector .section-block th:last-child { text-align: left; }
+body.lector .section-block td { vertical-align: top; }
+body.lector details.sec > summary { font-size: calc(var(--lx) + 1px); scroll-margin-top: 110px; }
+body.lector details.sec { scroll-margin-top: 100px; }
+
+.lx-barra { position: sticky; top: 38px; z-index: 205; background: var(--paper); display: flex; flex-wrap: wrap; gap: 8px 14px;
+  justify-content: space-between; align-items: center; padding: 10px 0; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.lx-vistas { display: flex; gap: 4px; background: var(--white); border-radius: 999px; padding: 3px; }
+.lx-vistas a { color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; }
+.lx-vistas a.on { background: #E8735C; color: #14161C; }
+.lx-tools { display: flex; gap: 6px; }
+.lx-tools button, .lx-pie button { font: 600 13px 'Inter', sans-serif; color: var(--ink); background: var(--white);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+
+.lx-indice { background: var(--white); border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; font-size: 14.5px; }
+.lx-indice ol { margin: 6px 0 0; padding-left: 22px; line-height: 1.8; }
+.lx-indice a, .lx-ver a, .lx-txt a, .lx-caja a, .lx-tema li a { color: var(--indigo); }
+
+.lx-txt { background: rgba(124,156,214,.08); border-radius: 12px; padding: 0 14px; }
+.lx-txt pre { white-space: pre-wrap; overflow-wrap: anywhere; font: calc(var(--lx) - 3px)/1.6 'IBM Plex Mono', monospace; tab-size: 4;
+  background: #0E1015; color: #D7DBE6; border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+.lx-sin { color: var(--ink-soft); font-size: 14px; }
+
+.lx-caja { border-left: 4px solid #E8B45C; background: rgba(232,180,92,.09); border-radius: 0 10px 10px 0; padding: 10px 16px 12px; margin: 8px 0 18px; }
+.lx-caja-t { font-weight: 700; font-size: 13px; color: #E8B45C; margin-bottom: 4px; }
+body.lector .lx-caja p { margin: 8px 0; white-space: normal; }
+.lx-caja table { width: 100%; border-collapse: collapse; }
+.lx-ojo { color: #F0A090; font-size: calc(var(--lx) - 3px) !important; }
+.lx-formula { font: 700 calc(var(--lx) + 4px) 'IBM Plex Mono', monospace; text-align: center; }
+.lx-caja td.b { background: rgba(80,180,110,.35); }
+.lx-caja td.m { background: rgba(230,190,60,.38); }
+.lx-caja td.a { background: rgba(220,80,70,.45); }
+
+.lx-aviso { background: rgba(232,115,92,.12); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.6; }
+.lx-sub { font-family: 'Fraunces', serif; font-size: 23px; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #E8735C; scroll-margin-top: 110px; }
+.lx-fuente { flex: none; font: 400 11.5px 'IBM Plex Mono', monospace; color: var(--ink-soft); margin-left: 10px; }
+.lx-ver { font-size: 13px; margin: -2px 0 18px; text-align: right; }
+.lx-tema { margin-bottom: 18px; }
+.lx-tema ul { margin: 6px 0 0; padding-left: 22px; font-size: 14.5px; line-height: 1.8; }
+.lx-pie { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 34px 0 90px; }
+.lx-pie a { color: var(--indigo); font-weight: 600; font-size: 14px; text-decoration: none; }
+.lx-pie button.hecha { background: #45B8A8; color: #10201D; }
+a.clase-link.lx-hecha .cl-n::after, .lx-tema.lx-hecha .cl-n::after { content: ' ✓'; color: #45B8A8; }
+
+@media (max-width: 640px) { .lx-barra { position: static; } .lx-tools button { padding: 6px 9px; } .lx-fuente { display: none; } }
+@media print { .lx-barra, .lx-pie, .lx-indice { display: none; } }

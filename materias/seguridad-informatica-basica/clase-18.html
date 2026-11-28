@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Volver a SIB</a>
 <div class="detail-head" style="border-color:#E8735C">
@@ -19,8 +21,26 @@
   <p class="prof">📝 <a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase18-2026-11-05.txt" target="_blank">Apuntes de la clase: texto original (TXT)</a></p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase18-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase18-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c18-ventajas">Ventajas y desventajas de los planes de contingencia</a></li><li><a href="#c18-retro">Retroalimentación: errores al redactar políticas</a></li><li><a href="#c18-subplanes">Los tres subplanes: respaldo, emergencia y recuperación</a></li><li><a href="#c18-cinco">Metodología de cinco pasos para implementar un plan</a></li><li><a href="#c18-ejercicio">Ejercicio en parejas: incendio en casa</a></li></ol></nav>
+<details class="section-block sec lx-txt" id="c18-apuntes"><summary><span class="stitle">✍️ Mis apuntes de esta clase (.txt)</span></summary>
+<pre>Disaster Recovery Plan (DRP)
+Planes de contingencias
+Cuenta con procedimientos {preventivos, correctivos}
+Considerar 3 subplanes
 
-<details class="section-block sec" id="c18-examen" open><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
+1.El plan de respaldo
+Contempla las contramedidas preventivas antes de que se materialice una amenaza. Su finalidad es evitar dicha materialización.
+
+2.-El plan de emergencia
+Contempla las contramedidas necesarias durante la materialización de una amenaza, o inmediatamente después. Su finalidad es minimizar los efectos adversos de la amenaza.
+
+3.-El plan de recuperación
+Contempla las medidas necesarias después de materializada y controlada la amenaza. Su finalidad es restaurar el estado de las cosas tal y como se encontraban antes de la materialización de la amenaza.</pre>
+<p><a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase18-2026-11-05.txt" target="_blank">Abrir el archivo .txt</a></p>
+</details><!--/lx:arriba-->
+
+<details class="section-block sec" id="c18-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
 <li><strong>Los tres subplanes: respaldo (antes), emergencia (durante) y recuperación (después).</strong><span class="evid">Evidencia: la profesora los proyectó, los escribió, dictó sus nombres formales, resolvió dos ejercicios completos (bases de datos e incendios) y basó en ellos la actividad de la clase.</span></li>
 <li><strong>Las cinco fases para planificar e implementar un plan de contingencia.</strong><span class="evid">Evidencia: proyectó y desglosó un diagrama con las cinco etapas, desde el análisis de riesgos hasta las pruebas, el mantenimiento y la documentación.</span></li>
@@ -30,7 +50,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c18-ventajas"><summary><span class="stitle">1 · Ventajas y desventajas de los planes de contingencia</span></summary>
+<details class="section-block sec" id="c18-ventajas" open><summary><span class="stitle">1 · Ventajas y desventajas de los planes de contingencia</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Un balance entre lo que aporta un plan de contingencia (conciencia, menos caos, resiliencia) y lo que cuesta (tiempo, dinero, rigidez) y limita en la práctica.</p>
@@ -58,7 +78,7 @@
 <div class="errores"><p><strong>Errores comunes:</strong> creer que un simulacro desperdicia extintores (lo que se evalúa es el tiempo de reacción, la técnica y la condición física de quien opera); esperar meses para capacitar a los empleados nuevos en vez de hacerlo desde su ingreso.</p></div>
 </details>
 
-<details class="section-block sec" id="c18-retro"><summary><span class="stitle">2 · Retroalimentación: errores al redactar políticas</span></summary>
+<details class="section-block sec" id="c18-retro" open><summary><span class="stitle">2 · Retroalimentación: errores al redactar políticas</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Las observaciones críticas de la profesora sobre el ejercicio de políticas que se entregó, para evitar ambigüedades, sujetos omitidos y mala aplicación de los principios de seguridad.</p>
@@ -77,7 +97,16 @@
 <div class="errores"><p><strong>Errores comunes:</strong> poner etiquetas teóricas sin explicar operativamente la regla; usar «persona» o «empleado» en vez del cargo o rol con atribuciones.</p></div>
 </details>
 
-<details class="section-block sec" id="c18-subplanes"><summary><span class="stitle">3 · Los tres subplanes: respaldo, emergencia y recuperación</span></summary>
+<details class="section-block sec" id="c18-subplanes" open><summary><span class="stitle">3 · Los tres subplanes: respaldo, emergencia y recuperación</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>DRP (Disaster Recovery Plan):</strong> procedimientos preventivos y correctivos, en 3 subplanes:</p>
+<table>
+<tr><th>Subplan</th><th>Cuándo</th><th>Finalidad</th></tr>
+<tr><td>Respaldo</td><td>Contramedidas preventivas <em>antes</em> de que se materialice la amenaza</td><td><strong>Evitar</strong> la materialización</td></tr>
+<tr><td>Emergencia</td><td><em>Durante</em> la materialización o inmediatamente después</td><td><strong>Minimizar</strong> los efectos adversos</td></tr>
+<tr><td>Recuperación</td><td><em>Después</em> de materializada y controlada</td><td><strong>Restaurar</strong> todo como estaba antes</td></tr>
+</table>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>La división operativa de un plan de contingencia (también llamado protocolos de emergencia o de recuperación, y en inglés <em>Disaster Recovery Plan</em>, DRP) según el momento del siniestro: <strong>antes (Plan de Respaldo)</strong>, <strong>durante (Plan de Emergencia)</strong> y <strong>después (Plan de Recuperación)</strong>.</p>
@@ -97,7 +126,7 @@
 <div class="errores"><p><strong>Errores comunes:</strong> querer hacer el respaldo o contratar el seguro mientras el servidor se borra o el edificio se quema; intentar restaurar la base de datos mientras el ataque sigue en curso.</p></div>
 </details>
 
-<details class="section-block sec" id="c18-cinco"><summary><span class="stitle">4 · Metodología de cinco pasos para implementar un plan</span></summary>
+<details class="section-block sec" id="c18-cinco" open><summary><span class="stitle">4 · Metodología de cinco pasos para implementar un plan</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Un proceso estructurado e iterativo para formular, diseñar, documentar, probar y mantener un plan de contingencia.</p>
@@ -118,7 +147,7 @@
 <div class="errores"><p><strong>Errores comunes:</strong> delegar la redacción a una empresa externa o a un área ajena (mandar a finanzas a hacer el plan del centro de cómputo), que desconoce la operación real; desechar planes previos completos solo porque los hizo una administración anterior.</p></div>
 </details>
 
-<details class="section-block sec" id="c18-ejercicio"><summary><span class="stitle">5 · Ejercicio en parejas: incendio en casa</span></summary>
+<details class="section-block sec" id="c18-ejercicio" open><summary><span class="stitle">5 · Ejercicio en parejas: incendio en casa</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Un ejercicio de aula en el que cada pareja redactó 15 procedimientos (5 de respaldo, 5 de emergencia y 5 de recuperación) para un incendio en el hogar.</p>
@@ -175,7 +204,7 @@
 <li>Redacción: siempre el cargo o rol, sin principios como título, sin olvidar a las figuras externas.</li>
 <li>Ventajas: menos caos, cultura de reporte, resiliencia. Desventajas: rigidez, costo, falsa seguridad y desactualización.</li>
 </ul></div>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-17.html">← Clase 17</a><button type="button" data-lx="leida" data-pagina="clase-18">Marcar como estudiada</button><a href="clase-19.html">Clase 19 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

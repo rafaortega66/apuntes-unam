@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 07</h2>
@@ -18,7 +20,39 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase7.m4a</code>, verificado contra el cuaderno del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase07-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase07-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c7-actividad">Actividad práctica individual: identificación de activos y amenazas en hoja carta</a></li><li><a href="#c7-vulnerabilidad">Concepto formal de vulnerabilidad y su distinción con la amenaza</a></li><li><a href="#c7-organizacional">Análisis organizacional, perfiles de comportamiento y exceso de confianza</a></li><li><a href="#c7-clasificaciones">Las seis clasificaciones de vulnerabilidades y la &quot;pregunta de carencia&quot;</a></li></ol></nav>
+<details class="section-block sec lx-txt" id="c7-apuntes"><summary><span class="stitle">✍️ Mis apuntes de esta clase (.txt)</span></summary>
+<pre>Apuntes sib 22/09/26
 
+Vulnerabilidades
+
+Identificar las vulnerabilidades
+-¿De qué se quiere proteger? (pregunta2)
+-El nivel de riesgo se determina analizando la relación entre las amenazas y las vulnerabilidades.
+-Un riesgo existe cuando una amenaza tiene una vulnerabilidad correspondiente, aunque hay áreas de alta vulnerabilidad que no tienen consecuencia si no presenta amenazas. 
+
+
+Definiciones 
+
+Vulnerabilidad:
+-Debilidad en los procedimientos de seguridad, diseño, implementación o control interno que podría ser explotada (accidental o intencionalmente) y que resulta en una brecha de seguridad o una violación de la política de seguridad de sistemas. 
+-Punto débil de cualquier bien
+-Talón de aquiles
+
+
+Tipo de vulnerabilidades
+
+Debilidades o aspectos atacables en un sistema, -&gt; Humana, Red, Natural, Hardware, Software, Física
+
+
+¿Como identificar vulnerabilidades?
+-¿Qué hizo/hace falta?
+-¿Qué no se ha hecho/implementado/considerado?
+-¿Qué es lo que no se tiene?
+-¿Qué es lo que se ha omitida/se omitió?</pre>
+<p><a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase07-2026-09-22.txt" target="_blank">Abrir el archivo .txt</a></p>
+</details><!--/lx:arriba-->
 
 <details class="section-block sec" id="c7-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
@@ -31,7 +65,7 @@
 
 <div class="section-block nota" style="border-left:3px solid #E8735C"><p style="margin:0"><strong>📋 Nota:</strong> esta sesión fue mayormente práctica. Primero se terminó la actividad individual de identificación de amenazas asignada en la <a href="clase-06.html">Clase 06</a>, y después se dio la teoría nueva de vulnerabilidades.</p></div>
 
-<details class="section-block sec" id="c7-actividad"><summary><span class="stitle">Actividad práctica individual: identificación de activos y amenazas en hoja carta</span></summary>
+<details class="section-block sec" id="c7-actividad" open><summary><span class="stitle">Actividad práctica individual: identificación de activos y amenazas en hoja carta</span></summary>
 <p>La sesión comenzó dando tiempo a los alumnos para terminar la dinámica práctica individual que se había dejado en la sesión anterior. En el <strong>frente</strong> de una hoja tamaño carta, alrededor de la fotografía individual de cada quien, se escribieron todas las situaciones adversas o amenazas que le podrían ocurrir a la propia persona o en sus rutinas cotidianas y deportivas (por ejemplo, imprevistos con mascotas: que un perro chihuahuense muerda, o que se le peguen pulgas al pasearlo y el alumno amanezca picado). En el <strong>reverso</strong>, alrededor de una foto de la fachada de la vivienda (sin número exterior ni dirección visible, por privacidad), se anotaron todos los eventos dañinos que le podrían suceder a la propiedad.</p>
 <p>Durante la actividad, la profesora permitió consumir el desayuno personal que cada quien llevó en recipientes cerrados, con la instrucción estricta de limpiar y recoger la basura al terminar.</p>
 <p><strong>Propósito pedagógico:</strong> enfrentar al estudiante con la dificultad real de concientizarse sobre la identificación de sus propios activos —respondiendo la primera pregunta de la seguridad, "¿Qué quiero proteger?"— y evaluar el espectro completo de amenazas y escenarios de pérdida total o irreversible, tanto para la persona como para su casa.</p>
@@ -44,7 +78,14 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c7-vulnerabilidad"><summary><span class="stitle">Concepto formal de vulnerabilidad y su distinción con la amenaza</span></summary>
+<details class="section-block sec" id="c7-vulnerabilidad" open><summary><span class="stitle">Concepto formal de vulnerabilidad y su distinción con la amenaza</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Vulnerabilidad:</strong> debilidad en los procedimientos de seguridad, diseño, implementación o control interno que podría ser explotada (accidental o intencionalmente) y que resulta en una brecha de seguridad o una violación de la política de seguridad de sistemas.</li>
+<li>Punto débil de cualquier bien · «talón de Aquiles».</li>
+<li>El nivel de riesgo se determina analizando la relación entre las amenazas y las vulnerabilidades. Hay riesgo cuando una amenaza tiene una vulnerabilidad correspondiente; puede haber áreas de alta vulnerabilidad sin consecuencia si no presentan amenazas.</li>
+</ul>
+</div><!--/lx:caja-->
 <p>Después de la actividad, la profesora introdujo formalmente el tema de las <strong>vulnerabilidades</strong>. Subrayó que las vulnerabilidades <strong>no son amenazas</strong> — un error conceptual recurrente que se ve en internet, donde se explican vulnerabilidades de red usando ejemplos que en realidad son amenazas. Identificar las vulnerabilidades responde a la segunda pregunta clave de la seguridad: <strong>"¿De qué se quiere proteger?"</strong></p>
 <p><strong>Definición formal (dictada en clase):</strong> una vulnerabilidad es una <em>debilidad en los procedimientos de seguridad, diseño, implementación o control interno que podría ser explotada (accidental o intencionalmente) y que resulta en una brecha de seguridad o una violación de la política de seguridad de sistemas</em>. De forma más simple, es el <strong>punto débil de cualquier bien</strong> — la profesora la resumió con la analogía del <strong>"talón de Aquiles"</strong>.</p>
 <p><strong>Relación entre riesgo, amenaza y vulnerabilidad:</strong> el nivel de riesgo se determina analizando la relación entre las amenazas y las vulnerabilidades. Un riesgo existe cuando una amenaza tiene una vulnerabilidad correspondiente que le permite concretarse; sin embargo, puede haber áreas de alta vulnerabilidad que no representan ninguna consecuencia si no existe una amenaza que las explote. Es decir, vulnerabilidad y amenaza tienen que coincidir para que haya riesgo real.</p>
@@ -58,7 +99,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c7-organizacional"><summary><span class="stitle">Análisis organizacional, perfiles de comportamiento y exceso de confianza</span></summary>
+<details class="section-block sec" id="c7-organizacional" open><summary><span class="stitle">Análisis organizacional, perfiles de comportamiento y exceso de confianza</span></summary>
 <p>La profesora señaló que en las organizaciones suele pensarse erróneamente que todos los ataques vendrán del exterior o de agentes terroristas. Sin embargo, es fundamental analizar qué controles existen para detectar intenciones dañinas <strong>dentro de la propia organización</strong>, considerando que las personas maliciosas visten y actúan con amabilidad cotidiana.</p>
 <p>Para gestionar esto se recurre a la <strong>perfilación de conductas</strong> (donde expertos deducen edad, características físicas y hábitos de una persona a partir de sus comportamientos) y al diseño de <strong>escenarios o simulacros organizacionales</strong> que evalúan la reacción de los empleados ante situaciones inusuales — recordando la máxima "en arca abierta el justo peca".</p>
 <p>En este panorama, la <strong>fuente humana</strong> se ubica como el origen más recurrente de amenazas y como la mayor vulnerabilidad, debido al exceso de confianza. Pecar de confiado al suponer que alguien no hará daño simplemente porque saluda sonriente, o al caminar dentro del campus de la Facultad de Ingeniería (donde no existen controles de acceso ni torniquetes de revisión), constituye una vulnerabilidad humana crítica.</p>
@@ -71,7 +112,12 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c7-clasificaciones"><summary><span class="stitle">Las seis clasificaciones de vulnerabilidades y la "pregunta de carencia"</span></summary>
+<details class="section-block sec" id="c7-clasificaciones" open><summary><span class="stitle">Las seis clasificaciones de vulnerabilidades y la "pregunta de carencia"</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>6 tipos:</strong> humana, red, natural, hardware, software, física.</p>
+<p><strong>Para identificarlas (4 preguntas):</strong></p>
+<ol><li>¿Qué hizo / hace falta?</li><li>¿Qué no se ha hecho, implementado o considerado?</li><li>¿Qué es lo que no se tiene?</li><li>¿Qué es lo que se ha omitido / se omitió?</li></ol>
+</div><!--/lx:caja-->
 <p>A diferencia de las cinco fuentes de origen de las amenazas (vistas en la Clase 06), las vulnerabilidades se estructuran en <strong>seis clasificaciones</strong>:</p>
 <ul>
 <li><strong>Humanas:</strong> vinculadas a conductas, omisiones y exceso de confianza de las personas.</li>
@@ -133,7 +179,7 @@
 <li>Para identificar una vulnerabilidad no se pregunta qué malo puede pasar, sino "¿Qué me hace falta?" / "¿De qué carezco?" (ejemplo: mojarse por la lluvia = amenaza; no tener paraguas = vulnerabilidad).</li>
 <li>La fuente humana es la principal vulnerabilidad en las organizaciones, por el exceso de confianza y la falta de controles formales de acceso.</li>
 </ul></details>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-06.html">← Clase 06</a><button type="button" data-lx="leida" data-pagina="clase-07">Marcar como estudiada</button><a href="clase-08.html">Clase 08 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="formato" content="no-aplica">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIB · Tema 5</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261110a">
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/app.js?v=20261103a" defer></script>
+<script src="../../assets/lector.js?v=20261128a" defer></script>
+</head>
+<body class="lector">
+<div class="wrap">
+<a class="back" href="por-tema.html">← Todos los temas</a>
+<div class="detail-head" style="border-color:#E8735C"><h2>Tema 5 · Análisis y gestión de riesgos</h2>
+  <p class="prof">Clases 19–20 · todo lo visto, ordenado por subtema.</p>
+</div>
+<div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase">Por clase</a><a href="por-tema.html" class="on">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>Subtemas</strong><ol><li><a href="#s0">5.1 Terminología y recopilación de información</a></li><li><a href="#s1">5.2–5.4 Cuantitativo, cualitativo y los 8 pasos</a></li><li><a href="#s2">5.5 Costos, gestión, técnicas y matriz de riesgos</a></li></ol></nav>
+<h3 class="lx-sub" id="s0">5.1 Terminología y recopilación de información</h3>
+<details class="section-block sec" id="c19-preguntas" open><summary><span class="stitle">Las tres preguntas y la terminología</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>Las 3 preguntas (en orden):</strong> ¿Qué quiero proteger? → ¿De qué? → ¿Cómo?</p>
+<p><strong>Terminología (12):</strong> activo, riesgo, aceptación del riesgo, análisis, manejo, evaluación, impacto, pérdida esperada, vulnerabilidad, amenaza, riesgo residual, control.</p>
+<ul>
+<li><strong>Análisis del riesgo:</strong> uso sistemático de información disponible para identificar las fuentes y estimar qué tan seguido pueden ocurrir eventos no deseados y la magnitud de sus consecuencias.</li>
+<li><strong>Manejo del riesgo:</strong> proceso de identificar, controlar y minimizar o eliminar riesgos que pueden afectar sistemas de información, por un costo aceptable.</li>
+<li><strong>Evaluación del riesgo:</strong> comparar los resultados de un análisis con criterios estándar u otros criterios de decisión.</li>
+<li><strong>Impacto:</strong> pérdida como resultado de la actividad de una amenaza.</li>
+<li><strong>Pérdida esperada:</strong> impacto anticipado y negativo a los activos por la manifestación de la amenaza.</li>
+<li><strong>Riesgo residual:</strong> nivel de riesgo que queda después de considerar todas las medidas necesarias, los niveles de vulnerabilidad y las amenazas relacionadas.</li>
+</ul>
+<p><strong>Tabla 1.1 — ejemplo de clasificación del riesgo</strong> (usa estos rangos; el texto del audio menciona otros):</p>
+<table><tr><th>Incidencias por año</th><th>Clasificación</th></tr><tr><td>0</td><td>Ninguna</td></tr><tr><td>1–3</td><td>Baja</td></tr><tr><td>4–7</td><td>Media</td></tr><tr><td>8–14</td><td>Alta</td></tr><tr><td>15–19</td><td>Crítica</td></tr><tr><td>20–30</td><td>Extrema</td></tr></table>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>El análisis de riesgos detecta problemáticas y qué tan seguido pueden pasar, respondiendo en orden: <strong>1) ¿qué quiero proteger?, 2) ¿de qué lo quiero proteger? y 3) ¿cómo lo voy a proteger?</strong> <strong>Aceptación:</strong> el dueño decide si está dispuesto a que pase y asume las consecuencias. <strong>Manejo:</strong> cómo controlar y minimizar los riesgos que no se aceptan. <strong>Evaluación:</strong> comparar con metodologías, tablas o análisis previos. <strong>Pérdidas esperadas:</strong> suponer siempre lo peor.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es revisar tu casa antes de un viaje: qué cosas valiosas tienes, qué les podría pasar, y si pones chapas o un seguro, sin gastar 50,000 pesos en un candado para una bici de 2,000.<span class="rompe">Dónde deja de servir: en casa decides de memoria; en una organización hay tablas, el último análisis documentado, costos y el respaldo de la alta dirección.</span></p></div>
+<span class="lbl">Cómo funciona</span>
+<p>Los alumnos recordaron «¿qué?» y «¿cómo?»; la profesora corrigió el orden: cambiarlo lleva a comprar herramientas antes de conocer el problema.</p>
+<p>Se identifican bienes y riesgos (posibilidad de daño y frecuencia) y se arman tablas métricas: frecuencia al año (0 = ninguna en verde; 1–10, 11–20…), qué es más caótico y pérdidas en dinero. Cinco incidencias al año pueden ser extremas en una empresa donde casi nunca pasa nada. Si la empresa ya tiene tablas, se usan esas.</p>
+<p>Si no se acepta el riesgo, se maneja, y la regla de oro es que <strong>el manejo no puede costar más (en tiempo, dinero y esfuerzo) que el bien</strong>. Excepción: bienes sin precio de reposición, como una persona, para los que hay seguros de gastos médicos mayores.</p>
+<p>Para evaluar: si nunca se ha hecho un análisis, se parte de cero; si hay varios, se toma <strong>el último</strong>, no el primero.</p>
+<p>Problemas reales: lo piden «para ayer», la gente miente al dar información y hace falta el apoyo («el amor») de la alta dirección.</p>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Resume el semestre y alimenta las políticas (<a href="clase-17.html">Clase 17</a>) y los planes de contingencia (<a href="clase-18.html">Clase 18</a>).</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> cambiar el orden de las preguntas; tomar el primer análisis histórico; gastar más en el control que en el bien.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-preguntas">Ver en la clase 19 →</a></p>
+<details class="section-block sec" id="c19-recopilar" open><summary><span class="stitle">Recopilar información y el apoyo de la alta dirección</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul><li>Apoyo de la <strong>alta dirección</strong>: informa al personal qué actividades habrá, quiénes interactuarán y la disposición que debe existir.</li><li>Requiere <strong>tiempo</strong> para que la información sea veraz; si no, las 3 preguntas se contestan parcial o erróneamente.</li><li>Técnicas: <strong>entrevistas, cuestionarios, checklist</strong>. Siempre debe quedar <strong>evidencia</strong>.</li></ul>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Entrevistas, cuestionarios (impresos o digitales) y listas de verificación para recabar datos reales de la organización.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Si a un familiar mayor le preguntas «¿qué vulnerabilidades de capa de aplicación tiene tu sistema?», no te entiende; si le preguntas «¿se te apaga o se traba?», te da información útil.</p></div>
+<span class="lbl">Cómo funciona</span>
+<ul>
+<li>Lenguaje amigable según quién responde: preguntar qué problemas tiene con su PC, no por «ciberataques».</li>
+<li>Cuestionarios fluidos y cortos: las primeras 10 preguntas se contestan con ganas; después de la 20, al azar.</li>
+<li>No dejar el formulario días sin seguimiento (lo olvidan o lo contesta otra persona).</li>
+<li>Evitar preguntas sesgadas: rangos sin la opción cero o «menos de 10», sin «Otro (especifique)», o preguntas obligatorias que no aplican.</li>
+</ul>
+<p>«La piedrita en el zapato»: la alta dirección debe emitir un oficio o hacer una junta autorizando la colaboración, con avisos de privacidad y confidencialidad. Si no respalda ni actúa, la empresa reaccionará con «el agua hasta el cuello» y cometerá errores como despedir gente sin quitarle el acceso remoto (los ataques más exitosos vienen de internos).</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> usar tecnicismos; cuestionarios eternos o con rangos cerrados; dejar que otro conteste; empezar sin oficio de la dirección.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-recopilar">Ver en la clase 19 →</a></p>
+<details class="section-block sec" id="c19-residual" open><summary><span class="stitle">Riesgo residual y pérdidas esperadas</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>El <strong>riesgo residual</strong> es el riesgo mínimo que queda después de aplicar controles y que el dueño acepta. Las <strong>pérdidas esperadas</strong> obligan a imaginar el peor escenario antes de que ocurra.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Vacunarte es un control: aceptas el riesgo residual de un resfriado leve para no terminar intubado. Un seguro que te devuelve el 80 % te deja un riesgo residual del 20 %.</p></div>
+<span class="lbl">Cómo funciona</span>
+<p>Sin controles asumes el 100 % de la pérdida. Nunca hay que subestimar el peor escenario ni avisar de palabra: si un servidor ya no admite actualizaciones, el analista debe advertirlo <strong>por escrito y con sello</strong>, o después le reclamarán «¿por qué no me avisaste?».</p>
+<p>Ilustró «suponer lo peor» con casos de imprudencias fatales, accidentes sin seguro y la falta de exámenes médicos o perfiles psicológicos al contratar; también los costos de las reacciones no planificadas en una emergencia (romper una ventana con una silla).</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> decir «no pasa nada»; avisar riesgos graves solo de palabra; contratar sin exámenes por amistad.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-residual">Ver en la clase 19 →</a></p>
+<h3 class="lx-sub" id="s1">5.2–5.4 Cuantitativo, cualitativo y los 8 pasos</h3>
+<details class="section-block sec" id="c19-metodos" open><summary><span class="stitle">Análisis cuantitativo (ALE) contra cualitativo</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Cuantitativo:</strong> <em>Expectativa de Pérdida Anual</em> (ALE) o <em>Costo Anual Estimado</em> (EAC) = <strong>frecuencia de ocurrencia de la amenaza × valor del activo</strong> (o clasificación del daño). Estadísticas, proyecciones, fórmulas, porcentajes, costo ($).</li>
+<li><strong>Cualitativo:</strong> cualidades: colores, figuras, palabras.</li>
+<li>Ambos usan: <strong>amenazas, vulnerabilidades y controles</strong> (disuasivos, preventivos, correctivos y detectores).</li>
+</ul>
+<table><tr><th>Continuidad de actividades</th><th>Color</th><th>Nivel</th></tr><tr><td>No hay evento</td><td>Verde</td><td>Nada</td></tr><tr><td>Eventualidades en 1 o 2 áreas</td><td>Amarillo</td><td>Medio</td></tr><tr><td>Eventualidades en más de 3</td><td>Rojo</td><td>Mucho</td></tr></table>
+<p><strong>Figura 1 — relaciones:</strong> las <strong>amenazas</strong> actúan sobre la <strong>vulnerabilidad</strong> → los <strong>controles</strong> se interponen → <strong>activo</strong> → <strong>impacto</strong> (destrucción, denegación de servicios, revelación, modificación).</p>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p><strong>Cuantitativo:</strong> números, porcentajes, costos, fórmulas, tablas y gráficas; incluye la <strong>ALE</strong> (expectativa de pérdida anual), cuánto se perdería en un periodo y el costo de reponer. <strong>Cualitativo:</strong> cualidades sin cálculos, con colores, figuras o palabras.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>En el doctor, el cuantitativo es tu análisis de sangre («140 de glucosa, el tratamiento cuesta 2,500»); el cualitativo es el semáforo («estás en amarillo»).<span class="rompe">Dónde deja de servir: a un directivo, «foco rojo, carita triste» no le basta para aprobar presupuesto: necesita saber si son 10 pesos o un millón de dólares.</span></p></div>
+<span class="lbl">Cómo funciona</span>
+<p>A la empresa no le sirve «tu pérdida será extrema» sin saber de cuánto se habla. Ejemplos de pérdidas mal estimadas: el Pontiac Aztek (abarataron el interior; en 2003 seguían sin vender más del 80 % de las unidades), el último vocho de Puebla con llantas cara blanca y Windows 8.</p>
+<p>Cualitativo: verde = sin eventualidades, amarillo = en 1 o 2 áreas, rojo = en más de 3 (como las banderas de las playas); caritas; o palabras (alto, medio, bajo; nada, poco, muy o extremadamente sensible).</p>
+<p><strong>Se usan juntos:</strong> el cualitativo para lo que no tiene precio y para leer rápido; el cuantitativo para los costos reales, incluidos los ocultos (una falla que debía tomar 5 minutos y toma una hora porque olvidaron la contraseña).</p>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Prepara la matriz de riesgos con NIST de la siguiente clase.</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> entregar solo etiquetas cualitativas a directivos; creer que los métodos se excluyen.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-metodos">Ver en la clase 19 →</a></p>
+<details class="section-block sec" id="c19-pasos" open><summary><span class="stitle">Los 8 pasos del análisis de riesgos y el informe</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p>Todo análisis debe indicar: <strong>nivel actual de riesgo</strong>, <strong>consecuencias probables</strong> y <strong>qué hacer con el riesgo residual</strong> si es muy alto.</p>
+<table><tr><th>Pregunta</th><th>Paso</th></tr>
+<tr><td>¿Qué?</td><td>1. Identificar y evaluar los activos</td></tr>
+<tr><td>¿De qué?</td><td>2. Identificar amenazas · 3. Identificar/describir vulnerabilidades · 4. Determinar el impacto</td></tr>
+<tr><td>¿Cómo?</td><td>5. Controles en el lugar · 6. Riesgos residuales (conclusiones) · 7. Controles adicionales (recomendaciones)</td></tr>
+<tr><td>Cierre</td><td>8. Informe del análisis de riesgos</td></tr></table>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Secuencia obligatoria cuando no se sigue una metodología específica (o que se complementa con los pasos de la metodología elegida).</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es el diagnóstico de un mecánico: lista de piezas valiosas, qué fallas tienen y qué tan seguido, qué refacciones ya traen, cuánto riesgo queda, qué mejorar y el reporte firmado.<span class="rompe">Dónde deja de servir: el mecánico te recomienda marcas; en un análisis de riesgos ético está prohibido.</span></p></div>
+<span class="lbl">Cómo funciona</span>
+<p>La profesora publicará en Classroom las metodologías más usadas. Los pasos, agrupados por pregunta:</p>
+<ol>
+<li><strong>(¿Qué?)</strong> Identificar los bienes indispensables y su valor y jerarquía. En una empresa no hay mínimo ni máximo; <strong>en el proyecto, 15 bienes</strong>.</li>
+<li><strong>(¿De qué?)</strong> Identificar y describir con claridad las amenazas de cada bien (también ambientales, como ratas o incendios).</li>
+<li>Identificar y describir las vulnerabilidades con precisión (no «no contar con estándares», sino cuáles faltan).</li>
+<li>Determinar el impacto y la frecuencia, con estadísticas cuando existan (sismos en septiembre, cortes de luz).</li>
+<li><strong>(¿Cómo?)</strong> Identificar los controles que ya existen y qué hacen.</li>
+<li>Determinar los riesgos residuales.</li>
+<li>Recomendaciones para aumentar la seguridad, <strong>sin marcas ni proveedores</strong>, solo características o perfiles.</li>
+<li><strong>Informe final</strong> con todo: introducción, conclusiones, referencias, imágenes y evidencia de cómo se recabó la información (entrevistas grabadas, cuestionarios firmados). Sin escribir literalmente las tres preguntas como títulos.</li>
+</ol>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Es la guía del proyecto del curso.</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> poner solo «las computadoras» como bienes; amenazas o vulnerabilidades de una palabra; informe sin evidencia; incluir marcas; titular con las tres preguntas.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-pasos">Ver en la clase 19 →</a></p>
+<details class="section-block sec" id="c19-periodicidad" open><summary><span class="stitle">Cada cuándo, la matriz FODA y cómo cotizar</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p>¿Cada cuánto? <strong>Cada que haya cambios significativos.</strong> Algunos departamentos usan matriz FODA.</p>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Criterios para repetir el análisis, la matriz FODA como resumen rápido y cómo dividir y cotizar en organizaciones grandes.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Actualizas el inventario y el seguro de tu casa cuando te mudas o compras un coche, no cada lunes. FODA es un post-it con lo bueno y lo malo: útil, pero no reemplaza el inventario.</p></div>
+<span class="lbl">Cómo funciona</span>
+<p>«¿Cada cuándo se hace?» Una alumna: «cuando hay cambios». Igual que las políticas: cada que hay <strong>cambios significativos</strong> (fusiones, puestos, áreas, misión o visión, nuevas tecnologías).</p>
+<p>La <strong>FODA</strong> (fortalezas, oportunidades, debilidades, amenazas) sirve para resúmenes rápidos, sin la profundidad de un análisis formal (que puede pasar de 30 hojas).</p>
+<p>En organizaciones grandes se analiza por departamentos y de abajo hacia arriba (en la Facultad: un departamento, otro, los denominadores comunes y luego la división).</p>
+<p>No cotizar a ciegas (10,000 pesos sin conocer el tamaño, la gente, traslados o equipo): investigar tarifas de mercado.</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> analizar una institución enorme de golpe; confundir FODA con análisis formal; cotizar sin conocer la organización.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-periodicidad">Ver en la clase 19 →</a></p>
+<h3 class="lx-sub" id="s2">5.5 Costos, gestión, técnicas y matriz de riesgos</h3>
+<details class="section-block sec" id="c20-repaso" open><summary><span class="stitle">Repaso y la regla de evidencias</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Los alumnos recordaron lo de la Clase 19: cuantitativo contra cualitativo, activo, riesgo, aceptación y análisis, cada cuándo se hace, las tres preguntas, tablas de frecuencia, entrevistas, cuestionarios y checklists con apoyo de la dirección.</p>
+<span class="lbl">Cómo funciona</span>
+<p>Insistió en guardar evidencia de todo: si todos los cuestionarios tienen la misma letra y tamaño, parece que el analista los llenó solo; ante «¿de dónde lo sacaste?», la evidencia prueba que no se inventó.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-repaso">Ver en la clase 20 →</a></p>
+<details class="section-block sec" id="c20-costos" open><summary><span class="stitle">La desigualdad de costos en seguridad</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul><li><strong>Cr</strong>: costo del sistema informático o recursos.</li><li><strong>Ca</strong>: costo de los medios para atacar.</li><li><strong>Cs</strong>: costo de las medidas de seguridad.</li></ul>
+<p class="lx-formula">Ca &gt; Cr &gt; Cs</p>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p><strong>Costo del ataque &gt; valor del bien &gt; costo de la protección.</strong> Al atacante le debe costar más (en dinero, tiempo y esfuerzo) que lo que obtendría, y la protección no debe costar más que el bien.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Con una bici de 2,000 pesos quieres un candado que le cueste al ladrón más de 2,000 romper, pero no compras una caja fuerte de 50,000: «sale más caro el caldo que las albóndigas».<span class="rompe">Dónde deja de servir: las personas no tienen precio («priceless»).</span></p></div>
+<span class="lbl">Cómo funciona</span>
+<p><strong>Dinero:</strong> si para entrar a una base de datos de IBM el atacante paga 2,000 a cinco personas (10,000) y compra equipos de 23,000, pero la base se vende en 5,000 en el mercado negro, no le conviene. <strong>Tiempo:</strong> si quiere las direcciones de empleados que están hoy en un congreso, cualquier retraso frustra su objetivo.</p>
+<p>Un celular de 10,000: robarlo debe costarle más de 10,000; pero si lo que hay dentro vale 20,000, sí le conviene.</p>
+<p>En redes se inyecta tráfico aparente las 24 horas: si solo hubiera tráfico de 10 a.m. a 5 p.m., el atacante sabría cuándo atacar; con tráfico constante tendría que vigilar todo el día.</p>
+<p>Gastar 50,000 o 100,000 en proteger ese celular no conviene. Excepción: las personas; un seguro de vida no devuelve a nadie, y perder a un empleado clave puede hacer que clientes cancelen contratos.</p>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Retoma la regla de la Clase 19: el control no puede costar más que el bien.</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> pensar solo en el dinero y olvidar el tiempo, el esfuerzo y el personal clave.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-costos">Ver en la clase 20 →</a></p>
+<details class="section-block sec" id="c20-criticos" open><summary><span class="stitle">Gestión de riesgos: infraestructuras y procesos críticos y escenarios</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Gestión de riesgos:</strong> enfoque estructurado para manejar amenazas y vulnerabilidades de los bienes mediante identificación, análisis y evaluación del riesgo, para establecer estrategias de tratamiento con recursos de la organización.</li>
+<li><strong>Proceso crítico:</strong> actividad que la organización no puede dejar de hacer bajo ningún escenario de emergencia mayor.</li>
+<li><strong>Escenario de riesgo:</strong> descripción y análisis del entorno detallando lo que puede suceder; identificar amenazas y vulnerabilidades y decidir cambios o herramientas.</li>
+</ul>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p><strong>Gestión de riesgos:</strong> administrar los riesgos detectados (quién los maneja y cómo se recupera la organización). <strong>Infraestructuras críticas:</strong> lo vital para que operen los procesos. <strong>Procesos críticos:</strong> actividades que no pueden dejar de hacerse. <strong>Escenarios de riesgo:</strong> descripción detallada de qué pasaría si se materializa un riesgo.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>En un restaurante: luz, agua y gas son la infraestructura crítica; cocinar y cobrar, los procesos críticos; imaginar qué hacer si se corta el agua a medio servicio, el escenario; decidir quién llama a la pipa, la gestión.</p></div>
+<span class="lbl">Cómo funciona</span>
+<p>La gestión conecta con los planes de contingencia. En casa, la infraestructura crítica según los alumnos: internet (que depende de la luz), agua y gas.</p>
+<p><strong>¿Qué no puede dejar de hacer McDonald's?</strong> Refrigeración, registro de pedidos, preparación, inventarios, proveedores y cobranza. Destacó la <strong>cobranza</strong>: si regalan la Cajita Feliz, quiebran. Los procesos se jerarquizan por criticidad.</p>
+<p>Los escenarios suponen lo peor (sin agua o sin gas) y describen todo: consecuencias, amenazas, vulnerabilidades y opciones (cerrar o contratar una pipa de emergencia).</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> escribir un escenario de una sola frase («se va el gas»).</p></div>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-criticos">Ver en la clase 20 →</a></p>
+<details class="section-block sec" id="c20-tecnicas" open><summary><span class="stitle">Cinco técnicas rápidas para analizar riesgos</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ol>
+<li><strong>What if:</strong> preguntas «¿qué pasaría si…?» para visibilizar problemas.</li>
+<li><strong>APR (análisis preliminar):</strong> identificar riesgos cuando el proyecto apenas comienza y asentarlos en un documento.</li>
+<li><strong>Cinco porqués:</strong> se indica el problema, se plantean 5 preguntas y se buscan respuestas.</li>
+<li><strong>FMEA</strong> (análisis de modo de fallas y efectos): identificar, clasificar y eliminar fallas antes de que ocurran; se puntúa por <strong>frecuencia, gravedad y detección</strong>.</li>
+<li><strong>Checklist:</strong> verifica que las medidas preventivas se adopten; lista de riesgos y recomendaciones con casilla de hecho / no hecho.</li>
+</ol>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>What if, Análisis Preliminar de Riesgos (APR), los cinco porqués, FMEA y listas de verificación.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Cinco lupas para revisar una bici antes del viaje: ¿y si llueve?; anotar cómo están los frenos para comparar en tres meses; preguntar cinco veces por qué rechina la cadena; listar qué piezas fallan más y qué tan grave es; palomear una lista.<span class="rompe">Dónde deja de servir: en una empresa no se hace solo: se trabaja en grupo con perfiles distintos.</span></p></div>
+<span class="lbl">Cómo funciona</span>
+<table>
+<thead><tr><th>Técnica</th><th>Qué es</th><th>Ejemplo de clase</th></tr></thead>
+<tbody>
+<tr><td><strong>What if</strong></td><td>Preguntas hipotéticas encadenadas sobre eventualidades que solemos ignorar.</td><td>¿Y si se va el gas? ¿Y si es una fuga? ¿Y si nadie contesta? ¿Y si contrato sin investigar a un atacante?</td></tr>
+<tr><td><strong>APR</strong></td><td>Al inicio, detectar los problemas actuales para comparar antes y después (a los 3–4 meses o al año).</td><td>Registrar las fallas por escrito, no en pláticas junto al microondas.</td></tr>
+<tr><td><strong>Cinco porqués</strong></td><td><strong>Exactamente cinco</strong> «¿por qué?» sucesivos hasta la causa raíz (más de cinco ya no es la técnica).</td><td>Aparecieron cuentas de usuario creadas: ¿por qué nadie avisó?…</td></tr>
+<tr><td><strong>FMEA</strong></td><td>Detectar, describir y clasificar fallas por frecuencia, gravedad y cómo se detectaron, para definir acciones.</td><td>Alguien da de alta usuarios sin avisar: ¿el jefe o un intruso con credenciales robadas? → reglas de quién da altas y a quién avisar.</td></tr>
+<tr><td><strong>Checklist</strong></td><td>Lista detallada verificada con Sí / No.</td><td>En auditorías se desglosa cada punto en incisos (5.1.3 inciso A, B…). A algunos no les gusta por escueta.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> usar más o menos de cinco preguntas y llamarlo cinco porqués; checklists ambiguos sin incisos; comunicar riesgos de palabra; analizar en solitario.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-tecnicas">Ver en la clase 20 →</a></p>
+<details class="section-block sec" id="c20-matriz" open><summary><span class="stitle">La matriz de riesgos (enfoque NIST)</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p class="lx-formula">Nivel de riesgo = Probabilidad × Impacto</p>
+<table>
+<tr><th>Prob. \ Impacto</th><th>1 Insignificante</th><th>2 Menor</th><th>3 Moderado</th><th>4 Importante</th><th>5 Catastrófico</th></tr>
+<tr><td>5 Muy probable</td><td class="b">5</td><td class="m">10</td><td class="a">15</td><td class="a">20</td><td class="a">25</td></tr>
+<tr><td>4 Probable</td><td class="b">4</td><td class="m">8</td><td class="m">12</td><td class="a">16</td><td class="a">20</td></tr>
+<tr><td>3 Posible</td><td class="b">3</td><td class="m">6</td><td class="m">9</td><td class="m">12</td><td class="a">15</td></tr>
+<tr><td>2 No es posible</td><td class="b">2</td><td class="b">4</td><td class="m">6</td><td class="m">8</td><td class="m">10</td></tr>
+<tr><td>1 Improbable</td><td class="b">1</td><td class="b">2</td><td class="b">3</td><td class="b">4</td><td class="b">5</td></tr>
+</table>
+<ul><li><strong>Bajo (1–5), verde:</strong> probablemente no sucedan y, si suceden, sin consecuencias negativas.</li><li><strong>Medio (6–12), amarillo:</strong> molestia, contratiempos.</li><li><strong>Alto (15–25), rojo:</strong> consecuencias graves.</li></ul>
+<p><strong>«¿Qué tan severo?»</strong> = impacto. <strong>«¿Qué tan probable?»</strong> = probabilidad.</p>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Tabla donde el nivel de riesgo = <strong>probabilidad × impacto</strong>, con rangos numéricos asociados a colores.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Un semáforo en cuadrícula: cruzas qué tan seguido pasa contra qué tanto duele; casi nunca y no duele, verde; seguido y catastrófico, rojo.<span class="rompe">Dónde deja de servir: la matriz formal necesita la fórmula, rangos excluyentes y una definición escrita de cada nivel.</span></p></div>
+<span class="lbl">Cómo funciona</span>
+<p><strong>Colores NIST:</strong> rojo = alto, amarillo = moderado (naranja si hace falta un cuarto nivel), verde = muy bajo. Se pueden usar otros colores, pero en un informe formal conviene NIST.</p>
+<p>Ejemplo 5×5: probabilidad 1–5 por impacto 1–5 (5 × 1 = 5, hasta 25). La escala 1–5 es común, no obligatoria (2–10, 10–50, 1–100).</p>
+<table>
+<thead><tr><th>Rango</th><th>Nivel</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>1 a 5</td><td>Bajo (verde)</td><td>Probablemente no pase y, si pasa, sin consecuencias significativas.</td></tr>
+<tr><td>6 a 12</td><td>Medio (amarillo)</td><td>Molestia, contratiempos.</td></tr>
+<tr><td>15 a 25</td><td>Alto (rojo)</td><td>Consecuencias graves (pérdida de personas o de la organización).</td></tr>
+</tbody>
+</table>
+<p>Un alumno preguntó si dentro del mismo rango se pueden usar tonos más claros y más fuertes del mismo color: sí, mientras sea el mismo nivel.</p>
+<p><strong>Errores en matrices de internet:</strong> rangos traslapados (1–5, 5–12, 10–25: el 5 y el 10 caen en dos niveles); el mismo número pintado de distinto color en celdas distintas; mostrar solo palabras y colores sin los números.</p>
+</div>
+<div class="errores"><p><strong>Errores comunes:</strong> los tres anteriores.</p></div>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-matriz">Ver en la clase 20 →</a></p>
+<details class="section-block sec" id="c20-ejercicio" open><summary><span class="stitle">Ejercicio individual: análisis de riesgos del salón</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Actividad de una hora en hoja blanca («Ejercicio de clase», fecha 12, nombre y número de cuenta) sobre el propio salón.</p>
+<span class="lbl">Cómo funciona</span>
+<ol>
+<li>Definir los procesos críticos del salón.</li>
+<li>Al menos 5 activos (las personas cuentan, con su función).</li>
+<li>Al menos 2 amenazas y 2 vulnerabilidades por activo (pueden repetirse).</li>
+<li>Al menos 2 escenarios de riesgo; elegir uno y plantear las preguntas de una técnica (What if, checklist o exactamente 5 porqués, sin responder).</li>
+<li>La matriz de riesgos del escenario (sin plumas de color, anotar el color entre paréntesis).</li>
+</ol>
+<p>La matriz depende del contexto: no es igual que falte gas en una casa que en una panadería.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-ejercicio">Ver en la clase 20 →</a></p>
+<h3 class="lx-sub">Para comprobar que lo sabes</h3><p class="lx-sin">Va por clase, así que puede traer preguntas de un tema vecino.</p><details class="section-block sec" id="t5-c19-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<ol class="examen-lista">
+<li><strong>Las tres preguntas de seguridad y su orden estricto.</strong><span class="evid">Evidencia: las anotó y preguntó al grupo, corrigió que no se cambie el orden y las usó para estructurar los ocho pasos.</span></li>
+<li><strong>Terminología: aceptación, manejo, evaluación, pérdidas esperadas y riesgo residual.</strong><span class="evid">Evidencia: dedicó el primer bloque a definirlos e insistió en el riesgo residual y en suponer siempre lo peor.</span></li>
+<li><strong>Análisis cuantitativo (ALE) contra cualitativo, y que se usan juntos.</strong><span class="evid">Evidencia: los contrastó con ejemplos reales y recalcó que no se elige uno solo.</span></li>
+<li><strong>Los 8 pasos, la evidencia y la prohibición de recomendar marcas.</strong><span class="evid">Evidencia: lo ligó al proyecto (15 bienes) y repitió que nunca se ponen marcas ni proveedores.</span></li>
+<li><strong>Cada cuándo se hace un análisis de riesgos y el papel de la alta dirección.</strong><span class="evid">Evidencia: lo preguntó al grupo y advirtió que el próximo examen evaluará todo el contenido.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-examen">Ver en la clase 19 →</a></p><details class="section-block sec" id="t5-c19-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 19 · 10 nov</span></summary>
+<details class="qa"><summary>1. ¿Cuáles son las tres preguntas y por qué no se cambia el orden?</summary><p>¿Qué?, ¿de qué? y ¿cómo lo protejo?; si empiezas por el cómo, compras herramientas sin conocer los bienes ni los problemas.</p></details>
+<details class="qa"><summary>2. Una organización tiene tres análisis previos. ¿Cuál toma de base? ¿Y si no tiene ninguno?</summary><p>El último; si no hay ninguno, parte de cero apoyándose en metodologías o en un especialista.</p></details>
+<details class="qa"><summary>3. ¿Qué es el riesgo residual? Ejemplo de la vacuna o el seguro.</summary><p>El riesgo mínimo aceptado tras los controles: un resfriado leve en vez de terapia intensiva; perder el 20 % con un seguro del 80 %.</p></details>
+<details class="qa"><summary>4. Cuantitativo contra cualitativo: ¿cuál conviene?</summary><p>Ambos: cifras (ALE, costos) para decidir inversiones y colores o palabras para lo que no tiene precio y para leer rápido.</p></details>
+<details class="qa"><summary>5. Una clínica dental quiere los títulos «¿Qué quiero proteger?» en el informe, marcas de cámaras recomendadas, y su personal no conoce términos técnicos. ¿Qué corriges y cómo recabas la información?</summary><p>Sin las preguntas como títulos, sin marcas (solo características), los 8 pasos con evidencia; oficio de la dirección con avisos de privacidad y cuestionarios en lenguaje amigable.</p></details>
+<details class="qa"><summary>6. ¿Por qué el manejo no debe costar más que el bien y cuál es la excepción?</summary><p>Porque sería ilógico; la excepción son las personas, que se cubren con seguros.</p></details>
+<details class="qa"><summary>7. Una empresa migra la nómina a la nube, fusiona áreas y cambia de misión. ¿Qué hace?</summary><p>Rehacer las políticas y el análisis de riesgos, porque son cambios significativos.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-19.html#c19-prueba">Ver en la clase 19 →</a></p><details class="section-block sec" id="t5-c20-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<ol class="examen-lista">
+<li><strong>La desigualdad de costos: ataque, valor del bien y protección.</strong><span class="evid">Evidencia: la proyectó, la ligó con el tiempo, dinero y esfuerzo de la clase anterior y la ilustró con números.</span></li>
+<li><strong>Construir una matriz de riesgos (probabilidad × impacto, rangos excluyentes) y detectar sus errores.</strong><span class="evid">Evidencia: fue el bloque central, entró en el ejercicio y anunció otro ejercicio de esto.</span></li>
+<li><strong>Las cinco técnicas rápidas: What if, APR, cinco porqués, FMEA y checklist.</strong><span class="evid">Evidencia: las explicó con ejemplos y pidió desarrollar una en el ejercicio.</span></li>
+<li><strong>Infraestructuras críticas, procesos críticos y escenarios de riesgo.</strong><span class="evid">Evidencia: hizo un ejercicio participativo (casa, McDonald's) y fueron los primeros incisos del ejercicio.</span></li>
+<li><strong>Evidencia en el análisis y el examen final completo.</strong><span class="evid">Evidencia: repitió la regla de evidencias y pidió ir estudiando todo.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-examen">Ver en la clase 20 →</a></p><details class="section-block sec" id="t5-c20-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 20 · 12 nov</span></summary>
+<details class="qa"><summary>1. Escribe la desigualdad de costos y su excepción.</summary><p>Costo del ataque &gt; valor del bien &gt; costo de la protección; excepción: las personas.</p></details>
+<details class="qa"><summary>2. ¿Por qué se inyecta tráfico aparente las 24 horas?</summary><p>Para que el atacante no sepa cuándo atacar y le cueste más tiempo vigilar.</p></details>
+<details class="qa"><summary>3. ¿Qué proceso de McDonald's destacó la profesora y por qué?</summary><p>La cobranza: si regalan la comida, quiebran aunque todo lo demás funcione.</p></details>
+<details class="qa"><summary>4. ¿Cuántas preguntas tiene la técnica de los cinco porqués?</summary><p>Exactamente cinco.</p></details>
+<details class="qa"><summary>5. ¿Para qué sirve el APR?</summary><p>Para registrar al inicio los problemas actuales y comparar antes y después.</p></details>
+<details class="qa"><summary>6. ¿Qué está mal en una matriz con rangos 1–5, 5–12 y 10–25?</summary><p>Se traslapan: el 5 y el 10 caen en dos niveles.</p></details>
+<details class="qa"><summary>7. Probabilidad 3 e impacto 4 en la matriz de clase: ¿nivel?</summary><p>12 → medio (amarillo).</p></details>
+</details>
+<p class="lx-ver"><a href="clase-20.html#c20-prueba">Ver en la clase 20 →</a></p>
+<div class="lx-pie"><a href="tema-4.html">← Tema 4</a><button type="button" data-lx="leida" data-pagina="tema-5">Marcar como estudiada</button><a href="tema-6.html">Tema 6 →</a></div>
+</div>
+</body>
+</html>

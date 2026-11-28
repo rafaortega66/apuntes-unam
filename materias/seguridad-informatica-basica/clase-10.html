@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 10</h2>
@@ -18,7 +20,75 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase10.m4a</code>, verificado contra el cuaderno del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase10-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase10-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c10-verificacion">Verificación periódica y reportes de análisis de vulnerabilidades</a></li><li><a href="#c10-tipos-analisis">Tipos de análisis de vulnerabilidades (estático, dinámico, SCA, red y configuración)</a></li><li><a href="#c10-escaneo">Técnicas de escaneo de vulnerabilidades (DAST, SAST, SCA)</a></li><li><a href="#c10-cve-cvss">Fuentes de información: CVE, NVD y CVSS</a></li><li><a href="#c10-ciberterrorismo">Ciberterrorismo</a></li><li><a href="#c10-ataques">Tema 3: definición de ataque, bidireccionalidad físico-lógica y prevención contra recuperación</a></li></ol></nav>
+<details class="section-block sec lx-txt" id="c10-apuntes"><summary><span class="stitle">✍️ Mis apuntes de esta clase (.txt)</span></summary>
+<pre>Escaneo de vulnerabilidades
+-Proceso automatizado o semiautomatizado para identificar vulnerabilidades y condiciones inseguras.
+-Puede realizarse sobre hosts, redes, sistemas operativos, servicios, aplicaciones o configuraciones.
+-Existen: Escaneo autenticado y escaneo no autenticado.
+Puede generar falsos positivos y falsos negativos; por ello, los resultados deben validarse. 
 
+Tipos de análisis de vulnerabilidades
+1.-Análisis estático: examinación sin ejecutar el sistema bajo análisis.
+2.-Análisis dinámico: observa del comportamiento durante su ejecución.
+3.-Análisis de composición de software (SCA): identifica componentes y sus vulnerabilidades conocidas.
+4.-Análisis basado en red: examina hosts, puertos, servicios y versiones.
+5.-Revisión de ocnfiguración: busca parámetros inseguros frente a una línea base o estándar.
+Los enfoques puedes combinarse para obtener una visión mas completa. 
+
+----------------
+
+Herramientas y fuentes de información
+-Escáneres de vulnerabilidades: ayudan a identificar problemas conocidos en sistemas, redes y aplicaciones.
+-DAST (Dynamic Application Security Testing): analiza aplicaciones en ejecución.
+-SAST (Static Application Security Testing): analiza el código fuente o representación del software.
+-SCA (Software Composition Analysis): analiza bibliotécs u dependencias.
+-Fuentes públicas: CVE, NVD, avisos de seguridad de fabricantes y bases de datos de vulnerabilidades.
+-Los resultados deben contratarse con versiones, configuraciones y evidencia del activo real.
+
+-----------------
+¿Qué es CVE?
+-CVE significa Common Vulnerabilities and Exposures.
+-Es un sistema para identificar y catalogar vulnerabilidades de ciberseguridad divulgadas públicamente.
+-Cada registro recibe un identificador único, por ejemplo: CVE-AAAA-NNNN.
+-El CVE funciona principalmente como identificador común; el registro puede incluir descripción, productos afestados y referencias
+- https://www.cvefind.com/es/
+
+-----------------
+¿Qué es la NVD?
+-La National Vulnerability Database (NVD) es un repositorio mantenido por NIST con información estructurada sobre vulnerabilidades.
+-Incluye información de apoyo para la gestión de vulnerabilidades.
+-Permite buscar registros CVE y consultar información técnica asociada.
+-En la práctica, CVE y NVD se complementan: CVE proporciona la identificación/catálogo y NVD agrega información de vulnerabilidad y evaluación.
+- https://nvd.nist.gov
+
+------------
+¿Qué es CVSS?
+-CVSS significa Common Vulnerability Scoring System.
+-Es un marco para expresar la severidad de la vulnerabilidad mediante una puntuación y un vector.
+-Las puntuaciones se expresan en una escala de 0.0 a 10.0.
+-Las métricas consideran características de la vulnerabilidad y sus posibles impactos.
+-CVSS expresa severidad, no equivale por sí solo al registro específico de una organización.
+-Por ello, una vulnerabilidad con CVSS alto no necesariamente tendrá la misma prioridad en todos los entornos.
+
+------------------
+INICIA TEMA 3
+
+&quot;No busques el momento perfecto, solo busca el momento y hazlo perfecto.&quot; -Anónimo
+III. Identificación de ataques y técnicas de intrusión
+
+-Ataque: es la culminación de una amenaza. Es todo aquello que ya sucedió o está sucediendo y generó o está generando algún tipo de daño o pérdida.
+-Ataques lógicos: ciberataques, ataques informáticos.
+
+-Un ataque nunca debe minimizarse:
+	-Ataque lógico &lt;--&gt; Ataque físico
+-Al volverlo poco significativo/insignificante o no estar consciente de las implicaciones genera que se repita nuevamente.
+-PREVENIR ataques y en menor medida corregirlos.
+
+-¿Qué es mas costoso? ¿Prevenir un ataque o recuperarse de un ataque? R = Recuperación</pre>
+<p><a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase10-2026-10-01.txt" target="_blank">Abrir el archivo .txt</a></p>
+</details><!--/lx:arriba-->
 
 <details class="section-block sec" id="c10-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <p>La profesora declaró al cerrar CVSS: «hasta aquí vendría el examen». Con esta clase termina el temario evaluable del examen parcial, de preguntas cerradas sobre todo lo visto desde la Clase 1.</p>
@@ -31,7 +101,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c10-verificacion"><summary><span class="stitle">1 · Verificación periódica y reportes de análisis de vulnerabilidades</span></summary>
+<details class="section-block sec" id="c10-verificacion" open><summary><span class="stitle">1 · Verificación periódica y reportes de análisis de vulnerabilidades</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Es el proceso continuo y documentado de evaluación de seguridad que debe ejecutarse periódicamente (cada 6 meses o al menos una vez al año) para detectar debilidades en los activos antes de que ocurran cambios imprevistos.</p>
@@ -45,7 +115,17 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c10-tipos-analisis"><summary><span class="stitle">2 · Tipos de análisis de vulnerabilidades (estático, dinámico, SCA, red y configuración)</span></summary>
+<details class="section-block sec" id="c10-tipos-analisis" open><summary><span class="stitle">2 · Tipos de análisis de vulnerabilidades (estático, dinámico, SCA, red y configuración)</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ol>
+<li><strong>Estático:</strong> examinar <em>sin ejecutar</em> el sistema bajo análisis.</li>
+<li><strong>Dinámico:</strong> observar el comportamiento <em>durante su ejecución</em>.</li>
+<li><strong>De composición de software (SCA):</strong> identifica componentes y sus vulnerabilidades conocidas.</li>
+<li><strong>Basado en red:</strong> examina hosts, puertos, servicios y versiones.</li>
+<li><strong>Revisión de configuración:</strong> busca parámetros inseguros frente a una línea base o estándar.</li>
+</ol>
+<p>Los enfoques pueden combinarse para tener una visión más completa.</p>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Una clasificación de cinco modalidades para examinar activos informáticos, físicos o humanos: <strong>estático</strong> (observación sin ejecutar), <strong>dinámico</strong> (evaluación en ejecución con datos de estrés), <strong>de composición de software (SCA)</strong>, <strong>basado en red</strong> (dispositivos y niveles de confianza) y <strong>revisión de configuración</strong> (comparar contra líneas base).</p>
@@ -65,7 +145,21 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c10-escaneo"><summary><span class="stitle">3 · Técnicas de escaneo de vulnerabilidades (DAST, SAST, SCA)</span></summary>
+<details class="section-block sec" id="c10-escaneo" open><summary><span class="stitle">3 · Técnicas de escaneo de vulnerabilidades (DAST, SAST, SCA)</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>Escaneo de vulnerabilidades:</strong></p>
+<ul>
+<li>Proceso <em>automatizado o semiautomatizado</em> para identificar vulnerabilidades y condiciones inseguras.</li>
+<li>Sobre hosts, redes, sistemas operativos, servicios, aplicaciones o configuraciones.</li>
+<li>Dos tipos: <strong>autenticado</strong> y <strong>no autenticado</strong>.</li>
+<li>Puede dar <strong>falsos positivos y falsos negativos</strong>: los resultados se validan.</li>
+</ul>
+<ul>
+<li><strong>DAST</strong> (Dynamic Application Security Testing): analiza aplicaciones en ejecución.</li>
+<li><strong>SAST</strong> (Static Application Security Testing): analiza el código fuente o una representación del software.</li>
+<li><strong>SCA</strong> (Software Composition Analysis): analiza bibliotecas y dependencias.</li>
+</ul>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Las metodologías automatizadas para descubrir debilidades en aplicaciones y código: <strong>DAST</strong> (Dynamic Application Security Testing), <strong>SAST</strong> (Static Application Security Testing) y <strong>SCA</strong> (Software Composition Analysis).</p>
@@ -79,7 +173,17 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c10-cve-cvss"><summary><span class="stitle">4 · Fuentes de información: CVE, NVD y CVSS</span></summary>
+<details class="section-block sec" id="c10-cve-cvss" open><summary><span class="stitle">4 · Fuentes de información: CVE, NVD y CVSS</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Fuentes públicas:</strong> CVE, NVD, avisos de seguridad de fabricantes y bases de datos de vulnerabilidades. Los resultados se contrastan con versiones, configuraciones y evidencia del activo real.</li>
+<li><strong>CVE</strong> (Common Vulnerabilities and Exposures): sistema para <em>identificar y catalogar</em> vulnerabilidades divulgadas públicamente. Identificador único <code>CVE-AAAA-NNNN</code>. El registro puede traer descripción, productos afectados y referencias.</li>
+<li><strong>NVD</strong> (National Vulnerability Database): repositorio del <strong>NIST</strong> con información estructurada. CVE pone la identificación/catálogo; NVD agrega información y evaluación.</li>
+<li><strong>CVSS</strong> (Common Vulnerability Scoring System): marco para expresar la <strong>severidad</strong> con una puntuación y un vector, de <strong>0.0 a 10.0</strong>.</li>
+<li>CVSS expresa severidad; <strong>no equivale por sí solo al riesgo</strong> de una organización. Un CVSS alto no tiene la misma prioridad en todos los entornos.</li>
+</ul>
+<p class="lx-ojo">Ojo: tu .txt dice «al registro específico»; por el contexto es «riesgo».</p>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Repositorios y métricas públicas estandarizadas a nivel mundial: <strong>CVE</strong> (Common Vulnerabilities and Exposures), <strong>NVD</strong> (National Vulnerability Database del NIST) y el sistema de puntuación <strong>CVSS</strong> (Common Vulnerability Scoring System).</p>
@@ -102,7 +206,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c10-ciberterrorismo"><summary><span class="stitle">5 · Ciberterrorismo</span></summary>
+<details class="section-block sec" id="c10-ciberterrorismo" open><summary><span class="stitle">5 · Ciberterrorismo</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>La difusión deliberada de información falsa, engañosa o alarmista por medios digitales y redes sociales para sembrar miedo y causar daño directo a la reputación, la economía o la salud de personas e instituciones.</p>
@@ -116,7 +220,15 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c10-ataques"><summary><span class="stitle">6 · Tema 3: definición de ataque, bidireccionalidad físico-lógica y prevención contra recuperación</span></summary>
+<details class="section-block sec" id="c10-ataques" open><summary><span class="stitle">6 · Tema 3: definición de ataque, bidireccionalidad físico-lógica y prevención contra recuperación</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Ataque:</strong> la culminación de una amenaza; todo aquello que <em>ya sucedió o está sucediendo</em> y generó o genera algún daño o pérdida.</li>
+<li>Ataques lógicos = ciberataques, ataques informáticos. Ataque lógico ↔ ataque físico.</li>
+<li>Nunca minimizar un ataque: hace que se repita.</li>
+<li><strong>Prevenir</strong> ataques y en menor medida corregirlos. ¿Qué cuesta más? <strong>Recuperarse.</strong></li>
+</ul>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Inicio formal del Tema 3. Un <strong>ataque</strong> es la culminación de una amenaza: todo lo que ya sucedió o está sucediendo y generó o está generando un daño severo al activo (físico o lógico).</p>
@@ -171,7 +283,7 @@
 <li>Cinco tipos de análisis: estático, dinámico, SCA, de red y de configuración; y escaneo DAST, SAST y SCA.</li>
 <li>Los hallazgos se reportan por escrito y en lenguaje de negocio; nunca se promete «de palabra» que algo es seguro.</li>
 </ul></details>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-09.html">← Clase 09</a><button type="button" data-lx="leida" data-pagina="clase-10">Marcar como estudiada</button><a href="clase-11.html">Clase 11 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

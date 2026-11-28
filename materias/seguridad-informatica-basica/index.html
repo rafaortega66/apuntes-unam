@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
 <body>
 <button class="viewswitch" role="switch" aria-label="Cambiar vista: por tema o por clase">
@@ -22,6 +24,7 @@
 </div>
 
 <div class="grid" style="margin-bottom:26px">
+  <a class="card" style="--c:#E8735C" href="por-tema.html"><h3>📖 Leer para el final</h3><p>Mar 1 dic, 9:00, Q208 · por tema, por clase o solo listas</p></a>
   <a class="card" style="--c:#E8735C" href="evaluacion.html"><h3>Evaluación</h3><p>Criterios de evaluación</p></a>
   <a class="card" style="--c:#E8735C" href="material.html"><h3>Material</h3><p>Archivos de la profesora</p></a>
   <a class="card" style="--c:#E8735C" href="guia-final.html"><h3>📘 Guía final</h3><p>Todo el curso para el examen final</p></a>
@@ -38,213 +41,13 @@
 <details class="section-block collapsible"><summary>Bibliografía básica</summary><ul><li>Daltabuit — <em>La seguridad de la información</em></li><li>López &amp; Quezada — <em>Fundamentos de seguridad informática</em> (FI-UNAM)</li><li>Gómez — <em>Enciclopedia de la seguridad informática</em></li><li>Anonymous — <em>Maximum Security</em></li></ul></details>
 
 <div class="v-tema">
-<p class="tema-map-hint">Todos los temas y subtemas del plan. <span class="k">En azul</span>, lo que ya se vio en clase (enlaza a la clase). En gris, lo que falta.</p>
-
-<details class="section-block tema" id="tema-1" open><summary><span class="stitle">Tema 1 &mdash; Fundamentos te&oacute;ricos</span> <span class="thrs">&middot; Clases 01&ndash;05</span></summary><div class="tema-body">
-<ul class="subtemas">
-<li><span class="sn">1.1</span> Introducci&oacute;n</li>
-<ul>
-<li><span class="sn">1.1.1</span> <a href="clase-01.html">Concepto de la seguridad inform&aacute;tica</a> <span class="seen">Clase 01</span></li>
-<li><span class="sn">1.1.2</span> Evoluci&oacute;n hist&oacute;rica de la seguridad inform&aacute;tica</li>
-<li><span class="sn">1.1.3</span> <a href="clase-01.html">Objetivos de la seguridad inform&aacute;tica</a> <span class="seen">Clase 01</span></li>
-<li><span class="sn">1.1.4</span> <a href="clase-01.html">Principio de profundidad</a> <span class="seen">Clase 01</span></li>
-</ul>
-<li><span class="sn">1.2</span> <a href="clase-02.html">Normatividad de la seguridad inform&aacute;tica</a> <span class="seen">Clases 02, 03</span></li>
-<ul>
-<li><span class="sn">1.2.1</span> <a href="clase-03.html">Normas de seguridad a trav&eacute;s de la historia</a> <span class="seen">Clases 02, 03</span></li>
-<li><span class="sn">1.2.2</span> <a href="clase-03.html">Criterios comunes / ISO 15408</a> <span class="seen">Clases 02, 03</span></li>
-<li><span class="sn">1.2.3</span> <a href="clase-03.html">COBIT</a> <span class="seen">Clases 02, 03</span></li>
-<li><span class="sn">1.2.4</span> <a href="clase-03.html">Serie ISO 27000</a> <span class="seen">Clases 02, 03</span></li>
-</ul>
-<li><span class="sn">1.3</span> <a href="clase-04.html">Esquema de seguridad basado en criterios comunes: perfiles de protecci&oacute;n</a> <span class="seen">Clases 03, 04</span></li>
-<ul>
-<li><span class="sn">1.3.1</span> <a href="clase-03.html">Definici&oacute;n y prop&oacute;sito</a> <span class="seen">Clase 03</span></li>
-<li><span class="sn">1.3.2</span> <a href="clase-04.html">Estructura</a> <span class="seen">Clase 04 &mdash; metodolog&iacute;a de 11 partes</span></li>
-</ul>
-<li><span class="sn">1.4</span> <a href="clase-05.html">Servicios de seguridad</a> <span class="seen">Clases 04, 05 &mdash; a fondo en 05</span></li>
-<ul>
-<li><span class="sn">1.4.1</span> <a href="clase-05.html">Confidencialidad</a> <span class="seen">Clases 04, 05 &mdash; s&iacute;ndrome del bolero</span></li>
-<li><span class="sn">1.4.2</span> <a href="clase-05.html">Autenticaci&oacute;n</a> <span class="seen">Clases 04, 05 &mdash; 3 categor&iacute;as, biometr&iacute;a</span></li>
-<li><span class="sn">1.4.3</span> <a href="clase-05.html">Integridad</a> <span class="seen">Clases 04, 05 &mdash; factor humano</span></li>
-<li><span class="sn">1.4.4</span> <a href="clase-05.html">No repudio</a> <span class="seen">Clases 04, 05</span></li>
-<li><span class="sn">1.4.5</span> <a href="clase-05.html">Control de acceso</a> <span class="seen">Clases 04, 05</span></li>
-<li><span class="sn">1.4.6</span> <a href="clase-05.html">Disponibilidad</a> <span class="seen">Clases 04, 05</span></li>
-</ul>
-</ul>
-<p class="empty">La <a href="clase-01.html">Clase 01</a> tambi&eacute;n cubri&oacute; el ciclo <strong>PTCA/PDCA</strong>, <strong>auditor&iacute;as</strong> (internas/externas, hallazgos) y el <strong>modelo de contexto</strong> (agentes &rarr; amenazas &rarr; vulnerabilidades &rarr; riesgos &rarr; mecanismos &rarr; bienes) &mdash; conceptos de gesti&oacute;n que tambi&eacute;n tocan los Temas 2 y 5.</p>
-</div></details>
-
-<details class="section-block tema" id="tema-2" open><summary><span class="stitle">Tema 2 &mdash; Amenazas y vulnerabilidades</span> <span class="thrs">&middot; Clases 06&ndash;10</span></summary><div class="tema-body">
-<ul class="subtemas">
-<li><span class="sn">2.1</span> <a href="clase-06.html">Amenazas</a> <span class="seen">Clase 06</span></li>
-<ul>
-<li><span class="sn">2.1.1</span> <a href="clase-06.html">Definición</a> <span class="seen">Clase 06</span></li>
-<li><span class="sn">2.1.2</span> <a href="clase-06.html">Fuentes de amenaza</a> <span class="seen">Clase 06 &mdash; las 5 fuentes de origen</span></li>
-</ul>
-<li><span class="sn">2.2</span> <a href="clase-10.html">Vulnerabilidades</a> <span class="seen">Clases 07, 08, 09, 10</span></li>
-<ul>
-<li><span class="sn">2.2.1</span> <a href="clase-07.html">Definición</a> <span class="seen">Clase 07</span></li>
-<li><span class="sn">2.2.2</span> <a href="clase-07.html">Tipos de vulnerabilidades</a> <span class="seen">Clase 07 — 6 clasificaciones</span></li>
-</ul></ul>
-<p class="empty">La <a href="clase-06.html">Clase 06</a> tambi&eacute;n cubri&oacute; las clasificaciones de amenazas por flujo de informaci&oacute;n (intercepci&oacute;n/interrupci&oacute;n/modificaci&oacute;n/suplantaci&oacute;n), por objetivo (intencionadas/no intencionadas) y por ubicaci&oacute;n (internas/externas), y la f&oacute;rmula del riesgo (Riesgo = Ocurrencia &times; Consecuencia). La <a href="clase-08.html">Clase 08</a> profundiz&oacute; en la distinci&oacute;n amenaza/vulnerabilidad (regla de "falta de.../carece de..."), vulnerabilidades humanas (contrase&ntilde;as, fotos con IA, im&aacute;genes de menores), un ejercicio de 20 reactivos, y casos reales (L&iacute;nea 12 del Metro).</p>
-</div></details>
-
-<details class="section-block tema" id="tema-3" open><summary><span class="stitle">Tema 3 &mdash; Identificaci&oacute;n de ataques y t&eacute;cnicas de intrusi&oacute;n</span> <span class="thrs">&middot; Clases 10, 12&ndash;14</span></summary><div class="tema-body">
-<ul class="subtemas">
-<li><span class="sn">3.1</span> Ataques.</li>
-<ul>
-<li><span class="sn">3.1.1</span> <a href="clase-10.html">Definición</a> <span class="seen">Clase 10</span></li>
-<li><span class="sn">3.1.2</span> Ataques inherentes a las redes.</li>
-<li><span class="sn">3.1.3</span> <a href="clase-12.html#c12-intencion">Tipos.</a> <span class="seen">Clase 12 &mdash; intención, lugar, evidencia</span></li>
-<li><span class="sn">3.1.4</span> <a href="clase-12.html#c12-etapas">Etapas de un ataque.</a> <span class="seen">Clase 12 &mdash; preparación, activación, ejecución</span></li>
-</ul>
-<li><span class="sn">3.2</span> Reconocimiento y Obtención de Información.</li>
-<ul>
-<li><span class="sn">3.2.1</span> Bases de datos públicas.</li>
-<li><span class="sn">3.2.2</span> WEB.</li>
-<li><span class="sn">3.2.3</span> DNS.</li>
-<li><span class="sn">3.2.4</span> Keyloggers.</li>
-<li><span class="sn">3.2.5</span> <a href="clase-13.html#c13-intrusion">Ingeniería social.</a> <span class="seen">Clase 13 &mdash; phishing, spear phishing, pretexting</span></li>
-<li><span class="sn">3.2.6</span> Otros.</li>
-</ul>
-<li><span class="sn">3.3</span> Identificación de vulnerabilidades.</li>
-<ul>
-<li><span class="sn">3.3.1</span> Ataques a redes telefónicas.</li>
-<li><span class="sn">3.3.2</span> Ataques a la telefonía inalámbrica.</li>
-<li><span class="sn">3.3.3</span> Barrido de puertos.</li>
-<li><span class="sn">3.3.4</span> Identificación de firewalls.</li>
-<li><span class="sn">3.3.5</span> Identificación de sistemas operativos / Fingerprinting.</li>
-<li><span class="sn">3.3.6</span> Escaneo a redes inalámbricas.</li>
-<li><span class="sn">3.3.7</span> Instalaciones físicas.</li>
-<li><span class="sn">3.3.8</span> Configuración de servicios y servidores.</li>
-<li><span class="sn">3.3.9</span> Software.</li>
-<li><span class="sn">3.3.10</span> Otros.</li>
-</ul>
-<li><span class="sn">3.4</span> Explotación y obtención de acceso a sistemas y redes.</li>
-<ul>
-<li><span class="sn">3.4.1</span> Introducción a Metasploit.</li>
-<li><span class="sn">3.4.2</span> Metodología OSSSTM v.3.</li>
-<li><span class="sn">3.4.3</span> Pentesting.</li>
-<li><span class="sn">3.4.4</span> Manejo de exploits y análisis de vulnerabilidades en la red.</li>
-<li><span class="sn">3.4.5</span> Promiscuidad en redes.</li>
-<li><span class="sn">3.4.6</span> Robo de identidad.</li>
-<li><span class="sn">3.4.7</span> Engaño a firewalls y detectores de intrusos.</li>
-<li><span class="sn">3.4.8</span> Vulnerabilidades en el software.</li>
-<li><span class="sn">3.4.9</span> Ataques a contraseñas.</li>
-<li><span class="sn">3.4.10</span> Debilidad de los protocolos de red.</li>
-<li><span class="sn">3.4.11</span> Ataques a servicios.</li>
-<li><span class="sn">3.4.12</span> Negación de servicio.</li>
-<li><span class="sn">3.4.13</span> Ataques a redes inalámbricas.</li>
-</ul>
-<li><span class="sn">3.5</span> Mantener el acceso a sistemas comprometidos.</li>
-<ul>
-<li><span class="sn">3.5.1</span> Puertas traseras.</li>
-<li><span class="sn">3.5.2</span> Caballos de Troya.</li>
-<li><span class="sn">3.5.3</span> Rootkits.</li>
-<li><span class="sn">3.5.4</span> Otros.</li>
-</ul>
-<li><span class="sn">3.6</span> Eliminación de evidencias.</li>
-<ul>
-<li><span class="sn">3.6.1</span> Eliminación de evidencias.</li>
-<li><span class="sn">3.6.2</span> Ocultar Información.</li>
-<li><span class="sn">3.6.3</span> Estenografía.</li>
-<li><span class="sn">3.6.4</span> Nuevos métodos.</li>
-</ul>
-<li><span class="sn">3.7</span> Mecanismos de seguridad.</li>
-<ul>
-<li><span class="sn">3.7.1</span> Definición y objetivos.</li>
-<li><span class="sn">3.7.2</span> Tipos de mecanismos de seguridad.</li>
-</ul></ul>
-</div></details>
-
-<details class="section-block tema" id="tema-4" open><summary><span class="stitle">Tema 4 &mdash; Pol&iacute;ticas de seguridad inform&aacute;tica de la organizaci&oacute;n</span> <span class="thrs">&middot; Clases 15–18</span></summary><div class="tema-body">
-<ul class="subtemas">
-<li><span class="sn">4.1</span> <a href="clase-15.html#c15-definicion">Políticas de seguridad informática.</a> <span class="seen">Clase 15</span></li>
-<ul>
-<li><span class="sn">4.1.1</span> <a href="clase-15.html#c15-sanciones">Objetivo de una política de seguridad.</a> <span class="seen">Clase 15</span></li>
-<li><span class="sn">4.1.2</span> Misión y visión de la organización.</li>
-<li><span class="sn">4.1.3</span> <a href="clase-15.html#c15-principios">Principios fundamentales de las políticas de seguridad.</a> <span class="seen">Clases 15, 16</span></li>
-<li><span class="sn">4.1.4</span> <a href="clase-17.html#c17-modelos">Modelos de seguridad.</a> <span class="seen">Clase 17</span></li>
-<li><span class="sn">4.1.5</span> Desarrollo de políticas orientadas a servicios de seguridad.</li>
-<li><span class="sn">4.1.6</span> <a href="clase-17.html#c17-fases">Publicación y difusión de las políticas de seguridad.</a> <span class="seen">Clase 17</span></li>
-</ul>
-<li><span class="sn">4.2</span> <a href="clase-17.html#c17-contingencia">Procedimientos y planes de contingencia.</a> <span class="seen">Clase 17</span></li>
-<ul>
-<li><span class="sn">4.2.1</span> <a href="clase-17.html#c17-contingencia">Procedimientos preventivos.</a> <span class="seen">Clase 17</span></li>
-<li><span class="sn">4.2.2</span> <a href="clase-17.html#c17-contingencia">Procedimientos correctivos.</a> <span class="seen">Clase 17</span></li>
-<li><span class="sn">4.2.3</span> <a href="clase-18.html#c18-subplanes">Planes de contingencia.</a> <span class="seen">Clases 17, 18</span></li>
-</ul></ul>
-</div></details>
-
-<details class="section-block tema off" id="tema-5"><summary><span class="stitle">Tema 5 &mdash; An&aacute;lisis y gesti&oacute;n de los riesgos</span> <span class="thrs">&middot; sin ver</span></summary><div class="tema-body">
-<ul class="subtemas">
-<li><span class="sn">5.1</span> Terminología básica.</li>
-<ul>
-<li><span class="sn">5.1.1</span> Activos.</li>
-<li><span class="sn">5.1.2</span> Riesgo.</li>
-<li><span class="sn">5.1.3</span> Aceptación.</li>
-<li><span class="sn">5.1.4</span> Análisis del riesgo.</li>
-<li><span class="sn">5.1.5</span> Manejo del riesgo.</li>
-<li><span class="sn">5.1.6</span> Evaluación.</li>
-<li><span class="sn">5.1.7</span> Impacto.</li>
-<li><span class="sn">5.1.8</span> Pérdida esperada.</li>
-<li><span class="sn">5.1.9</span> Vulnerabilidad.</li>
-<li><span class="sn">5.1.10</span> Amenaza.</li>
-<li><span class="sn">5.1.11</span> Riesgo residual.</li>
-<li><span class="sn">5.1.12</span> Controles.</li>
-</ul>
-<li><span class="sn">5.2</span> Análisis cuantitativo.</li>
-<li><span class="sn">5.3</span> Análisis cualitativo.</li>
-<li><span class="sn">5.4</span> Pasos del análisis de riesgo.</li>
-<ul>
-<li><span class="sn">5.4.1</span> Identificación y evaluación de los activos.</li>
-<li><span class="sn">5.4.2</span> Identificación de amenazas.</li>
-<li><span class="sn">5.4.3</span> Identificación de vulnerabilidades.</li>
-<li><span class="sn">5.4.4</span> Impacto de la ocurrencia de una amenaza.</li>
-<li><span class="sn">5.4.5</span> Controles en el lugar.</li>
-<li><span class="sn">5.4.6</span> Riesgos residuales.</li>
-<li><span class="sn">5.4.7</span> Identificación de los controles adicionales.</li>
-<li><span class="sn">5.4.8</span> Preparación de un informe del análisis del riesgo.</li>
-</ul>
-<li><span class="sn">5.5</span> Análisis costo-beneficio.</li>
-<ul>
-<li><span class="sn">5.5.1</span> Metodologías certificables</li>
-</ul></ul>
-</div></details>
-
-<details class="section-block tema off" id="tema-6"><summary><span class="stitle">Tema 6 &mdash; Entorno social, &eacute;tica inform&aacute;tica e impacto econ&oacute;mico</span> <span class="thrs">&middot; sin ver</span></summary><div class="tema-body">
-<ul class="subtemas">
-<li><span class="sn">6.1</span> Delito informático.</li>
-<li><span class="sn">6.2</span> Marco legal mexicano.</li>
-<ul>
-<li><span class="sn">6.2.1</span> Acceso ilícito a sistemas.</li>
-<li><span class="sn">6.2.2</span> Código Penal.</li>
-<li><span class="sn">6.2.3</span> Derechos de Autor.</li>
-<li><span class="sn">6.2.4</span> Actualidad de la legislación sobre delitos informáticos.</li>
-<li><span class="sn">6.2.5</span> Protección de la información.</li>
-<li><span class="sn">6.2.6</span> Instituto Federal de Acceso a la Información.</li>
-</ul>
-<li><span class="sn">6.3</span> Ley Modelo  (CNUDMI).</li>
-<li><span class="sn">6.4</span> Legislaciones Internacionales.</li>
-<ul>
-<li><span class="sn">6.4.1</span> Legislación de Estados Unidos de América en Materia Informática.</li>
-<li><span class="sn">6.4.2</span> Legislación de Australia en Materia Informática.</li>
-<li><span class="sn">6.4.3</span> Legislación de España en Materia Informática.</li>
-<li><span class="sn">6.4.4</span> Otras legislaciones.</li>
-</ul>
-<li><span class="sn">6.5</span> Ética informática.</li>
-<ul>
-<li><span class="sn">6.5.1</span> Concepto de ética informática.</li>
-<li><span class="sn">6.5.2</span> Códigos deontológico en informática.</li>
-<li><span class="sn">6.5.3</span> Contenidos de la ética informática.</li>
-<li><span class="sn">6.5.4</span> Actualidad de la ética informática.</li>
-<li><span class="sn">6.5.5</span> Psicología del intruso.</li>
-<li><span class="sn">6.5.6</span> Códigos de ética.</li>
-</ul>
-<li><span class="sn">6.6</span> Impacto social de la seguridad informática.</li>
-<li><span class="sn">6.7</span> Impacto económico de la seguridad informática.</li>
-</ul>
-</div></details>
+<p class="empty" style="padding:8px 0 16px">Los 6 temas, con todo lo visto. Para las puras definiciones y pasos: <a href="listas.html">Solo listas</a>.</p>
+<div class="lx-tema" data-lx-pagina="tema-1"><a class="clase-link" href="tema-1.html"><span class="cl-n">Tema 1</span><span class="cl-t">Clases 1–5</span><span class="cl-d">Fundamentos teóricos</span></a><ul><li><a href="tema-1.html#s0">1.1 Concepto, ciclo de vida, auditorías y principios</a></li><li><a href="tema-1.html#s1">1.2 Normatividad</a></li><li><a href="tema-1.html#s2">1.3 Esquema de seguridad y perfiles de protección</a></li><li><a href="tema-1.html#s3">1.4 Servicios de seguridad</a></li></ul></div>
+<div class="lx-tema" data-lx-pagina="tema-2"><a class="clase-link" href="tema-2.html"><span class="cl-n">Tema 2</span><span class="cl-t">Clases 6–10</span><span class="cl-d">Amenazas y vulnerabilidades</span></a><ul><li><a href="tema-2.html#s0">2.1 Amenazas</a></li><li><a href="tema-2.html#s1">2.2 Vulnerabilidades: definición, tipos y cómo identificarlas</a></li><li><a href="tema-2.html#s2">2.2 Amenaza contra vulnerabilidad (práctica)</a></li><li><a href="tema-2.html#s3">2.2 Análisis y escaneo de vulnerabilidades, CVE, NVD y CVSS</a></li></ul></div>
+<div class="lx-tema" data-lx-pagina="tema-3"><a class="clase-link" href="tema-3.html"><span class="cl-n">Tema 3</span><span class="cl-t">Clases 10, 12–14</span><span class="cl-d">Ataques, técnicas de intrusión y mecanismos</span></a><ul><li><a href="tema-3.html#s0">3.1 Ataques: definición, clasificación y etapas</a></li><li><a href="tema-3.html#s1">3.2 Atacantes</a></li><li><a href="tema-3.html#s2">3.3–3.6 Técnicas de intrusión</a></li><li><a href="tema-3.html#s3">3.7 Mecanismos de seguridad</a></li></ul></div>
+<div class="lx-tema" data-lx-pagina="tema-4"><a class="clase-link" href="tema-4.html"><span class="cl-n">Tema 4</span><span class="cl-t">Clases 15–18</span><span class="cl-d">Políticas de seguridad y planes de contingencia</span></a><ul><li><a href="tema-4.html#s0">4.1 Políticas: definición, actualización, objetivos y principios</a></li><li><a href="tema-4.html#s1">4.1 Cómo se redactan y desarrollan</a></li><li><a href="tema-4.html#s2">4.1.4 Modelos de seguridad</a></li><li><a href="tema-4.html#s3">4.2 Planes de contingencia</a></li></ul></div>
+<div class="lx-tema" data-lx-pagina="tema-5"><a class="clase-link" href="tema-5.html"><span class="cl-n">Tema 5</span><span class="cl-t">Clases 19–20</span><span class="cl-d">Análisis y gestión de riesgos</span></a><ul><li><a href="tema-5.html#s0">5.1 Terminología y recopilación de información</a></li><li><a href="tema-5.html#s1">5.2–5.4 Cuantitativo, cualitativo y los 8 pasos</a></li><li><a href="tema-5.html#s2">5.5 Costos, gestión, técnicas y matriz de riesgos</a></li></ul></div>
+<div class="lx-tema" data-lx-pagina="tema-6"><a class="clase-link" href="tema-6.html"><span class="cl-n">Tema 6</span><span class="cl-t">Clase 21</span><span class="cl-d">Auditoría y ética informática</span></a><ul><li><a href="tema-6.html#s0">Auditoría informática</a></li><li><a href="tema-6.html#s1">6.5 Ética informática, códigos y principios</a></li></ul></div>
 </div>
 
 <div class="v-clase">

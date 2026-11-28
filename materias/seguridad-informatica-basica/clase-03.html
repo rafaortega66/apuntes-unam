@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 03</h2>
@@ -17,7 +19,9 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase3.m4a</code>, verificado contra el cuaderno del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase03-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase03-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
-
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c3-normas-estandares">Normas, estándares y normatividad</a></li><li><a href="#c3-tcsec">TCSEC — Trusted Computer System Evaluation Criteria</a></li><li><a href="#c3-itsec">ITSEC — Information Technology Security Evaluation Criteria</a></li><li><a href="#c3-ctcpec">CTCPEC — Canadian Trusted Computer Product Evaluation Criteria</a></li><li><a href="#c3-common-criteria">Common Criteria / ISO-IEC 15408</a></li><li><a href="#c3-bs7799">BS 7799 → ISO/IEC 17799 → serie ISO/IEC 27000</a></li><li><a href="#c3-27002-2022">ISO/IEC 27002:2022 (febrero de 2022)</a></li><li><a href="#c3-hipaa-nist-cobit">HIPAA · NIST · COBIT</a></li><li><a href="#c3-ejemplos">Ejemplos y casos de la clase</a></li></ol></nav>
+<p class="lx-sin">✍️ No hay .txt tuyo de esta clase.</p><!--/lx:arriba-->
 
 <details class="section-block sec" id="c3-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
@@ -28,7 +32,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c3-normas-estandares"><summary><span class="stitle">Normas, estándares y normatividad</span></summary>
+<details class="section-block sec" id="c3-normas-estandares" open><summary><span class="stitle">Normas, estándares y normatividad</span></summary>
 <ul>
 <li><strong>Normas</strong> (textual): «algo que es obligatorio».</li>
 <li><strong>Estándares</strong> (textual): «algo que te estoy recomendando, son recomendaciones».</li>
@@ -44,7 +48,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-tcsec"><summary><span class="stitle">TCSEC — Trusted Computer System Evaluation Criteria</span></summary>
+<details class="section-block sec" id="c3-tcsec" open><summary><span class="stitle">TCSEC — Trusted Computer System Evaluation Criteria</span></summary>
 <ul>
 <li>Desarrollado por el <strong>Departamento de Defensa de EE. UU.</strong> en <strong>1983</strong>, a nivel militarizado. Apodo: <strong>"Libro Naranja"</strong>.</li>
 <li>Divisiones jerárquicas de seguridad:
@@ -63,7 +67,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-itsec"><summary><span class="stitle">ITSEC — Information Technology Security Evaluation Criteria</span></summary>
+<details class="section-block sec" id="c3-itsec" open><summary><span class="stitle">ITSEC — Information Technology Security Evaluation Criteria</span></summary>
 <ul>
 <li>Estándar de la <strong>Comisión Europea</strong> (1990/1991), con varios países colaboradores. Evalúa la confianza en TI con <strong>dos parámetros</strong>:
 <ol>
@@ -79,7 +83,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-ctcpec"><summary><span class="stitle">CTCPEC — Canadian Trusted Computer Product Evaluation Criteria</span></summary>
+<details class="section-block sec" id="c3-ctcpec" open><summary><span class="stitle">CTCPEC — Canadian Trusted Computer Product Evaluation Criteria</span></summary>
 <ul>
 <li>Criterios <strong>canadienses</strong> de <strong>1988</strong>, enfocados <strong>exclusivamente en productos</strong> informáticos de confianza.</li>
 <li><strong>Ocho niveles</strong> de confianza: <strong>T0 a T7</strong>.</li>
@@ -91,7 +95,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-common-criteria"><summary><span class="stitle">Common Criteria / ISO-IEC 15408</span></summary>
+<details class="section-block sec" id="c3-common-criteria" open><summary><span class="stitle">Common Criteria / ISO-IEC 15408</span></summary>
 <p>Unificación internacional de agencias gubernamentales para homogeneizar la seguridad de productos, servicios y sistemas a nivel global. Escala de <strong>siete niveles de garantía de evaluación: EAL1 a EAL7</strong>.</p>
 <p><strong>Tres públicos destinatarios:</strong></p>
 <ul>
@@ -120,7 +124,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-bs7799"><summary><span class="stitle">BS 7799 → ISO/IEC 17799 → serie ISO/IEC 27000</span></summary>
+<details class="section-block sec" id="c3-bs7799" open><summary><span class="stitle">BS 7799 → ISO/IEC 17799 → serie ISO/IEC 27000</span></summary>
 <ul>
 <li><strong>BS 7799</strong> — Reino Unido, <strong>1995</strong>. Cambio de enfoque: protección <strong>integral</strong> de la información en toda la empresa (personas, contratos, accesos…). Dos partes:
 <ol>
@@ -142,7 +146,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-27002-2022"><summary><span class="stitle">ISO/IEC 27002:2022 (febrero de 2022)</span></summary>
+<details class="section-block sec" id="c3-27002-2022" open><summary><span class="stitle">ISO/IEC 27002:2022 (febrero de 2022)</span></summary>
 <ul>
 <li>Título oficial: «Seguridad de la información, ciberseguridad y protección de la privacidad — Controles de seguridad de la información».</li>
 <li>Estructura condensada: de <strong>14 dominios</strong> a <strong>4 secciones de control + 2 anexos</strong>.</li>
@@ -158,7 +162,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-hipaa-nist-cobit"><summary><span class="stitle">HIPAA · NIST · COBIT</span></summary>
+<details class="section-block sec" id="c3-hipaa-nist-cobit" open><summary><span class="stitle">HIPAA · NIST · COBIT</span></summary>
 <ul>
 <li><strong>HIPAA</strong> — Ley de Portabilidad y Responsabilidad del Seguro Médico (EE. UU., <strong>1996</strong>); protege la confidencialidad de los datos médicos de las personas.</li>
 <li><strong>NIST</strong> — Instituto Nacional de Estándares y Tecnología de EE. UU.; promueve innovación y competitividad industrial mediante estándares, tecnología y <strong>ciencia de la medición</strong>.</li>
@@ -177,7 +181,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c3-ejemplos"><summary><span class="stitle">Ejemplos y casos de la clase</span></summary>
+<details class="section-block sec" id="c3-ejemplos" open><summary><span class="stitle">Ejemplos y casos de la clase</span></summary>
 <ul>
 <li><strong>NOM vs. NMX (México):</strong> solo la NOM es obligatoria por ley; la NMX es recomendación.</li>
 <li><strong>OSI / ISO 7498:</strong> un <em>switch</em> de Capa 2 comercial debe cumplir los criterios de la Capa de Enlace para tener compatibilidad global.</li>
@@ -228,7 +232,7 @@
 <li>ISO/IEC 27002:2022 condensó 14 dominios (edición 2013) en 4 secciones + 2 anexos, con buenas prácticas desde la Cláusula 5.</li>
 <li>COBIT es la base prioritaria para diseñar matrices de riesgo con el código de colores rojo/naranja/amarillo/verde.</li>
 </ul></details>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-02.html">← Clase 02</a><button type="button" data-lx="leida" data-pagina="clase-03">Marcar como estudiada</button><a href="clase-04.html">Clase 04 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

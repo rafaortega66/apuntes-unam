@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 04</h2>
@@ -18,7 +20,9 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase4.m4a</code>, verificado contra el cuaderno del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase04-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase04-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
-
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c4-esquema-seguridad">El esquema de seguridad — componentes centrales</a></li><li><a href="#c4-metodologia-pp">Metodología mediante perfiles de protección — las 11 partes</a></li><li><a href="#c4-amenaza-estructura">Amenazas — agente + ataque + bien</a></li><li><a href="#c4-servicios-seguridad">Servicios de seguridad — ¿cómo vamos a proteger al bien?</a></li><li><a href="#c4-ejemplos">Ejemplos y casos mencionados en clase</a></li></ol></nav>
+<p class="lx-sin">✍️ No hay .txt tuyo de esta clase.</p><!--/lx:arriba-->
 
 <details class="section-block sec" id="c4-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
@@ -30,7 +34,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c4-esquema-seguridad"><summary><span class="stitle">El esquema de seguridad — componentes centrales</span></summary>
+<details class="section-block sec" id="c4-esquema-seguridad" open><summary><span class="stitle">El esquema de seguridad — componentes centrales</span></summary>
 <p>La Dra. Quezada dedicó la mayor parte de la clase a este desglose conceptual. El diagrama de abajo reproduce el esquema que trazó en el pizarrón: del <strong>entorno</strong> a la <strong>implementación</strong>. Los componentes, en orden de construcción:</p>
 
 <figure style="margin:16px 0 6px">
@@ -124,7 +128,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c4-metodologia-pp"><summary><span class="stitle">Metodología mediante perfiles de protección — las 11 partes</span></summary>
+<details class="section-block sec" id="c4-metodologia-pp" open><summary><span class="stitle">Metodología mediante perfiles de protección — las 11 partes</span></summary>
 
 <p class="empty">En el audio la profesora mostró un resumen en pantalla y profundizó en las primeras fases; <strong>no</strong> desglosó formalmente una por una las 11 partes en orden estricto (Justificación y Arquitectura no se definieron individualmente antes del cierre). Abajo, la definición del temario más lo que amplió en clase.</p>
 
@@ -172,7 +176,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c4-amenaza-estructura"><summary><span class="stitle">Amenazas — agente + ataque + bien</span></summary>
+<details class="section-block sec" id="c4-amenaza-estructura" open><summary><span class="stitle">Amenazas — agente + ataque + bien</span></summary>
 <ul>
 <li><strong>Bien (activo):</strong> el elemento físico o lógico que se desea resguardar (ejemplo recurrente en clase: el cañón/proyector del salón).</li>
 <li><strong>Estructura de una amenaza (según el temario):</strong> <strong>agente</strong> que representa la amenaza + <strong>ataque</strong> que ejecuta + <strong>bien</strong> que es el sujeto del ataque.</li>
@@ -188,7 +192,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c4-servicios-seguridad"><summary><span class="stitle">Servicios de seguridad — ¿cómo vamos a proteger al bien?</span></summary>
+<details class="section-block sec" id="c4-servicios-seguridad" open><summary><span class="stitle">Servicios de seguridad — ¿cómo vamos a proteger al bien?</span></summary>
 <p>Son los mecanismos que <strong>responden a las necesidades de seguridad</strong> que la organización requiere satisfacer para mantener su nivel de protección.</p>
 <p><strong>6 servicios:</strong></p>
 <ol>
@@ -209,7 +213,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c4-ejemplos"><summary><span class="stitle">Ejemplos y casos mencionados en clase</span></summary>
+<details class="section-block sec" id="c4-ejemplos" open><summary><span class="stitle">Ejemplos y casos mencionados en clase</span></summary>
 <ul>
 <li><strong>El cañón/proyector del salón:</strong> caso recurrente para ejemplificar el entorno físico (techo, goteras, filtraciones, polvo en filtros, calentamiento del equipo) y la necesidad de controlar el acceso.</li>
 <li><strong>Examen de admisión de la UNAM:</strong> ejemplo sobre la falta de consideración del entorno de seguridad completo al migrar o implementar esquemas — no prever dispositivos externos, software de terceros o la complicidad de usuarios.</li>
@@ -264,7 +268,7 @@
 <li>Los objetivos de seguridad se redactan con verbo en infinitivo, específicos, en máximo 2 renglones; los requerimientos se apoyan en ISO/IEC 15408 y se dividen en funcionales y de garantía.</li>
 <li>Los 6 servicios de seguridad son Confidencialidad, Integridad, Disponibilidad (tríada CIA), Control de acceso, Autenticación y No repudio.</li>
 </ul></details>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-03.html">← Clase 03</a><button type="button" data-lx="leida" data-pagina="clase-04">Marcar como estudiada</button><a href="clase-05.html">Clase 05 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

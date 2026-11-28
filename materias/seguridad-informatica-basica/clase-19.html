@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 19</h2>
@@ -18,8 +20,124 @@
   <p class="prof">📝 <a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase19-2026-11-10.txt" target="_blank">Apuntes de la clase: texto original (TXT)</a></p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase19-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase19-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c19-preguntas">Las tres preguntas y la terminología</a></li><li><a href="#c19-recopilar">Recopilar información y el apoyo de la alta dirección</a></li><li><a href="#c19-residual">Riesgo residual y pérdidas esperadas</a></li><li><a href="#c19-metodos">Análisis cuantitativo (ALE) contra cualitativo</a></li><li><a href="#c19-pasos">Los 8 pasos del análisis de riesgos y el informe</a></li><li><a href="#c19-periodicidad">Cada cuándo, la matriz FODA y cómo cotizar</a></li></ol></nav>
+<details class="section-block sec lx-txt" id="c19-apuntes"><summary><span class="stitle">✍️ Mis apuntes de esta clase (.txt)</span></summary>
+<pre>Apuntes SIB 10/11/26
 
-<details class="section-block sec" id="c19-examen" open><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
+Tema V.- Análisis de riesgos
+
+Contesta las 3 preguntas de seguridad
+1.-¿Qué quiero proteger?
+2.-¿De qué lo quiero proteger?
+3.-¿Cómo lo quiero proteger?
+
+En un proceso de ánalisis del riesgo debe considerarse la siguiente terminología:
+1.-Activo
+2.-Riesgo
+3.-Aceptación del riesgo
+4.-Análisis del riesgo: uso sistemático de información disponible para identificar las fuentes y para estimar qué tan seguido determinados eventos no deseados pueden ocurrir y la magnitud de sus consecuencias.
+
+Tabla 1.1 UN EJEMPLO DE LA CLASIFICACIÓN DEL RIESGO
+Cálculo del riesgo de
+ incidencias por año	Clasificación
+		0 					Ninguna
+		1-3					Baja
+		4-7					Media
+		8-14				Alta
+		15-19				Crítica
+		20-30				Extrema
+
+5.-Manejo del riesgo: proceso de identificación, control y minimización o eliminación de riesgos de seguridad que pueden adfectar sistemas de información, por un costo aceptable.
+
+6.-Evaluación del riesgo: comparación de los resultadosde un análisis del riesgo con los criterios estándares del riesgo u otros criterios de decisión.
+
+7.-Impacto: pérdida como resultado de la actividad de una amenaza.
+
+8.-Pérdida esperada: el impacto antícipado y negativo a los activos debido a una manifestación de la amenaza.
+
+9.-Vulnerabilidad
+
+10.-Amenaza
+
+11.-Riesgo residual: el nivel de riesgo que queda después de la consideración de todas las medidas necesarias, los niveles de vulnerabilidad y las amenazas relacionadas.
+
+12.-Control.
+
+Se requiere apoyo de la alta dirección quien debe informarle a todo el personal las actividades que se van a realizar, quiénes interactuarán con el personal, la disposición y disponibilidad que debe existir para que el análisis de riesgos sea exitoso.
+
+Un análisis de riesgos requiere de tiempo para que la información recabada sea veraz y lo más apegado posible a la realidad, de otra manera, esta información no permitirá un buen análisis y por ende la contestación a las preguntas de seguridad serían parciales o erróneas.
+
+Es importante tomar en cuenta que quien realiza el análisis de riesgos debe recabar la información adecuadamente, se pueden emplear las técnicas para ello
+a)Entrevistas		b)Cuestionarios		c)Checklist
+Sin embargo, siempre debe quedar evidencia de ello.
+
+AMENAZA AMENAZA AMENAZA
+	|		|		|
+	  VULNERABILIDAD
+	  -----------------CONTROLES
+	  		|
+	  	  ACTIVO
+	  	  	|
+	  	  IMPACTO-&gt;{DESTRUCCIÓN, DENEGACIÓN DE SERVICIOS,
+	  	  				REVELACIÓN, MODIFICACIÓN}
+
+Figura 1: Relaciones entre los elementos de un análisis de riesgo
+
+-------------------
+
+Tipos de análisis de riesgo
+Existen dos tipos esenciales del análisis del riesgo.
+
+1.-Análisis cuantitativo del riesgo
+Expectativa de Pérdida Anual (ALE) o Costo Anual Estimado (EAC), el cual es calculado para un cierto acontecimiento simplemente multiplicando la frecuencia de la ocurrencia de la amenaza por el valor del activo o clasificación del daño.
+*Estadísticas	*Proyecciones	*Aplicación de fórmulas matemáticas
+*Cálculos matemáticos	*Porcentajes	*Proyecciones	*Costo	*$$$
+
+2.-Análisis cualitativo del riesgo
+Cualidades: colores, figuras, palabras, etc.
+
+Ambos tipos del análisis del riesgo hacen uso de los siguientes elementos interrelacionados:
+a)Amenazas		b)Vulnerabilidades		c)Controles
+Disuasivos, preventivos, correctivos y detectores
+
+Continuidad de actividades		|	Color 	 |
+No hay evento 					|	Verde 	 |	Nada
+Eventualidades en 1 o 2 áreas	|	Amarillo |	Medio
+Eventualidades en mas de 3 		|	Rojo	 |	Mucho
+
+
+Análisis de riesgos
+Pasos del análisis del riesgo
+
+Cualquier análisis del riesgo de seguridad debe indicar:
+	-El actual nivel de riesgo
+	-Las consecuencias probables
+	-Qué hacer con el riesgo residual si es muy alto.
+
+El proceso de análisis del riesgo consiste en ocho pasos interrelacionados:
+
+¿Qué se quiere proteger?
+	1.-Identificar y evaluar los activos
+¿De qué se quiere proteger?
+	2.-Identificar las amenazas correspondientes
+	3.-Identificar/describir vulnerabilidades
+	4.-Determinar el impacto de la ocurrencia de una amenaza
+¿Cómo se va a proteger?
+5.-Controles en el lugar
+6.-Determinar los riesgos residuales (conclusiones)
+7.-Identificar los controles adicionales (recomendaciones)
+
+8.-Realizar el informe de análisis de riesgos
+
+¿Cada cuánto hacer un análisis de riesgos?
+Cada que haya cambios significativos
+
+Algunos departamentos -&gt; Matriz FODAx</pre>
+<p><a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase19-2026-11-10.txt" target="_blank">Abrir el archivo .txt</a></p>
+</details><!--/lx:arriba-->
+
+<details class="section-block sec" id="c19-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
 <li><strong>Las tres preguntas de seguridad y su orden estricto.</strong><span class="evid">Evidencia: las anotó y preguntó al grupo, corrigió que no se cambie el orden y las usó para estructurar los ocho pasos.</span></li>
 <li><strong>Terminología: aceptación, manejo, evaluación, pérdidas esperadas y riesgo residual.</strong><span class="evid">Evidencia: dedicó el primer bloque a definirlos e insistió en el riesgo residual y en suponer siempre lo peor.</span></li>
@@ -29,7 +147,21 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c19-preguntas"><summary><span class="stitle">1 · Las tres preguntas y la terminología</span></summary>
+<details class="section-block sec" id="c19-preguntas" open><summary><span class="stitle">1 · Las tres preguntas y la terminología</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>Las 3 preguntas (en orden):</strong> ¿Qué quiero proteger? → ¿De qué? → ¿Cómo?</p>
+<p><strong>Terminología (12):</strong> activo, riesgo, aceptación del riesgo, análisis, manejo, evaluación, impacto, pérdida esperada, vulnerabilidad, amenaza, riesgo residual, control.</p>
+<ul>
+<li><strong>Análisis del riesgo:</strong> uso sistemático de información disponible para identificar las fuentes y estimar qué tan seguido pueden ocurrir eventos no deseados y la magnitud de sus consecuencias.</li>
+<li><strong>Manejo del riesgo:</strong> proceso de identificar, controlar y minimizar o eliminar riesgos que pueden afectar sistemas de información, por un costo aceptable.</li>
+<li><strong>Evaluación del riesgo:</strong> comparar los resultados de un análisis con criterios estándar u otros criterios de decisión.</li>
+<li><strong>Impacto:</strong> pérdida como resultado de la actividad de una amenaza.</li>
+<li><strong>Pérdida esperada:</strong> impacto anticipado y negativo a los activos por la manifestación de la amenaza.</li>
+<li><strong>Riesgo residual:</strong> nivel de riesgo que queda después de considerar todas las medidas necesarias, los niveles de vulnerabilidad y las amenazas relacionadas.</li>
+</ul>
+<p><strong>Tabla 1.1 — ejemplo de clasificación del riesgo</strong> (usa estos rangos; el texto del audio menciona otros):</p>
+<table><tr><th>Incidencias por año</th><th>Clasificación</th></tr><tr><td>0</td><td>Ninguna</td></tr><tr><td>1–3</td><td>Baja</td></tr><tr><td>4–7</td><td>Media</td></tr><tr><td>8–14</td><td>Alta</td></tr><tr><td>15–19</td><td>Crítica</td></tr><tr><td>20–30</td><td>Extrema</td></tr></table>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>El análisis de riesgos detecta problemáticas y qué tan seguido pueden pasar, respondiendo en orden: <strong>1) ¿qué quiero proteger?, 2) ¿de qué lo quiero proteger? y 3) ¿cómo lo voy a proteger?</strong> <strong>Aceptación:</strong> el dueño decide si está dispuesto a que pase y asume las consecuencias. <strong>Manejo:</strong> cómo controlar y minimizar los riesgos que no se aceptan. <strong>Evaluación:</strong> comparar con metodologías, tablas o análisis previos. <strong>Pérdidas esperadas:</strong> suponer siempre lo peor.</p>
@@ -47,7 +179,10 @@
 <div class="errores"><p><strong>Errores comunes:</strong> cambiar el orden de las preguntas; tomar el primer análisis histórico; gastar más en el control que en el bien.</p></div>
 </details>
 
-<details class="section-block sec" id="c19-recopilar"><summary><span class="stitle">2 · Recopilar información y el apoyo de la alta dirección</span></summary>
+<details class="section-block sec" id="c19-recopilar" open><summary><span class="stitle">2 · Recopilar información y el apoyo de la alta dirección</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul><li>Apoyo de la <strong>alta dirección</strong>: informa al personal qué actividades habrá, quiénes interactuarán y la disposición que debe existir.</li><li>Requiere <strong>tiempo</strong> para que la información sea veraz; si no, las 3 preguntas se contestan parcial o erróneamente.</li><li>Técnicas: <strong>entrevistas, cuestionarios, checklist</strong>. Siempre debe quedar <strong>evidencia</strong>.</li></ul>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Entrevistas, cuestionarios (impresos o digitales) y listas de verificación para recabar datos reales de la organización.</p>
@@ -65,7 +200,7 @@
 <div class="errores"><p><strong>Errores comunes:</strong> usar tecnicismos; cuestionarios eternos o con rangos cerrados; dejar que otro conteste; empezar sin oficio de la dirección.</p></div>
 </details>
 
-<details class="section-block sec" id="c19-residual"><summary><span class="stitle">3 · Riesgo residual y pérdidas esperadas</span></summary>
+<details class="section-block sec" id="c19-residual" open><summary><span class="stitle">3 · Riesgo residual y pérdidas esperadas</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>El <strong>riesgo residual</strong> es el riesgo mínimo que queda después de aplicar controles y que el dueño acepta. Las <strong>pérdidas esperadas</strong> obligan a imaginar el peor escenario antes de que ocurra.</p>
@@ -78,7 +213,16 @@
 <div class="errores"><p><strong>Errores comunes:</strong> decir «no pasa nada»; avisar riesgos graves solo de palabra; contratar sin exámenes por amistad.</p></div>
 </details>
 
-<details class="section-block sec" id="c19-metodos"><summary><span class="stitle">4 · Análisis cuantitativo (ALE) contra cualitativo</span></summary>
+<details class="section-block sec" id="c19-metodos" open><summary><span class="stitle">4 · Análisis cuantitativo (ALE) contra cualitativo</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Cuantitativo:</strong> <em>Expectativa de Pérdida Anual</em> (ALE) o <em>Costo Anual Estimado</em> (EAC) = <strong>frecuencia de ocurrencia de la amenaza × valor del activo</strong> (o clasificación del daño). Estadísticas, proyecciones, fórmulas, porcentajes, costo ($).</li>
+<li><strong>Cualitativo:</strong> cualidades: colores, figuras, palabras.</li>
+<li>Ambos usan: <strong>amenazas, vulnerabilidades y controles</strong> (disuasivos, preventivos, correctivos y detectores).</li>
+</ul>
+<table><tr><th>Continuidad de actividades</th><th>Color</th><th>Nivel</th></tr><tr><td>No hay evento</td><td>Verde</td><td>Nada</td></tr><tr><td>Eventualidades en 1 o 2 áreas</td><td>Amarillo</td><td>Medio</td></tr><tr><td>Eventualidades en más de 3</td><td>Rojo</td><td>Mucho</td></tr></table>
+<p><strong>Figura 1 — relaciones:</strong> las <strong>amenazas</strong> actúan sobre la <strong>vulnerabilidad</strong> → los <strong>controles</strong> se interponen → <strong>activo</strong> → <strong>impacto</strong> (destrucción, denegación de servicios, revelación, modificación).</p>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p><strong>Cuantitativo:</strong> números, porcentajes, costos, fórmulas, tablas y gráficas; incluye la <strong>ALE</strong> (expectativa de pérdida anual), cuánto se perdería en un periodo y el costo de reponer. <strong>Cualitativo:</strong> cualidades sin cálculos, con colores, figuras o palabras.</p>
@@ -94,7 +238,15 @@
 <div class="errores"><p><strong>Errores comunes:</strong> entregar solo etiquetas cualitativas a directivos; creer que los métodos se excluyen.</p></div>
 </details>
 
-<details class="section-block sec" id="c19-pasos"><summary><span class="stitle">5 · Los 8 pasos del análisis de riesgos y el informe</span></summary>
+<details class="section-block sec" id="c19-pasos" open><summary><span class="stitle">5 · Los 8 pasos del análisis de riesgos y el informe</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p>Todo análisis debe indicar: <strong>nivel actual de riesgo</strong>, <strong>consecuencias probables</strong> y <strong>qué hacer con el riesgo residual</strong> si es muy alto.</p>
+<table><tr><th>Pregunta</th><th>Paso</th></tr>
+<tr><td>¿Qué?</td><td>1. Identificar y evaluar los activos</td></tr>
+<tr><td>¿De qué?</td><td>2. Identificar amenazas · 3. Identificar/describir vulnerabilidades · 4. Determinar el impacto</td></tr>
+<tr><td>¿Cómo?</td><td>5. Controles en el lugar · 6. Riesgos residuales (conclusiones) · 7. Controles adicionales (recomendaciones)</td></tr>
+<tr><td>Cierre</td><td>8. Informe del análisis de riesgos</td></tr></table>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Secuencia obligatoria cuando no se sigue una metodología específica (o que se complementa con los pasos de la metodología elegida).</p>
@@ -118,7 +270,10 @@
 <div class="errores"><p><strong>Errores comunes:</strong> poner solo «las computadoras» como bienes; amenazas o vulnerabilidades de una palabra; informe sin evidencia; incluir marcas; titular con las tres preguntas.</p></div>
 </details>
 
-<details class="section-block sec" id="c19-periodicidad"><summary><span class="stitle">6 · Cada cuándo, la matriz FODA y cómo cotizar</span></summary>
+<details class="section-block sec" id="c19-periodicidad" open><summary><span class="stitle">6 · Cada cuándo, la matriz FODA y cómo cotizar</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p>¿Cada cuánto? <strong>Cada que haya cambios significativos.</strong> Algunos departamentos usan matriz FODA.</p>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Criterios para repetir el análisis, la matriz FODA como resumen rápido y cómo dividir y cotizar en organizaciones grandes.</p>
@@ -167,7 +322,7 @@
 <li>Cuantitativo (ALE, costos) y cualitativo (colores, palabras), juntos.</li>
 <li>8 pasos: bienes → amenazas → vulnerabilidades → impacto y frecuencia → controles → residual → recomendaciones sin marcas → informe con evidencia.</li>
 </ul></div>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-18.html">← Clase 18</a><button type="button" data-lx="leida" data-pagina="clase-19">Marcar como estudiada</button><a href="clase-20.html">Clase 20 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

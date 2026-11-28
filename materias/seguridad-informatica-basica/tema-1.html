@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="formato" content="no-aplica">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIB · Tema 1</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261110a">
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/app.js?v=20261103a" defer></script>
+<script src="../../assets/lector.js?v=20261128a" defer></script>
+</head>
+<body class="lector">
+<div class="wrap">
+<a class="back" href="por-tema.html">← Todos los temas</a>
+<div class="detail-head" style="border-color:#E8735C"><h2>Tema 1 · Fundamentos teóricos</h2>
+  <p class="prof">Clases 1–5 · todo lo visto, ordenado por subtema.</p>
+</div>
+<div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase">Por clase</a><a href="por-tema.html" class="on">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>Subtemas</strong><ol><li><a href="#s0">1.1 Concepto, ciclo de vida, auditorías y principios</a></li><li><a href="#s1">1.2 Normatividad</a></li><li><a href="#s2">1.3 Esquema de seguridad y perfiles de protección</a></li><li><a href="#s3">1.4 Servicios de seguridad</a></li></ol></nav>
+<h3 class="lx-sub" id="s0">1.1 Concepto, ciclo de vida, auditorías y principios</h3>
+<details class="section-block sec" id="repaso-perdidas-riesgo-esquema" open><summary><span class="stitle">Repaso: pérdidas, riesgo y esquema de seguridad</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<ul>
+<li><strong>Tipos de pérdida:</strong> <em>parcial</em> <em>[inaudible: no se profundiza]</em>; <strong>nula</strong> = sí hay pérdida pero es insignificante para la empresa ("sí me dolió, pero no me va a impactar tanto").</li>
+<li><strong>Riesgo</strong> = <em>"la posibilidad de cualquier daño o pérdida"</em>.</li>
+<li><strong>Esquema de seguridad</strong> = identificar los bienes + garantizar su resguardo. Se estructura respondiendo:
+<ol><li>¿Qué quiero proteger?</li><li>¿De qué lo quiero proteger?</li><li>¿Cómo lo voy a proteger?</li></ol>
+Si no se responden conscientemente, las acciones de seguridad no sirven.</li>
+<li><strong>Amenaza vs. ataque:</strong> la amenaza es algo que <em>puede</em> pasar; el ataque es cuando ya <strong>se materializa</strong>.</li>
+<li><strong>Bienes tangibles vs. intangibles:</strong> intangible = no se toca (ej. "la vista"); tangible = concreto (ej. "el ojo", "la córnea"). Si no sé qué quiero proteger, tampoco sé qué le puede suceder.</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como cuidar la salud de tu cuerpo: no esperas a enfermarte de gravedad para ir al médico, sino que identificas tus órganos valiosos, evalúas las enfermedades a las que estás expuesto y aplicas medidas preventivas sabiendo que el propio cuerpo es su mayor amenaza por malos hábitos.<span class="rompe">Dónde falla la analogía: La analogía deja de servir porque en los esquemas de seguridad de una organización existen activos abstractos e intangibles (como la información o la privacidad) y componentes lógicos interconectados que sufren daños sin dolor físico ni advertencia previa.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque fundamenta las tres preguntas clave de la seguridad (qué proteger, de qué protegerlo y cómo protegerlo) y demuestra que la seguridad debe gestionarse como una inversión continua y no como un gasto aislado.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> El error más frecuente de los propietarios y responsables es asumir que la tecnología por sí sola garantiza protección total o ver la seguridad como un gasto innecesario, omitiendo que el ser humano es el eslabón más débil de la cadena.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-01.html#repaso-perdidas-riesgo-esquema">Ver en la clase 01 →</a></p>
+<details class="section-block sec" id="ciclo-ptca-pdca" open><summary><span class="stitle">Ciclo de vida de la seguridad — PTCA / PDCA</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<p>Viene de la gestión de calidad ("el padre de la calidad" <em>[inaudible: Deming]</em>): toda calidad tiene oportunidades de mejora → la seguridad no es estática, es un <strong>proceso dinámico</strong>. En español se enuncia como <strong>ciclo PTCA</strong>.</p>
+<table><thead><tr><th>Fase</th><th>Qué se hace</th></tr></thead><tbody>
+<tr><td><strong>P — Planear</strong></td><td>Jerarquizar los bienes, analizar qué les puede pasar y decidir cómo protegerlos. Se diseña el plan / esquema: recursos humanos, presupuesto, metodologías. <em>(Ej.: un sismo sin plan → reacción desordenada; la alerta sísmica que un extranjero no entiende.)</em></td></tr>
+<tr><td><strong>T / D — Hacer</strong> (implementar)</td><td>Llevar el plan a la práctica para reforzar la protección. Para que no se quede en papel se hacen <strong>simulaciones</strong> que enseñan a todos cómo actuar. <em>(Ej.: simulacro del 19 de septiembre; la cultura de prevención en 2017.)</em></td></tr>
+<tr><td><strong>C — Verificar</strong> (monitorear y reportar / detectar)</td><td>Comprobar si el esquema funciona. Si hay fallas → actualizar, cambiar, modificar o retirar una medida. <em>(Ej.: escenarios simulados por computadora o físicos —fuga de agua, caída de un servidor— al mes, a la semana o al día.)</em></td></tr>
+<tr><td><strong>A — Actuar</strong> (reacción)</td><td>"Tomar decisiones con base en las conclusiones de lo que estoy observando": qué se mantiene y qué se cambia. Ajustar el plan (calendarios, responsables, métodos de aviso) y <strong>reiniciar el ciclo</strong>.</td></tr>
+</tbody></table><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como aprender a conducir un auto: primero planeas la ruta en un mapa (Planear), luego manejas por la carretera (Hacer), miras constantemente los espejos y velocímetro para ver si vas bien (Verificar) y corriges el volante o cambias de carril si encuentras un bache (Actuar).<span class="rompe">Dónde falla la analogía: Se rompe porque en la gestión de seguridad el ciclo PTCA no termina cuando llegas a un destino físico, sino que es un bucle perpetuo de mejora continua donde las amenazas y las normativas cambian constantemente.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque estructura metodológicamente la administración de la seguridad en cuatro fases dinámicas y utiliza auditorías (mínimo dos al año) para clasificar hallazgos en oportunidades de mejora, observaciones y no conformidades.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Las organizaciones suelen cometer el error de dejar la seguridad únicamente en la fase de planeación sin ejecutar simulacros, o querer certificar todos sus procesos juntos en lugar de avanzar gradualmente por alcances controlados.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-01.html#ciclo-ptca-pdca">Ver en la clase 01 →</a></p>
+<details class="section-block sec" id="auditorias" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Auditorías</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<p>Herramienta para verificar que los ciclos y esquemas se ejecutan según los estándares. <strong>Frecuencia:</strong> mínimo 2 al año (ideal cada 6 meses; en la práctica 4–5).</p>
+<p><strong>Interna (1.er nivel):</strong> la hace la propia organización, sin pagar a externos. La ejecuta alguien de la empresa que conozca los estándares pero que <strong>no trabaje a diario con el auditado</strong>. Herramientas: <em>checklist</em>, charlas guiadas sobre el flujo de trabajo, preguntas directas a un empleado específico para comprobar su conocimiento. <em>(Ej.: en la UNAM, que personal de FES Aragón audite una dependencia de CU sigue siendo interna — misma legislación universitaria.)</em></p>
+<p><strong>Externa (2.º y 3.er nivel):</strong> la hace una autoridad certificadora externa que domina los estándares pero no pertenece a la organización.</p>
+<ul>
+<li><strong>2.º nivel:</strong> empresa externa capacitada que evalúa los procesos pero <strong>no emite certificados</strong>. Es un ensayo / segunda opinión antes de la auditoría final.</li>
+<li><strong>3.er nivel (certificación o recertificación):</strong> entidad externa autorizada que <strong>sí emite el certificado</strong>. No se "compra": es un servicio pagado, con uno o varios auditores según el tamaño, en revisiones que pueden durar una semana completa (10:00–18:00 / 19:00).</li>
+</ul>
+<p><strong>UNAM:</strong> los laboratorios (p. ej. el de redes de la FI) se auditan en 1.er y 3.er nivel con <strong>auditorías cruzadas</strong> entre entidades (Geofísica, Geografía, Física, Instituto de Astronomía). Hay <strong>31</strong> laboratorios certificados; se busca llegar a <strong>33</strong>.</p>
+<p><strong>⚠️ Regla de certificación:</strong> si distintos departamentos están certificados y <strong>uno solo no cumple</strong>, el certificado se le quita a <strong>toda la empresa</strong>. Por eso los alcances se definen con cuidado.</p>
+<p><strong>Estándar del curso:</strong> ISO/IEC 27002 <em>[inaudible: "27,2", probablemente 27001/27002]</em>.</p>
+</details>
+<p class="lx-ver"><a href="clase-01.html#auditorias">Ver en la clase 01 →</a></p>
+<details class="section-block sec" id="hallazgos" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Tipos de hallazgo de una auditoría</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<ol>
+<li><strong>Oportunidad de mejora</strong> — el más favorable. El proceso funciona; el auditor solo recomienda optimizarlo. La empresa decide si lo aplica según su contexto técnico y financiero. <em>(Ej.: sugerir digitalizar formatos en papel; la empresa puede justificar no hacerlo si las PC se sobrecalientan o no hay espacio, y eso no la perjudica.)</em></li>
+<li><strong>Observación</strong> — algo se hace mal pero no afecta la viabilidad del proceso. Es una <strong>inconsistencia entre lo que la organización documentó que hace y lo que realmente ejecuta</strong>. <em>(Ej.: el manual exige 1 capacitación anual; en la carpeta de evidencias están las de 2025 pero faltan las de 2026 → observación por falta de evidencia; se resuelve justificando que ya están programadas.)</em></li>
+<li><strong>No conformidad</strong> — el más grave. El auditor líder evalúa en consenso las observaciones acumuladas y determina que <strong>ponen en riesgo la integridad y la continuidad del proceso</strong>. Consecuencias: plazo para redactar justificaciones y compromisos de corrección (se verifican en la siguiente auditoría). Si no se corrige → se niega la certificación inicial, se bloquea ampliar el alcance a otros departamentos, o se revoca el certificado.</li>
+</ol>
+<p><strong>Enfoque:</strong> las certificadoras revisan <strong>procesos específicos</strong> (detección de intrusos, validación de contraseñas…), no la organización global. Se recomienda certificar "poco a poquito".</p>
+<p><strong>Vigencia:</strong> ligada a la versión del estándar (como las certificaciones de Java u Oracle). Si el estándar cambia de versión, hay fecha límite para adaptar todo el sistema o se pierde la certificación. <em>(Ej.: ISO 9001:2015 introdujo evaluar impactos ambientales, lo que obligó a los laboratorios de la FI a diseñar metodologías para analizar su impacto ambiental.)</em></p>
+</details>
+<p class="lx-ver"><a href="clase-01.html#hallazgos">Ver en la clase 01 →</a></p>
+<details class="section-block sec" id="modelo-de-contexto"><summary><span class="stitle">Modelo de contexto de la seguridad y sus relaciones</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<pre><code>            [ AGENTES AMENAZANTES ]
+                     │ provocan
+                     ▼
+                [ AMENAZAS ] ───────────┐ dañan / impactan
+                     │ explotan          ▼
+[ PROPIETARIOS ] [ VULNERABILIDADES ]   [ BIENES / ACTIVOS ]
+ (responsables)       │ ocasionan         ▲
+      │              ▼                   │ dirigidos a / protegen
+      │          [ RIESGOS ]             │
+      └── implementan ──► [ MECANISMOS DE SEGURIDAD ] ┘</code></pre>
+<p><strong>Componentes:</strong></p>
+<ul>
+<li><strong>Propietarios / dueños / responsables</strong> — custodian los activos. El que está junto al bien o lo usa <em>no</em> siempre es el dueño. <em>(Ej.: en el salón el cañón, el pizarrón, las sillas — alumnos y profesores son responsables de su cuidado, no dueños.)</em></li>
+<li><strong>Agentes amenazantes</strong> — "los sujetos que me están ocasionando posiblemente algo dañino". Los propios usuarios pueden serlo de forma involuntaria.</li>
+<li><strong>Amenazas · Vulnerabilidades</strong> (término formal) <strong>· Riesgos · Mecanismos de seguridad / protecciones · Bienes / activos.</strong></li>
+</ul>
+<p><strong>Relaciones clave:</strong> agentes amenazantes <strong>provocan / materializan</strong> amenazas → las amenazas <strong>explotan</strong> vulnerabilidades (o crean nuevas) → las vulnerabilidades <strong>ocasionan / originan</strong> riesgos → los riesgos recaen sobre los bienes; las amenazas también <strong>dañan</strong> los bienes directamente. Los propietarios <strong>valoran / protegen</strong> los bienes, <strong>implementan</strong> mecanismos de seguridad, e <strong>identifican</strong> vulnerabilidades y riesgos. Los mecanismos de seguridad <strong>previenen / disminuyen / detectan</strong> vulnerabilidades y <strong>controlan</strong> riesgos — pero <strong>mal configurados pueden provocar o maximizar</strong> vulnerabilidades.</p>
+<p><strong>Ejemplo — las 50 cerraduras y el principio de profundidad:</strong> poner 50 chapas en la puerta y barrotes en las ventanas reduce la vulnerabilidad ante robo, pero <strong>maximiza</strong> la vulnerabilidad de <em>evacuación</em> ante un sismo o incendio (no puedes salir a tiempo). Un control mal balanceado crea nuevas vulnerabilidades.</p>
+</details>
+<p class="lx-ver"><a href="clase-01.html#modelo-de-contexto">Ver en la clase 01 →</a></p>
+<details class="section-block sec" id="principios" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Principios y reflexiones de seguridad</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<ul>
+<li><strong>No hay seguridad al 100 %.</strong> Siempre queda un riesgo remanente porque todos los bienes —incluidas las personas— tienen vulnerabilidades intrínsecas.</li>
+<li><strong>La seguridad es una inversión, no un gasto.</strong> Diseñar con redundancia (p. ej. 2 administradores en vez de 1) previene incidentes críticos y ahorra costos correctivos. Bien diseñada, las fallas de infraestructura son <strong>transparentes</strong> para el usuario final.</li>
+<li><strong>⚠️ El eslabón más débil es el ser humano</strong> — porque a veces no está consciente de lo que pueden ocasionar sus actividades cotidianas, lo que piensa y lo que decide. <em>(Ej.: en las prácticas de Redes el profesor pide desayunar bien: sin fuerza física no se prensan bien los conectores y el cable falla por un factor puramente humano.)</em></li>
+<li><strong>La seguridad es dinámica.</strong> Si un incidente ocurre una vez, es muy probable que se repita, y con consecuencias peores. El objetivo del esquema es evitar la repetición o, si no, reducir el impacto para que no sea catastrófico.</li>
+</ul>
+<p><strong>⚠️ Caso de estudio — fraude en el examen de admisión de la UNAM:</strong> falla de planeación por no analizar a fondo las 3 preguntas (¿a quién proteger? = el examen y la validez del proceso; ¿de qué? = fraudes, filtraciones, suplantación; ¿cómo?). Las autoridades <strong>asumieron</strong> que los aspirantes no tenían la intención, la "malicia" ni los recursos para pagar redes de fraude. Mecanismo implementado: enviar profesores de tiempo completo a supervisar. Mitigó el problema en parte, pero <strong>no fue el mejor mecanismo</strong> porque no partió de un análisis de riesgos profundo.</p>
+<p><strong>Cierre:</strong> no dar nada por sentado; existen riesgos de toda frecuencia que no se pueden ignorar (desde un meteorito hasta una fractura por quedarse dormido con el celular).</p>
+</details>
+<p class="lx-ver"><a href="clase-01.html#principios">Ver en la clase 01 →</a></p>
+<h3 class="lx-sub" id="s1">1.2 Normatividad</h3>
+<details class="section-block sec" id="c3-normas-estandares" open><summary><span class="stitle">Normas, estándares y normatividad</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li><strong>Normas</strong> (textual): «algo que es obligatorio».</li>
+<li><strong>Estándares</strong> (textual): «algo que te estoy recomendando, son recomendaciones».</li>
+<li><strong>Normatividad</strong> (textual): «leyes o reglamentaciones o algunos procedimientos o recomendaciones o ciertos criterios, que lo que nos va a ayudar es que yo lo siga para poder implementar algo». Es una guía de conducta técnica.</li>
+<li>La obligatoriedad depende del <strong>país de origen</strong>. Reino Unido: obliga por ley a toda empresa nueva a basarse en la normatividad de seguridad (BS 7799). México: <strong>NOM</strong> (obligatoria por ley) vs. <strong>NMX</strong> (recomendación técnica no obligatoria), aunque ambas se llamen «normas».</li>
+<li>Ejemplo de aplicación: el modelo <strong>OSI (ISO 7498)</strong> — para fabricar y comercializar un <em>switch</em> de Capa 2, el diseño de hardware debe cumplir los criterios de la Capa de Enlace de Datos del estándar para garantizar compatibilidad global.</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como las reglas de tránsito de tu ciudad: las leyes como usar cinturón de seguridad son obligatorias para todos, mientras que los consejos de manejo defensivo son recomendaciones voluntarias que tú decides si adoptas o no.<span class="rompe">Dónde falla la analogía: La analogía se rompe porque un país o contrato gubernamental puede emitir leyes que obliguen a una empresa a adoptar un estándar voluntario específico para poder operar o vender en ese territorio.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque fundamenta la diferencia metodológica en México entre las Normas Oficiales Mexicanas (NOM, obligatorias) y las Normas Mexicanas (NMX, voluntarias), orientando cómo las organizaciones adoptan marcos de seguridad informática.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Los alumnos suelen usar los términos norma y estándar como sinónimos indistintos sin distinguir el grado de obligatoriedad legal.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-normas-estandares">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-tcsec" open><summary><span class="stitle">TCSEC — Trusted Computer System Evaluation Criteria</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li>Desarrollado por el <strong>Departamento de Defensa de EE. UU.</strong> en <strong>1983</strong>, a nivel militarizado. Apodo: <strong>"Libro Naranja"</strong>.</li>
+<li>Divisiones jerárquicas de seguridad:
+<ul>
+<li><strong>D</strong> — protección mínima.</li>
+<li><strong>C</strong> (p. ej. C1) — protección discrecional.</li>
+<li><strong>B</strong> (p. ej. B1) — protección obligatoria.</li>
+<li><strong>A</strong> — protección verificada.</li>
+</ul></li>
+<li><em>(contexto — no examen)</em> Anécdotas sobre la rigidez militar en la Secretaría de Marina (ver «Ejemplos y casos»).</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como el reglamento estricto de un cuartel militar para guardar documentos secretos en cajas fuertes con niveles de llave que van desde la D básica hasta la A máxima.<span class="rompe">Dónde falla la analogía: Deja de servir porque fue diseñado únicamente para la confidencialidad en entornos militares rígidos y sistemas cerrados, descuidando la integridad, la disponibilidad y la flexibilidad comercial moderna.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque fue el primer estándar de evaluación histórica (creado en 1983 por el Departamento de Defensa de Estados Unidos, conocido como Libro Naranja) que sentó las bases de la clasificación jerárquica de seguridad en sistemas computacionales.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-tcsec">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-itsec" open><summary><span class="stitle">ITSEC — Information Technology Security Evaluation Criteria</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li>Estándar de la <strong>Comisión Europea</strong> (1990/1991), con varios países colaboradores. Evalúa la confianza en TI con <strong>dos parámetros</strong>:
+<ol>
+<li><strong>Funcionalidad</strong>: escala <strong>f1 a f10</strong>.</li>
+<li><strong>Evaluación / Garantía</strong>: escala <strong>E0 a E6</strong> (siete niveles de confianza).</li>
+</ol></li>
+<li><em>(contexto — no examen)</em> Su creación fue difícil por la falta de herramientas de comunicación de la época (vuelos, llamadas, módems de 56 kbps, ICQ recién apareciendo) y por diferencias de infraestructura (enchufes, voltajes) y de percepción de «seguridad» entre regiones.</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como evaluar un automóvil juzgando por un lado qué funciones tiene (si incluye frenos ABS o bolsas de aire) y por otro lado qué tan seguro es el laboratorio que probó que esos frenos realmente funcionan (niveles de confianza de E0 a E6).<span class="rompe">Dónde falla la analogía: Falla porque la evaluación europea de tecnologías de información requirió acuerdos entre múltiples países con culturas e idiomas distintos, complicando la homologación práctica frente a un mercado global.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque introdujo la separación conceptual entre la funcionalidad de seguridad y la garantía o confianza de evaluación (siete niveles de E0 a E6), ampliando el alcance para evaluar productos, servicios y sistemas completos.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-itsec">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-ctcpec" open><summary><span class="stitle">CTCPEC — Canadian Trusted Computer Product Evaluation Criteria</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li>Criterios <strong>canadienses</strong> de <strong>1988</strong>, enfocados <strong>exclusivamente en productos</strong> informáticos de confianza.</li>
+<li><strong>Ocho niveles</strong> de confianza: <strong>T0 a T7</strong>.</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un filtro de aduana canadiense que revisa tanto los productos terminados como las herramientas con las que fueron construidos para darles una calificación de confianza entre T0 y T7.<span class="rompe">Dónde falla la analogía: Se rompe porque al ser una iniciativa nacional canadiense de principios de los noventa, quedó obsoleta al no poder competir de manera aislada contra la globalización de los mercados tecnológicos.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque sirvió de puente híbrido entre el enfoque militar estadounidense (TCSEC) y el modelo europeo (ITSEC), siendo uno de los tres pilares fundacionales que dieron origen a los Criterios Comunes internacionales.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-ctcpec">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-common-criteria" open><summary><span class="stitle">Common Criteria / ISO-IEC 15408</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<p>Unificación internacional de agencias gubernamentales para homogeneizar la seguridad de productos, servicios y sistemas a nivel global. Escala de <strong>siete niveles de garantía de evaluación: EAL1 a EAL7</strong>.</p>
+<p><strong>Tres públicos destinatarios:</strong></p>
+<ul>
+<li><strong>Desarrolladores</strong> — directrices técnicas para construir productos seguros.</li>
+<li><strong>Evaluadores</strong> — criterios de auditoría objetiva para certificar los niveles EAL.</li>
+<li><strong>Usuarios</strong> — pautas para comprobar que el producto o servicio que usan es seguro.</li>
+</ul>
+<p><strong>Terminología clave (subtema 1.3 — perfiles de protección):</strong></p>
+<ul>
+<li><strong>TOE</strong> (<em>Target of Evaluation</em> / Objeto de Evaluación): el sistema, hardware, software o producto que se evalúa (p. ej. un firewall o una chapa biométrica).</li>
+<li><strong>PP</strong> (<em>Protection Profile</em> / Perfil de Protección): conjunto de características y requisitos de seguridad que debe cumplir un TOE para alcanzar un nivel de garantía (p. ej. EAL7).</li>
+<li><strong>ST</strong> (<em>Security Target</em> / Meta de Seguridad), textual: «es a lo que quiero llegar, qué es lo que quiero obtener, puntualmente». Define el objetivo del producto dentro de la organización.</li>
+</ul>
+<p><strong>Estructura de la norma:</strong></p>
+<ul>
+<li><strong>Parte 1 — Introducción y modelo general:</strong> glosarios, colores, metodología y modelos de perfiles de protección.</li>
+<li><strong>Parte 2 — Requerimientos de seguridad funcional:</strong> reglas técnicas para que la seguridad funcione. Las familias de control se identifican con la letra <strong>«F»</strong> (auditoría, comunicación, soporte criptográfico, privacidad).</li>
+<li><strong>Parte 3 — Requerimientos de garantía / seguridad confiable:</strong> directrices para garantizar que el servicio implementado funcione de forma segura en la organización; audita la <strong>entrega, la operación y la documentación</strong>.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como el pasaporte internacional de seguridad para un producto tecnológico: define qué es el objeto a evaluar (TOE), qué reglas debe cumplir (PP), cuál es su meta de seguridad (ST) y le otorga un sello de confianza reconocido mundialmente (EAL1 a EAL7).<span class="rompe">Dónde falla la analogía: La analogía rompe porque documentar un Perfil de Protección o una Meta de Seguridad requiere manuales de cientos de páginas con requerimientos funcionales y de garantía sumamente complejos de mantener.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque representa el estándar internacional unificado (ISO/IEC 15408) que permite a desarrolladores, evaluadores y usuarios certificar productos y sistemas de TI bajo criterios globales homogéneos.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Confundir los componentes metodológicos (TOE, PP, ST, EAL) o considerar que evaluar la seguridad de un producto es lo mismo que evaluar los procesos administrativos de toda la empresa.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-common-criteria">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-bs7799" open><summary><span class="stitle">BS 7799 → ISO/IEC 17799 → serie ISO/IEC 27000</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li><strong>BS 7799</strong> — Reino Unido, <strong>1995</strong>. Cambio de enfoque: protección <strong>integral</strong> de la información en toda la empresa (personas, contratos, accesos…). Dos partes:
+<ol>
+<li><strong>Código de Prácticas</strong> — recomendaciones de buenas prácticas.</li>
+<li><strong>Especificación</strong> — requisitos obligatorios y auditables; origen del <strong>SGSI / ISMS</strong> (Sistema de Gestión de Seguridad de la Información).</li>
+</ol></li>
+<li><strong>ISO/IEC 17799</strong> — adopción internacional del estándar británico, independiente del sector de la empresa. Edición <strong>2000</strong>: 10 dominios. Edición <strong>2005</strong>: 11 dominios.</li>
+<li><strong>Serie ISO/IEC 27000</strong> — agrupación sistemática de estándares de seguridad por ISO.
+<ul>
+<li><strong>ISO/IEC 27001</strong> — <strong>requisitos</strong> del SGSI («qué hacer»). Equivale a la <strong>Parte 2</strong> (Especificación) de BS 7799. Última actualización: octubre de 2022.</li>
+<li><strong>ISO/IEC 27002</strong> — guía detallada de buenas prácticas con ejemplos («cómo hacerlo»). Equivale a la <strong>Parte 1</strong> (Código de Prácticas) de BS 7799. Nombrada formalmente ISO 27002 en 2007 (Suiza).</li>
+</ul></li>
+<li>Evolución de dominios: <strong>10 (2000) → 11 (2005) → 14 (2013)</strong>; en 2013 se integró la <strong>criptografía</strong> como dominio propio y se actualizaron las telecomunicaciones (de audio-conferencias analógicas a Skype y herramientas de pandemia).</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como una guía de administración para una empresa completa que no solo protege las computadoras, sino que fija reglas para los empleados, los contratos, las puertas de entrada y los respaldos.<span class="rompe">Dónde falla la analogía: Deja de servir como norma británica independiente porque fue adaptada por organismos internacionales para crear las normas universales certificables de gestión.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque cambió radicalmente la perspectiva técnica de la seguridad al introducir el concepto de Sistema de Gestión de Seguridad de la Información (SGSI) para toda la organización, dando origen a las normas ISO/IEC 17799, 27001 y 27002.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-bs7799">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-27002-2022" open><summary><span class="stitle">ISO/IEC 27002:2022 (febrero de 2022)</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li>Título oficial: «Seguridad de la información, ciberseguridad y protección de la privacidad — Controles de seguridad de la información».</li>
+<li>Estructura condensada: de <strong>14 dominios</strong> a <strong>4 secciones de control + 2 anexos</strong>.</li>
+<li>Cláusulas <strong>1 a 4</strong> = clasificaciones e introducción; las recomendaciones de buenas prácticas empiezan en la <strong>Cláusula 5</strong>.</li>
+<li>Los <strong>2 anexos</strong> detallan el uso de <strong>atributos</strong> y la <strong>correspondencia / equivalencia</strong> con los controles de la edición 2013.</li>
+<li>Justificación del cambio: nuevas amenazas (ciberterrorismo, ciberguerras) y teletrabajo por pandemia. Impacto administrativo real en los manuales de laboratorios certificados (nomenclaturas y formatos reescritos).</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como reorganizar el botiquín de primeros auxilios de la empresa cambiando 14 cajones pequeños por 4 grandes contenedores etiquetados como organización, personas, físico y tecnología, añadiendo defensas contra ataques de ciberseguridad.<span class="rompe">Dónde falla la analogía: La analogía rompe porque reestructurar los controles requiere que las organizaciones auditadas reescriban todos sus manuales, nomenclaturas y mapas de procesos previamente certificados.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque representa la actualización más reciente (febrero de 2022) del código de buenas prácticas de seguridad de la información, incorporando la ciberseguridad y la protección de la privacidad tras los cambios tecnológicos de la pandemia.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Confundir las 4 secciones actuales (organizacionales, personas, físicas y tecnológicas) con los 14 dominios de la versión de 2013 o los 11 dominios de la versión anterior.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-27002-2022">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-hipaa-nist-cobit" open><summary><span class="stitle">HIPAA · NIST · COBIT</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li><strong>HIPAA</strong> — Ley de Portabilidad y Responsabilidad del Seguro Médico (EE. UU., <strong>1996</strong>); protege la confidencialidad de los datos médicos de las personas.</li>
+<li><strong>NIST</strong> — Instituto Nacional de Estándares y Tecnología de EE. UU.; promueve innovación y competitividad industrial mediante estándares, tecnología y <strong>ciencia de la medición</strong>.</li>
+<li><strong>COBIT</strong> — marco de referencia transversal (financiero, médico, cómputo, economía, ambiental) usado <strong>prioritariamente</strong> para diseñar y estructurar <strong>matrices de riesgo</strong>. Nomenclatura estandarizada de colores:
+<ul>
+<li>🔴 <strong>Rojo</strong> — impacto crítico / peligroso.</li>
+<li>🟠 <strong>Naranja</strong> — impacto alto.</li>
+<li>🟡 <strong>Amarillo</strong> — impacto medio.</li>
+<li>🟢 <strong>Verde</strong> — impacto bajo / seguro.</li>
+</ul></li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un conjunto de manuales especializados: uno protege tus expedientes en el hospital (HIPAA), otro te da reglas científicas y matrices de riesgo (NIST) y otro organiza el gobierno general de los recursos de la empresa (COBIT).<span class="rompe">Dónde falla la analogía: Falla porque HIPAA es una ley federal estadounidense con sanciones legales de salud, mientras que NIST y COBIT son marcos y mejores prácticas internacionales adaptables a cualquier sector.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque demuestra cómo la normatividad se especializa por sectores (salud, gobernanza corporativa, metrología de riesgos) para complementar los estándares de seguridad de la información.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-hipaa-nist-cobit">Ver en la clase 03 →</a></p>
+<details class="section-block sec" id="c3-ejemplos" open><summary><span class="stitle">Ejemplos y casos de la clase</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ul>
+<li><strong>NOM vs. NMX (México):</strong> solo la NOM es obligatoria por ley; la NMX es recomendación.</li>
+<li><strong>OSI / ISO 7498:</strong> un <em>switch</em> de Capa 2 comercial debe cumplir los criterios de la Capa de Enlace para tener compatibilidad global.</li>
+<li><strong>Burlar la seguridad funcional de WhatsApp:</strong> el canal está cifrado extremo a extremo, pero se vulnera a nivel físico si alguien fotografía tu pantalla o le prestas el teléfono al de al lado.</li>
+<li><strong>Firmas — verificación:</strong> peritos forenses analizan si el trazo autógrafo fue continuo o intermitente (delata que se copiaba) y la presión química sobre el papel. La firma digital moderna (Adobe Acrobat / sistemas corporativos) inyecta metadatos y un <strong>código QR</strong> que enlaza al documento original en el servidor para verificar que no fue alterado.</li>
+<li><strong>Polígrafo:</strong> en EE. UU. no se acepta como prueba confiable en juicios: mentirosos entrenados controlan pulso y sudoración; inocentes con traumas médicos generan falsos positivos.</li>
+<li><strong>Continuidad del negocio:</strong> UPS o plantas de combustible para evitar caídas de energía en servidores.</li>
+<li><strong>Cumplimiento normativo (Dubái):</strong> multinacionales restringen enviar personal femenino a Dubái a dictar conferencias o firmar contratos, para protegerlo ante la legislación local.</li>
+<li><strong>UNAM — Dejesca (hoy DGTIC), 2001–2005:</strong> tras la transición presidencial del año 2000 hubo intrusiones desde China; auditados contra las 11 áreas de la ISO 17799, los niveles de cumplimiento iban de 0–1–5–10 % hasta un máximo de 25 %. Motivó la planificación del <strong>CERT de la UNAM</strong>.</li>
+<li><em>(contexto — no examen)</em> <strong>Marina:</strong> un tesista militar llegó 5 min tarde y preguntó dónde reportarse para ser arrestado; otro tesista fue arrestado porque una empresa de EE. UU. lo invitó a un curso sin gestionar la invitación por el conducto institucional.</li>
+<li><em>(contexto — no examen)</em> <strong>Propiedad intelectual:</strong> un alumno de la FI-UNAM armó un dispositivo con su dinero y tiempo; la empresa lo patentó a su nombre corporativo y solo le dio 30 días de vacaciones en Europa. Recomendación: patentar de forma individual antes de ofrecerlo al patrón.</li>
+</ul><div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como aprender a manejar escuchando las anécdotas de choferes reales que chocaron por no revisar los frenos o que perdieron su coche por prestárselo a un desconocido.<span class="rompe">Dónde falla la analogía: Se rompe porque las anécdotas reales involucran disputas legales de patentes, arrestos militares y fallas institucionales graves que no se corrigen con una simple disculpa.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque conecta los conceptos teóricos de normatividad con la realidad profesional, como la necesidad de patentar invenciones personales antes de mostrarlas a una empresa o los riesgos del exceso de confianza.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> No haber protegido legalmente una invención antes de mostrarla a una organización, creyendo erróneamente que la empresa recompensará adecuadamente el esfuerzo sin un contrato previo.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-ejemplos">Ver en la clase 03 →</a></p>
+<h3 class="lx-sub" id="s2">1.3 Esquema de seguridad y perfiles de protección</h3>
+<details class="section-block sec" id="c4-esquema-seguridad" open><summary><span class="stitle">El esquema de seguridad — componentes centrales</span><span class="lx-fuente">Clase 04 · 8 sep</span></summary>
+<p>La Dra. Quezada dedicó la mayor parte de la clase a este desglose conceptual. El diagrama de abajo reproduce el esquema que trazó en el pizarrón: del <strong>entorno</strong> a la <strong>implementación</strong>. Los componentes, en orden de construcción:</p>
+
+<figure style="margin:16px 0 6px">
+<svg viewBox="0 0 760 676" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de seguridad: tipos de usuarios, sistemas lógicos, sistemas físicos, hardware y software definen el entorno de seguridad; de él se derivan las hipótesis de cómo debería operar el entorno, las amenazas / riesgos / vulnerabilidades y las políticas de seguridad; los tres convergen en los objetivos de seguridad; de los objetivos se pasa a los requerimientos de seguridad, apoyados en el catálogo de requerimientos de Common Criteria (CCITSE / ISO 15408); los requerimientos se dividen en funcionales, de garantía y del objeto y del entorno; los tres convergen en la implementación del esquema de seguridad. Nota: los objetivos se redactan como acciones, con verbo en infinitivo." style="width:100%;height:auto;display:block">
+<defs>
+<marker id="sib-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#9aa2b1"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="760" height="676" fill="#14161c"/>
+<g fill="none" stroke="#9aa2b1" stroke-width="1.4">
+<path marker-end="url(#sib-ar)" d="M71,46 L300,88"/>
+<path marker-end="url(#sib-ar)" d="M221,46 L336,88"/>
+<path marker-end="url(#sib-ar)" d="M370,46 L370,88"/>
+<path marker-end="url(#sib-ar)" d="M519,46 L404,88"/>
+<path marker-end="url(#sib-ar)" d="M669,46 L440,88"/>
+<path marker-end="url(#sib-ar)" d="M330,140 L128,176"/>
+<path marker-end="url(#sib-ar)" d="M370,140 L373,176"/>
+<path marker-end="url(#sib-ar)" d="M410,140 L641,176"/>
+<path marker-end="url(#sib-ar)" d="M122,258 L302,309"/>
+<path marker-end="url(#sib-ar)" d="M373,258 L370,298"/>
+<path marker-end="url(#sib-ar)" d="M647,258 L498,309"/>
+<path marker-end="url(#sib-ar)" d="M370,346 L370,408"/>
+<path marker-end="url(#sib-ar)" d="M188,432 L203,432"/>
+<path marker-end="url(#sib-ar)" d="M320,456 L120,497"/>
+<path marker-end="url(#sib-ar)" d="M370,456 L373,497"/>
+<path marker-end="url(#sib-ar)" d="M420,456 L628,497"/>
+<path marker-end="url(#sib-ar)" d="M111,558 L250,608"/>
+<path marker-end="url(#sib-ar)" d="M373,558 L370,608"/>
+<path marker-end="url(#sib-ar)" d="M636,558 L490,608"/>
+</g>
+<path d="M544,312 L531,318" fill="none" stroke="#9aa2b1" stroke-width="1" stroke-dasharray="3 3"/>
+<g fill="#262b38" stroke="#9aa2b1" stroke-width="1.2">
+<rect x="6" y="16" width="130" height="30" rx="4"/>
+<rect x="156" y="16" width="130" height="30" rx="4"/>
+<rect x="305" y="16" width="130" height="30" rx="4"/>
+<rect x="454" y="16" width="130" height="30" rx="4"/>
+<rect x="604" y="16" width="130" height="30" rx="4"/>
+<rect x="280" y="92" width="180" height="48" rx="6"/>
+<rect x="6" y="180" width="232" height="78" rx="6"/>
+<rect x="288" y="180" width="170" height="78" rx="6"/>
+<rect x="560" y="180" width="174" height="78" rx="6"/>
+<rect x="6" y="398" width="182" height="70" rx="6"/>
+<rect x="6" y="500" width="210" height="58" rx="6"/>
+<rect x="278" y="500" width="190" height="58" rx="6"/>
+<rect x="524" y="500" width="224" height="58" rx="6"/>
+</g>
+<g fill="#3a2b26" stroke="#e8735c" stroke-width="1.7">
+<rect x="210" y="300" width="320" height="46" rx="23"/>
+<rect x="205" y="410" width="330" height="46" rx="23"/>
+<rect x="185" y="610" width="370" height="58" rx="29"/>
+</g>
+<g fill="#f0f1f4" font-family="'Inter',system-ui,-apple-system,sans-serif" font-size="12" text-anchor="middle">
+<text x="71" y="35">Tipos de Usuarios</text>
+<text x="221" y="35">Sistemas lógicos</text>
+<text x="370" y="35">Sistemas físicos</text>
+<text x="519" y="35">Hardware</text>
+<text x="669" y="35">Software</text>
+<text x="370" y="108">Entorno de<tspan x="370" dy="16">Seguridad</tspan></text>
+<text x="122" y="205">Hipótesis de cómo<tspan x="122" dy="16">debería operar el</tspan><tspan x="122" dy="16">entorno de seguridad</tspan></text>
+<text x="373" y="205">Amenazas<tspan x="373" dy="16">Riesgos</tspan><tspan x="373" dy="16">Vulnerabilidades</tspan></text>
+<text x="647" y="212">Políticas de<tspan x="647" dy="16">Seguridad</tspan></text>
+<text x="370" y="327">Objetivos de Seguridad</text>
+<text x="370" y="437">Requerimientos de Seguridad</text>
+<text x="97" y="419">Catálogo de<tspan x="97" dy="16">requerimientos de CC</tspan><tspan x="97" dy="16">CCITSE / ISO 15408</tspan></text>
+<text x="111" y="521">Requerimientos<tspan x="111" dy="16">funcionales</tspan></text>
+<text x="373" y="521">Requerimientos<tspan x="373" dy="16">de garantía</tspan></text>
+<text x="636" y="521">Requerimientos del<tspan x="636" dy="16">objeto y del entorno</tspan></text>
+<text x="370" y="631">Implementación del<tspan x="370" dy="16">Esquema de Seguridad</tspan></text>
+</g>
+<text x="546" y="303" fill="#9aa2b1" font-family="'Inter',system-ui,-apple-system,sans-serif" font-size="11" font-style="italic">los objetivos se<tspan x="546" dy="14">redactan como</tspan><tspan x="546" dy="14">acciones (verbo)</tspan></text>
+</svg>
+<figcaption class="empty" style="padding:6px 0 0;font-size:12.5px">Esquema tal como lo trazó la Dra. Quezada en el pizarrón. Las cajas con borde coral (Objetivos, Requerimientos, Implementación) son los puntos donde convergen las ramas anteriores.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Entorno de seguridad:</strong> todo lo que rodea al activo, físico y lógico — hardware, software, usuarios, instalaciones, y factores ambientales (clima, filtraciones de agua, sismos, polvo).</li>
+<li><strong>Hipótesis:</strong> supuestos sobre cómo <em>debería</em> operar idealmente el activo (ej. «el cañón funcionará siempre») y las acciones de mantenimiento que respaldan esa hipótesis (limpiar filtros, cambiar focos).</li>
+<li><strong>Amenazas / Riesgos / Vulnerabilidades:</strong> lo que puede atentar contra el bien desde el entorno. <strong>No se eliminan al 100%</strong>, solo se mitigan o disminuyen.</li>
+<li><strong>Políticas de seguridad:</strong> las reglas de la organización. El error común en México es tener <strong>reglamentos obsoletos</strong> o <strong>no contar con mecanismos para hacerlas cumplir</strong>.</li>
+<li><strong>Objetivos:</strong> qué se quiere lograr, derivado de hipótesis + amenazas + políticas.</li>
+<li><strong>Requerimientos:</strong> qué debe cubrir el objeto de evaluación o su entorno para alcanzar los objetivos.</li>
+<li><strong>Implementación:</strong> instalación y configuración de las herramientas; se hace por partes y con apoyo de la dirección.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como planear la protección completa de una casa: no basta con mirar la puerta, sino evaluar el terreno, el techo, los vecinos, fijar reglas de uso y definir metas claras de cuidado sin intentar construir todo en un solo día.<span class="rompe">Dónde falla la analogía: La analogía deja de servir porque en un esquema de seguridad informático existen activos lógicos, flujos de software y redes interconectadas que sufren desconfiguraciones intangibles que no se ven a simple vista como una pared agrietada.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque demuestra que un esquema de seguridad no se improvisa ni abarca a toda una organización de golpe, requiriendo el apoyo indispensable de la alta dirección y la definición formal de hipótesis y políticas.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Un error común señalado por la profesora es redactar objetivos de seguridad larguísimos y llenos de verbos amontonados o intentar abarcar toda la institución en un solo proyecto, lo que conduce al fracaso y a la pérdida de prestigio.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-04.html#c4-esquema-seguridad">Ver en la clase 04 →</a></p>
+<details class="section-block sec" id="c4-metodologia-pp" open><summary><span class="stitle">Metodología mediante perfiles de protección — las 11 partes</span><span class="lx-fuente">Clase 04 · 8 sep</span></summary>
+
+<p class="empty">En el audio la profesora mostró un resumen en pantalla y profundizó en las primeras fases; <strong>no</strong> desglosó formalmente una por una las 11 partes en orden estricto (Justificación y Arquitectura no se definieron individualmente antes del cierre). Abajo, la definición del temario más lo que amplió en clase.</p>
+
+<p><strong>1. Introducción.</strong> Contiene:</p>
+<ul>
+<li>a) <strong>Resumen ejecutivo</strong> — lo que el dueño o directivo de la organización tiene que ver.</li>
+<li>b) Explicación clara y concisa del <strong>problema de seguridad</strong> que hay que resolver y de cómo el esquema de seguridad le dará solución.</li>
+<li>c) <strong>Síntesis de información</strong> consistente con el contenido técnico del PP.</li>
+</ul>
+<p><em>En clase:</em> enfatizó que debe redactarse en <strong>lenguaje claro y accesible</strong>, para que directivos o dueños no técnicos entiendan el documento <strong>sin modismos de ciberseguridad</strong>.</p>
+
+<p><strong>2. Descripción del objeto de la evaluación (TOE — Target of Evaluation).</strong> Se describe el objeto de evaluación a fin de entender sus requerimientos de seguridad.</p>
+<p><em>En clase:</em> advirtió <strong>no comprometer herramientas tecnológicas específicas</strong> en esta fase, para evitar asumir responsabilidades directas si esa herramienta llegara a fallar.</p>
+
+<p><strong>3. Entorno de seguridad.</strong> Se describen los aspectos de seguridad del entorno en el cual se pretende utilizar el objeto de evaluación y la forma como se espera que sea empleado.</p>
+<p><em>En clase:</em> señaló que en la metodología formal de 11 pasos, Entorno / Hipótesis / Amenazas / Políticas suelen ir en <strong>secciones dedicadas</strong>, aunque algunos autores los <strong>agrupan en un solo bloque</strong>. El entorno contempla hardware, software, usuarios, instalaciones, clima, filtraciones de agua o sismos.</p>
+
+<p><strong>4. Hipótesis.</strong> A través de las hipótesis se muestran los aspectos de seguridad del entorno.</p>
+<p><em>En clase:</em> son <strong>supuestos sobre la operación ideal</strong> del activo (ej. «el cañón funcionará siempre») más las <strong>acciones de mantenimiento</strong> requeridas para respaldar esa hipótesis (limpieza de filtros, cambio de focos).</p>
+
+<p><strong>5. Amenazas.</strong> Primeramente se consideran todas aquellas que atentan contra los bienes de la organización y contra las cuales se requiere protección específica en el objeto de evaluación y su entorno. Cada amenaza se describe en términos de: un <strong>agente</strong> identificado como una amenaza, un <strong>ataque</strong>, y el <strong>bien</strong> que es el sujeto del ataque.</p>
+<p><em>En clase:</em> subrayó que las amenazas <strong>no se pueden eliminar al 100%</strong>, solo mitigar o disminuir. (En este audio no desglosó la fórmula «agente + ataque + bien» ni dio clasificaciones formales de tipos de ataque o de agente — queda para reforzar.)</p>
+
+<p><strong>6. Políticas de seguridad de la organización.</strong> Se identifica —y si es necesario se explica— cualquier enunciado de política de seguridad organizacional y las normas con las cuales el objeto de evaluación debe cumplir.</p>
+<p><em>En clase:</em> el error común en México es tener <strong>reglamentos obsoletos</strong> o <strong>no tener autoridad/mecanismo</strong> que supervise su cumplimiento (lo comparó con los reglamentos de tránsito o de protección animal).</p>
+
+<p><strong>7. Objetivos.</strong> Con base en las hipótesis, amenazas y políticas de seguridad determinadas durante la fase de análisis del entorno de seguridad, se establecen los objetivos de seguridad.</p>
+<p><em>En clase:</em> deben redactarse <strong>como acciones, con verbo en infinitivo</strong>, ser específicos y claros, y <strong>no exceder de 2 renglones</strong> para evitar ambigüedades.</p>
+
+<p><strong>8. Requerimientos.</strong> Se definen detalladamente los requerimientos de seguridad IT que deberán ser cubiertos por el objeto de evaluación o por su entorno.</p>
+<p><em>En clase:</em> se apoyan en el estándar <strong>ISO/IEC 15408 (Common Criteria)</strong> y se dividen en <strong>funcionales</strong> y <strong>de garantía</strong>, según la perspectiva del <strong>usuario</strong>, el <strong>desarrollador</strong> o el <strong>evaluador</strong>.</p>
+
+<p><strong>9. Justificación.</strong> Se presenta la evidencia que justifica el trabajo desarrollado: el soporte de que el PP es un conjunto completo de defensa de seguridad IT para el objeto de evaluación dentro de su entorno de seguridad. <em>(No definida individualmente en el audio.)</em></p>
+
+<p><strong>10. Definición de la arquitectura.</strong> Con la confianza de que los requerimientos seleccionados son los necesarios para alcanzar los objetivos de seguridad, hacer cumplir las políticas y contrarrestar las amenazas, se define la arquitectura de seguridad: se seleccionan los mecanismos y herramientas necesarios y se lleva a cabo su implantación. <em>(No definida individualmente en el audio.)</em></p>
+
+<p><strong>11. Implementación.</strong> Se lleva a cabo la instalación de las herramientas de seguridad siguiendo las indicaciones del fabricante (manuales) y configurándolas de acuerdo con las políticas de seguridad.</p>
+<p><em>En clase:</em> un esquema de seguridad <strong>no se hace en un día</strong> ni debe abarcar a toda la institución de golpe; debe hacerse <strong>por partes</strong> y contar <strong>indispensablemente con el apoyo de la alta dirección</strong>.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como escribir un instructivo de 11 capítulos para construir una caja fuerte: explica qué problema hay, qué objeto vas a proteger, qué peligros existen, qué metas vas a cumplir y cómo demuestras técnicamente que cumple con las reglas.<span class="rompe">Dónde falla la analogía: Falla porque un Perfil de Protección (PP) no es un manual físico estático, sino una especificación internacional estandarizada de Criterios Comunes que evalúa software, hardware o sistemas lógicos bajo niveles de garantía (EAL).</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque permite a desarrolladores, evaluadores y usuarios contar con un marco estructurado de 11 partes para documentar, auditar y certificar la seguridad funcional y de confianza de cualquier objeto de evaluación (TOE).</p>
+<div class="errores"><p><strong>Errores comunes:</strong> La profesora enfatizó el error de redactar la metodología usando jerga técnica incomprensible (como "pruebas de penetración") para los dueños del negocio o recomendar marcas/herramientas específicas que culpen al diseñador si fallan.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-04.html#c4-metodologia-pp">Ver en la clase 04 →</a></p>
+<details class="section-block sec" id="c4-amenaza-estructura" open><summary><span class="stitle">Amenazas — agente + ataque + bien</span><span class="lx-fuente">Clase 04 · 8 sep</span></summary>
+<ul>
+<li><strong>Bien (activo):</strong> el elemento físico o lógico que se desea resguardar (ejemplo recurrente en clase: el cañón/proyector del salón).</li>
+<li><strong>Estructura de una amenaza (según el temario):</strong> <strong>agente</strong> que representa la amenaza + <strong>ataque</strong> que ejecuta + <strong>bien</strong> que es el sujeto del ataque.</li>
+<li><strong>Mitigación vs. eliminación:</strong> las amenazas y riesgos sobre un bien <strong>jamás se eliminan por completo (100%)</strong>; el objetivo de la metodología es <strong>reducir su presencia</strong>.</li>
+</ul>
+<p class="empty">Pendiente de reforzar con la siguiente clase / lectura: clasificación formal de <strong>tipos de agente</strong> y <strong>tipos de ataque</strong>, y ejemplos de la fórmula completa.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un robo en una tienda: el ladrón es el agente, la forma en que rompe el candado es el ataque y la caja registradora con el dinero es el bien que se quiere proteger.<span class="rompe">Dónde falla la analogía: Se rompe porque un agente amenazante no siempre es un delincuente externo que realiza un ataque físico deliberado, sino que puede ser un fallo de hardware, una tormenta natural o un empleado distraído que comete un descuido.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque permite estructurar analíticamente el origen del riesgo, recordando que todos los seres humanos somos agentes amenazantes potenciales para los activos físicos, lógicos e informacionales de una organización.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> El error habitual es evaluar las amenazas de forma aislada sin considerar el entorno completo alrededor del bien, olvidando el software, el hardware, la edificación y la falta de capacitación de las personas.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-04.html#c4-amenaza-estructura">Ver en la clase 04 →</a></p>
+<details class="section-block sec" id="c4-ejemplos" open><summary><span class="stitle">Ejemplos y casos mencionados en clase</span><span class="lx-fuente">Clase 04 · 8 sep</span></summary>
+<ul>
+<li><strong>El cañón/proyector del salón:</strong> caso recurrente para ejemplificar el entorno físico (techo, goteras, filtraciones, polvo en filtros, calentamiento del equipo) y la necesidad de controlar el acceso.</li>
+<li><strong>Examen de admisión de la UNAM:</strong> ejemplo sobre la falta de consideración del entorno de seguridad completo al migrar o implementar esquemas — no prever dispositivos externos, software de terceros o la complicidad de usuarios.</li>
+<li><strong>Reglamentos no ejercidos:</strong> comparó las políticas de seguridad obsoletas con los reglamentos de tránsito o de protección animal en México — existen en papel pero carecen de autoridades que supervisen su cumplimiento.</li>
+<li><strong>Mantenimiento vs. reemplazo:</strong> evaluación de costo al decidir entre dar mantenimiento preventivo o comprar equipos/focos nuevos cuando no se cuidaron los activos.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como el caso de una escuela que hace un examen sin cuidar que los alumnos lleven audífonos ocultos, o el exalumno que inventó un aparato en su casa y la empresa se lo quedó por no patentarlo a tiempo.<span class="rompe">Dónde falla la analogía: Deja de servir cuando los escenarios analizados pasan de anécdotas de aula o fraudes en exámenes escolares a entornos corporativos complejos donde una falla de diseño provoca demandas millonarias y la pérdida de licencias.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque conecta la teoría con la realidad operativa, como el mantenimiento preventivo del cañón del salón o el diseño de necesidades de seguridad en el ejercicio en parejas para la Facultad y el hogar.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> En el ejercicio en vivo, los alumnos tendían a nombrar directamente conceptos abstractos (como "necesitamos integridad") en lugar de redactar la necesidad práctica en lenguaje cotidiano (como "registrar accesos" o "poner respaldos").</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-04.html#c4-ejemplos">Ver en la clase 04 →</a></p>
+<h3 class="lx-sub" id="s3">1.4 Servicios de seguridad</h3>
+<details class="section-block sec" id="c4-servicios-seguridad" open><summary><span class="stitle">Servicios de seguridad — ¿cómo vamos a proteger al bien?</span><span class="lx-fuente">Clase 04 · 8 sep</span></summary>
+<p>Son los mecanismos que <strong>responden a las necesidades de seguridad</strong> que la organización requiere satisfacer para mantener su nivel de protección.</p>
+<p><strong>6 servicios:</strong></p>
+<ol>
+<li><strong>Confidencialidad</strong> (tríada CIA)</li>
+<li><strong>Integridad</strong> (tríada CIA)</li>
+<li><strong>Disponibilidad</strong> (tríada CIA)</li>
+<li><strong>Control de acceso</strong></li>
+<li><strong>Autenticación</strong> (o autentificación)</li>
+<li><strong>No repudio</strong></li>
+</ol>
+<p class="empty">La profesora <strong>solo los enumeró</strong> al final de la sesión. La explicación detallada de herramientas, mecanismos y su relación con la tríada CIA queda para la <strong>siguiente clase</strong>, junto con un ejercicio práctico de concientización.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como las necesidades básicas para habitar una casa: necesitas privacidad (confidencialidad), que no te cambien los muebles (integridad), tener luz y agua siempre (disponibilidad), llaves (control de acceso), credencial (autenticación) y firma de recibo (no repudio).<span class="rompe">Dónde falla la analogía: La analogía rompe porque los servicios de seguridad en informática aplican tanto a personas como a procesos del sistema operativo, servicios de red, firmas digitales criptográficas y archivos con nodos únicos.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque fundamenta la diferencia entre el modelo OSI 7498 (que ignora la planeación de la disponibilidad) y los estándares de seguridad que exigen seis servicios satisfechos mediante mecanismos lógicos y físicos.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Confundir los servicios de seguridad (las necesidades) con los mecanismos de seguridad (las herramientas que satisfacen la necesidad), o dar por sentado que la disponibilidad se obtiene en automático sin diseñarla.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-04.html#c4-servicios-seguridad">Ver en la clase 04 →</a></p>
+<details class="section-block sec" id="c5-6-servicios" open><summary><span class="stitle">Los 6 servicios de seguridad vs. Estándar 74 (modelo OSI)</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<p>El estándar 74 (modelo OSI) contempla solo 5 servicios porque asume que la disponibilidad se obtiene automáticamente al implementar autenticación, integridad, confidencialidad y control de acceso. La Dra. Quezada enfatizó que en entornos reales la disponibilidad <strong>no</strong> se implementa sola: un equipo puede reiniciarse inesperadamente en pleno uso, y tener control de acceso o no repudio no evita que el sistema quede inoperable si no se diseñaron mecanismos específicos de disponibilidad.</p>
+<p class="ojo">Ojo con el número del estándar: los apuntes dicen "estándar 74", pero casi seguro se refiere al ISO 7498-2 (arquitectura de seguridad del modelo OSI). Al volver a consultar el audio en NotebookLM salió "7498".</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un restaurante que tiene mesas bonitas, meseros identificados y comida limpia, pero si se le va la luz y no puede cocinar, el servicio falla por completo porque dio por sentado que la energía eléctrica siempre estaría disponible.<span class="rompe">Dónde falla la analogía: La analogía rompe porque en las redes e infraestructura tecnológica la falta de disponibilidad no solo se debe a fallas de energía externas, sino a reinicios inesperados, saturación de peticiones o mala planificación en los horarios de acceso.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque aclara la diferencia fundamental entre el modelo OSI 7498 (que maneja 5 servicios y asume la disponibilidad automática) y los estándares de seguridad que exigen 6 servicios intencionadamente diseñados.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> El error común es pensar que por implementar control de acceso, autenticación o cifrado, la disponibilidad de un sistema o computadora queda garantizada automáticamente sin necesidad de planificarla.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-6-servicios">Ver en la clase 05 →</a></p>
+<details class="section-block sec" id="c5-control-acceso" open><summary><span class="stitle">Control de acceso y autenticación de entidades</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<p><strong>Control de acceso:</strong> servicio que permite o deniega el paso de un bien (persona, proceso o dispositivo) hacia un área, servicio u otro bien. Requiere obligatoriamente autenticación previa.</p>
+<p><strong>Autenticación:</strong> verifica identidades para comprobar que una entidad es realmente quien dice ser. No se restringe a personas — aplica también a procesos de software, servicios de red y activos físicos.</p>
+<p><strong>Analogías usadas en clase:</strong></p>
+<ul>
+<li>Un chihuahua puede parecerse a otros perros, pero se requieren señas específicas para autenticarlo con certeza.</li>
+<li>Hermanos gemelos o quintillizos pueden lucir idénticos a primera vista, pero se identifican de forma unívoca con detalles específicos (peinado diferenciado, cicatrices de la infancia).</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como la entrada a un club privado donde el guardia de la puerta revisa que traigas la membresía correspondiente para decidir si te deja pasar a las instalaciones o a ciertas áreas VIP.<span class="rompe">Dónde falla la analogía: Falla porque el control de acceso en informática no se limita a puertas físicas ni a personas humanas, sino que regula cómo los programas, procesos lógicos o servidores se conectan e interactúan entre sí.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque establece que el control de acceso siempre debe ir ligado a la autenticación para verificar la identidad real de cualquier entidad (persona, proceso o servicio) antes de conceder permisos.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Considerar erróneamente que la autenticación solo aplica a seres humanos, ignorando que los servicios, aplicaciones y procesos del sistema también deben autenticarse para verificar que son legítimos.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-control-acceso">Ver en la clase 05 →</a></p>
+<details class="section-block sec" id="c5-mecanismos" open><summary><span class="stitle">Clasificación de mecanismos de autenticación y evaluación biométrica</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<ol>
+<li><strong>Algo que se sabe:</strong> información en la memoria (contraseñas, conocimiento exclusivo de eventos pasados). <em>Riesgo:</em> contraseñas débiles o anotadas en papel destruyen la responsabilidad individual; compartir contraseñas vuelve la responsabilidad legal/operativa compartida entre todos los involucrados. <em>Buenas prácticas de gestión:</em> cambiar las contraseñas de fábrica (ej. <code>admin123</code>) desde el primer uso, rotarlas periódicamente y prohibir reutilizar contraseñas previas.</li>
+<li><strong>Algo que se tiene:</strong> elementos lógicos o físicos transferibles/duplicables. Lógico: el inode de un archivo en Linux, una firma digital (~256 caracteres), la extensión de archivo (ej. detectar doble extensión sospechosa). Físico: credenciales con fotografía, tarjetas plásticas, fotochecks.</li>
+<li><strong>Algo que se es:</strong> atributos biológicos o identificadores lógicos mutuamente excluyentes. Históricamente la huella se consideraba "algo que se tiene"; la estandarización moderna la reclasifica como "algo que se es", junto con el iris, por ser características irremplazables. En procesos lógicos, un ID mutuamente excluyente que prohíbe duplicados se convierte en "algo que es" ese proceso.</li>
+</ol>
+<p><strong>Requisitos y límites técnicos de sensores biométricos:</strong></p>
+<ul>
+<li>Los rasgos deben mantenerse estables en el tiempo — la huella puede desgastarse por cortes o actividad física, pero conserva su estructura general.</li>
+<li>La sangre está descartada como biométrico continuo: se seca al contacto con el ambiente, altera sus propiedades químicas, y su ADN se degrada rápido sin preservación de laboratorio.</li>
+<li>Los sensores básicos son vulnerables a huellas latentes recolectadas con silicona o gel. Los sensores de <strong>nivel de confianza 7</strong> incorporan lectura de constante vital (pulsaciones) para confirmar que la muestra proviene de tejido vivo.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como entrar a tu casa combinando una clave secreta de memoria, la llave metálica que traes en el bolsillo y la lectura de tu huella digital en la cerradura inteligente.<span class="rompe">Dónde falla la analogía: Se rompe porque un objeto físico como una credencial o tarjeta puede ser clonado por otra persona, mientras que los rasgos biológicos únicos e irrepetibles definen de forma absoluta lo que una persona o proceso es.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque clasifica los mecanismos en algo que se sabe (contraseña), algo que se tiene (tarjeta/token) y algo que se es (biometría), reubicando la biometría en esta última categoría e identificando requerimientos como detectar si el sujeto está vivo.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Creer que cualquier fluido biológico (como la sangre) sirve como biométrico continuo; se descarta porque se seca y se degrada rápido.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-mecanismos">Ver en la clase 05 →</a></p>
+<details class="section-block sec" id="c5-bolero" open><summary><span class="stitle">Confidencialidad y el síndrome/fenómeno del bolero</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<p><strong>Confidencialidad:</strong> garantiza que la información o los bienes permanezcan ocultos y accesibles solo para personal autorizado.</p>
+<p><strong>Síndrome/fenómeno del bolero:</strong> vulnerabilidad social donde las personas minimizan el riesgo de su entorno asumiendo que quienes los rodean (un bolero, personal de limpieza, pasajeros de un elevador, comensales) son inofensivos o no entienden la relevancia de sus pláticas.</p>
+<p><strong>Manifestaciones descritas en clase:</strong></p>
+<ul>
+<li><strong>Fuga en espacios públicos:</strong> divulgar datos de la empresa al hablar por teléfono en pasillos, elevadores o áreas de comida.</li>
+<li><strong>Personal de servicio/mantenimiento:</strong> atacantes infiltrados con uniformes de trabajo (chalecos reflejantes, escaleras, ropa de empresas de energía o apoyos sociales) a quienes se deja pasar sin autenticar porque "solo están haciendo su trabajo".</li>
+<li><strong>Espionaje pasivo:</strong> individuos que observan discretamente los relevos y horarios de empleados en plazas o locales para estructurar diagramas de actividades y planear robos.</li>
+<li><strong>Rastreo en apps/redes sociales:</strong> personal militar que usa apps de ejercicio (Strava) publicando rutas y horarios exactos, permitiendo a adversarios planear emboscadas.</li>
+<li><strong>Egosurfing:</strong> buscar el propio nombre en buscadores para detectar información o fotos publicadas por terceros sin autorización — persisten en servidores (verificaciones gubernamentales, visas de EE.UU., reclutamiento laboral) aunque se borren del perfil.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como estar con un amigo en el parque hablando a gritos sobre tus ahorros secretos mientras un lustrador de calzado te limpia los zapatos, pensando que él no te escucha ni le interesa lo que dices.<span class="rompe">Dónde falla la analogía: La analogía deja de servir cuando la fuga de información no ocurre por hablar en la calle, sino cuando un atacante se desplaza disfrazado de personal de limpieza o mantenimiento dentro de una oficina para colocar micrófonos o escuchar proyectos.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque ilustra el fenómeno de minimizar la peligrosidad del entorno y del personal aparentemente inofensivo, lo cual provoca fugas masivas de confidencialidad en elevadores, pasillos, redes sociales o llamadas.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Minimizar el riesgo al asumir que las personas a nuestro alrededor (compañeros de transporte, meseros, personal de limpieza o contactos de redes sociales) no prestan atención o no tienen intenciones maliciosas con la información escuchada.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-bolero">Ver en la clase 05 →</a></p>
+<details class="section-block sec" id="c5-integridad" open><summary><span class="stitle">Integridad de los bienes y del factor humano</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<p><strong>Integridad:</strong> evita la modificación no autorizada de información e infraestructura — pero también abarca la integridad de las personas que los operan.</p>
+<p><strong>Factores de riesgo humano:</strong></p>
+<ul>
+<li><strong>Empleados descontentos:</strong> personal frustrado o que percibe favoritismo hacia compañeros ineficientes — principal amenaza interna para borrar o modificar datos por venganza.</li>
+<li><strong>Alteraciones neurológicas/psicológicas:</strong> cambios conductuales drásticos por golpes severos en la cabeza en la infancia (caídas, pelotazos) o traumas acumulados en deportes de contacto (fútbol americano NFL, lucha libre WWE), que pueden desencadenar conductas agresivas o sociopáticas años después de retirarse.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un automóvil de carreras que tiene el motor y la carrocería impecables, pero el piloto tuvo un golpe en la cabeza o está furioso con el equipo y decide estrellar el coche a propósito.<span class="rompe">Dónde falla la analogía: La analogía rompe porque los cambios de conducta o alteraciones en el factor humano no siempre se deben a golpes físicos directos, sino a resentimientos laborales, falta de ética, depresión o manipulación psicológica.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque amplía el pilar de integridad más allá del código o los archivos digitales, incorporando la integridad del factor humano como la causa principal de sabotajes o daños por empleados descontentos o alterados.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Enfocarse únicamente en evitar la modificación de archivos o bases de datos en las computadoras, ignorando la salud mental, estabilidad conductual y estado emocional de las personas que manejan esa información.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-integridad">Ver en la clase 05 →</a></p>
+<details class="section-block sec" id="c5-norepudio-disp" open><summary><span class="stitle">No repudio y disponibilidad</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<p><strong>No repudio:</strong> garantiza que un usuario o entidad no pueda negar la autoría de una acción ejecutada. Mecanismos: acuse de recibido en oficios físicos, peritaje caligráfico sobre firmas autógrafas, llaves de firma digital, registro (logging) de comandos de alto riesgo ejecutados por administradores.</p>
+<p><strong>Disponibilidad:</strong> garantiza que los activos estén accesibles en los días/horarios oficialmente estipulados. No definir con precisión las necesidades de disponibilidad deja al sistema descubierto y vulnerable.</p>
+<p><strong>Equilibrio operacional:</strong> los servicios se gradúan según las necesidades del negocio. Ej. Liverpool: el catálogo público está disponible 24/7 sin autenticar, mientras el módulo de pago y entrega (Click and Collect) exige autenticación y controles de no repudio.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como recibir un paquete de mensajería firmando de recibido con tu huella y un código QR, mientras que la disponibilidad asegura que la sucursal abra exactamente en el horario de 9 a 10 para entregártelo.<span class="rompe">Dónde falla la analogía: Se rompe porque el no repudio digital involucra cadenas criptográficas complejas y firmas de 256 caracteres o peritajes forenses, y la disponibilidad en línea requiere esquemas redundantes como UPS para operar sin interrupciones.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque el no repudio impide que un emisor o receptor niegue haber realizado una transacción o modificación, y la disponibilidad garantiza de forma intencionada el acceso a los bienes en los días y horarios requeridos (ej. Tienda e-commerce de Liverpool).</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Confundir la disponibilidad con un estado automático del sistema que no requiere inversión, o creer que un acuse simple en papel o una foto borrosa es suficiente para garantizar el no repudio legal y técnico.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-norepudio-disp">Ver en la clase 05 →</a></p>
+<h3 class="lx-sub">Complemento: ejercicio de normas del Equipo 4 (Clase 02)</h3><details class="section-block sec" id="clase-2-normatividad"><summary><span class="stitle">Clase 2 — Normatividad de la seguridad (ejercicio del Equipo 4)</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<p>Investigación hecha en clase (1-sep-2026) sobre los principales estándares y criterios de evaluación de seguridad. Toda la información va desglosada en las secciones siguientes; el documento original está en 📄 Normatividad — Equipo 4 (PDF) <em>(documento de equipo retirado del sitio público)</em>.</p>
+<p><strong>Hilo conductor:</strong> los criterios nacionales <strong>TCSEC</strong> (EE. UU.), <strong>ITSEC</strong> (Europa) y <strong>CTCPEC</strong> (Canadá) se fusionaron en los <strong>Common Criteria / ISO-IEC 15408</strong>. En paralelo, <strong>BS 7799</strong> → <strong>ISO/IEC 17799</strong> → <strong>ISO/IEC 27002</strong>, dentro de la <strong>familia ISO/IEC 27000</strong> (27001 es certificable, 27002 no). Además: <strong>COBIT</strong> (gobierno de TI), <strong>NIST</strong> (SP 800, CSF) y <strong>HIPAA</strong> (sector salud, EE. UU.).</p>
+</details>
+<p class="lx-ver"><a href="clase-02.html#clase-2-normatividad">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-tcsec"><summary><span class="stitle">TCSEC — "Orange Book"</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li><strong>Siglas:</strong> Trusted Computer System Evaluation Criteria (Criterios de Evaluación de Sistemas Informáticos de Confianza).</li>
+<li><strong>Año / lugar:</strong> EE. UU., publicado en agosto de 1983.</li>
+<li><strong>Objetivos:</strong> metodología rigurosa para evaluar la seguridad y confiabilidad de SO comerciales; guía técnica a fabricantes basada en la confidencialidad estricta de los datos; base de clasificación jerárquica para que el gobierno de EE. UU. eligiera sistemas para información clasificada o sensible.</li>
+<li><strong>Características:</strong> enfoque <strong>monolítico</strong> (evalúa el sistema como un bloque cerrado e indivisible, software + hardware); <strong>orientación militar</strong> (prioriza casi solo la confidencialidad; poco peso a integridad y disponibilidad); todo el análisis recae en la <strong>TCB</strong> (Trusted Computing Base): hardware, firmware y software que ejecutan las políticas de seguridad.</li>
+<li><strong>Niveles:</strong> 4 divisiones jerárquicas, A (máxima) a D (nula):
+<ul>
+<li><strong>D</strong> — Protección mínima: no cumple ninguna categoría superior (p. ej. MS-DOS antiguo).</li>
+<li><strong>C1</strong> — Protección discrecional: control de acceso por identidad de usuario o grupo; separación básica usuarios/datos.</li>
+<li><strong>C2</strong> — Acceso discrecional controlado: más granularidad en permisos; obliga <strong>auditorías</strong> (audit trails) y reutilización segura de objetos en memoria.</li>
+<li><strong>B1</strong> — Seguridad etiquetada: primer nivel de seguridad <strong>mandatoria (MAC)</strong>; etiquetar jerárquicamente cada objeto ("Secreto", "Confidencial").</li>
+<li><strong>B2</strong> — Protección estructurada: SO dividido en módulos; mitiga formalmente los <strong>canales encubiertos</strong> (covert channels); gestión separada de perfiles de administración.</li>
+<li><strong>B3</strong> — Dominios de seguridad: control de acceso demostrablemente a prueba de manipulaciones; recuperación estructurada tras fallos generalizados.</li>
+<li><strong>A1</strong> — Protección verificada: mismas funciones que B3 + <strong>verificación formal matemática</strong> del diseño arquitectónico.</li>
+</ul></li>
+<li><strong>Secciones:</strong> Parte I Criterios de Evaluación (las 4 divisiones y subclases); Parte II Lineamientos de Diseño (Monitor de Referencia, dominios de aislamiento); Apéndices técnicos.</li>
+<li><strong>Actualizaciones:</strong> 1983 original; revisión menor en 1985 (código <strong>DoD 5200.28-STD</strong>, versión definitiva).</li>
+<li><strong>Vigencia:</strong> <strong>no vigente</strong>. Cancelado por el DoD de EE. UU. el 24 de octubre de 2002. Sustituido por Common Criteria / ISO/IEC 15408 (por su rigidez comercial y falta de enfoque en redes modernas). Sin sitio web propio.</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-tcsec">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-itsec"><summary><span class="stitle">ITSEC (Europa)</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li><strong>Siglas:</strong> Information Technology Security Evaluation Criteria.</li>
+<li><strong>Año / lugar:</strong> mayo de 1990 (Francia, Alemania, Países Bajos, Reino Unido); versión definitiva <strong>1.2</strong> en junio de 1991 (Comisión de las Comunidades Europeas).</li>
+<li><strong>Objetivos:</strong> marco de evaluación armonizado entre países europeos; evaluar <strong>productos y sistemas completos</strong> (no solo SO como TCSEC); emitir un informe imparcial de si el <strong>TOE</strong> (Target of Evaluation) cumple la meta de seguridad declarada por el fabricante.</li>
+<li><strong>Características:</strong> <strong>separación funcionalidad / aseguramiento</strong> (qué hace el sistema vs. qué tan comprobado está — el TCSEC los ataba); enfoque flexible (el fabricante define sus objetivos en un <strong>Security Target</strong>); alcance más amplio (puede evaluar solo autenticación o integridad, sin confidencialidad).</li>
+<li><strong>Niveles:</strong> 7 niveles de evaluación, <strong>E0 a E6</strong>. E0 = confianza inadecuada / nula; E1 = mínimo útil; E6 = máxima confianza y rigor.</li>
+<li><strong>Secciones:</strong> Security Target (objetivos, amenazas, funciones exigidas); evaluación de <strong>corrección</strong> (revisión de la implementación); evaluación de <strong>efectividad</strong> (pruebas funcionales y de penetración; resistencia "básica", "media" o "alta").</li>
+<li><strong>Actualizaciones:</strong> única revisión formal, versión 1.2 (junio 1991); sin versiones posteriores.</li>
+<li><strong>Vigencia:</strong> <strong>no</strong>. Absorbido junto con TCSEC y CTCPEC en el proyecto que originó Common Criteria / ISO-IEC 15408 (1993–1999). Sin dominio web activo.</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-itsec">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-ctcpec"><summary><span class="stitle">CTCPEC (Canadá)</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li><strong>Siglas:</strong> Canadian Trusted Computer Product Evaluation Criteria.</li>
+<li><strong>Año / lugar:</strong> ideado en 1988 (fundación del Centro Canadiense de Seguridad de Sistemas); primer borrador abril 1992; versión final y oficial en enero de 1993, Ottawa.</li>
+<li><strong>Objetivos:</strong> garantizar la <strong>tríada CIA completa</strong> (el TCSEC casi solo Confidencialidad; el CTCPEC añade Integridad y Disponibilidad); flexibilidad (cada producto define sus objetivos antes de evaluarse; mercado comercial, no solo militar); separar la evaluación de <strong>Funcionalidades</strong> de Seguridad y de <strong>Garantía</strong> de Seguridad.</li>
+<li><strong>Características:</strong> enfoque <strong>híbrido</strong> (rigidez de TCSEC + flexibilidad de ITSEC); <strong>evaluación del ciclo de vida</strong> (auditar el desarrollo, del diseño al código fuente); análisis dual de caja — <strong>caja blanca</strong> (arquitectura de un producto) y <strong>caja negra</strong> (integración de SO / instalaciones completas).</li>
+<li><strong>Niveles:</strong> 7 niveles de garantía (Assurance), <strong>T-0 a T-6</strong>: T-0 inseguro; T-1 pruebas básicas (garantía informal); T-2 pruebas estructuradas (desarrollo bajo controles documentados); T-3 metódicamente probado y verificado; T-4 diseñado y probado metódicamente (arquitectura modular, aislamiento de fallos); T-5 semiformalmente diseñado y probado (modelos matemáticos / lógicos parciales); T-6 formalmente verificado (pruebas matemáticas de extremo a extremo).</li>
+<li><strong>Secciones:</strong> 4 criterios / servicios de seguridad — <strong>Confidencialidad, Integridad, Disponibilidad y Controlabilidad</strong> (Accountability: identificación, autenticación y auditoría; trazabilidad unívoca).</li>
+<li><strong>Actualizaciones:</strong> v1.0 mayo 1989; v2.0 diciembre 1990; <strong>v3.0 enero 1993</strong>.</li>
+<li><strong>Vigencia:</strong> <strong>no</strong>. En 1996 el CSE de Canadá se unió con EE. UU. y la UE para fusionar TCSEC + ITSEC + CTCPEC → Common Criteria / ISO/IEC 15408. Estado actual de certificaciones en Canadá: <em>Cyber.gc.ca</em>.</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-ctcpec">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-common-criteria"><summary><span class="chip chip-examen">examen</span><span class="stitle">Common Criteria — ISO/IEC 15408</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<p>Estándar técnico para evaluar la seguridad de productos TIC; es la <strong>unificación</strong> de las normativas internacionales previas en un estándar único y común reconocido a nivel mundial. Proporciona requisitos estándar de funcionalidad de seguridad + medidas de aseguramiento → los productos se evalúan de forma <strong>independiente</strong> contra normas reconocidas → se obtiene una <strong>métrica</strong> de las propiedades de seguridad.</p>
+<p><strong>Proceso de certificación:</strong></p>
+<ol>
+<li>Desarrollar el <strong>Security Target (ST)</strong> — requisitos y especificaciones de seguridad del producto.</li>
+<li>Evaluación por un <strong>laboratorio acreditado</strong> según el ST y el <strong>EAL</strong> elegido.</li>
+<li>Ensayos y revisión de los procesos de diseño y desarrollo y de las características de seguridad.</li>
+<li>Emisión de la certificación por un <strong>organismo certificador</strong>.</li>
+</ol>
+<p><strong>Conceptos clave:</strong></p>
+<ul>
+<li><strong>Enfoque en el producto, no en la empresa:</strong> evalúa hardware, software o sistemas específicos (un SO, un dispositivo criptográfico, un firewall…).</li>
+<li><strong>Perfiles de Protección (PP):</strong> documentos con los requisitos de seguridad para una <em>clase</em> de productos (p. ej. lectores de huellas, tarjetas inteligentes).</li>
+<li><strong>Security Targets (ST):</strong> especificación técnica concreta de un producto comercial que quiere evaluarse.</li>
+<li><strong>Niveles de Garantía EAL 1 a 7:</strong> qué tan profunda y rigurosa fue la evaluación de laboratorio; EAL1 = análisis básico, EAL7 = el más estricto (entornos militares / máxima seguridad).</li>
+</ul>
+</details>
+<p class="lx-ver"><a href="clase-02.html#norma-common-criteria">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-bs7799"><summary><span class="stitle">BS 7799</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li>Aparece en <strong>1995</strong>, publicada por <em>The British Standards Institution</em>, para dar a las empresas buenas prácticas de gestión de la seguridad de la información.</li>
+<li>Primero fue una guía británica (<strong>PD 0003</strong>); tras revisión pública → norma oficial <strong>BS 7799-1:1995</strong>; se le sumó <strong>BS 7799-2:1998</strong> (febrero de 1998). Al inicio solo en empresas británicas; luego se extendió a otros países.</li>
+<li><strong>Objetivos:</strong> buenas prácticas; confianza comercial entre empresas; continuidad del negocio y minimizar daños; autoevaluación (fortalezas y debilidades); mejora continua.</li>
+<li><strong>Aporte histórico:</strong> antes la seguridad se veía solo como un tema técnico (contraseñas, respaldos). BS 7799 introdujo el <strong>SGSI</strong> (Sistema de Gestión de Seguridad de la Información), tratándolo como un proceso de gestión de riesgos a nivel empresarial en el que participa toda la organización. Dividió: parte 1 = código de buenas prácticas; parte 2 = especificación estricta y <strong>certificable</strong> de forma independiente (confianza comercial ante clientes y socios internacionales).</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-bs7799">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-17799"><summary><span class="stitle">ISO/IEC 17799</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li><strong>Nombre:</strong> "Tecnología de la información — Técnicas de seguridad — Código de práctica para la gestión de la seguridad de la información".</li>
+<li><strong>Objetivos:</strong> base común internacional para que las organizaciones desarrollen sus propias normas de gestión; guía práctica para responsables de iniciar, implantar o mantener la seguridad; conjunto de controles y objetivos de control de buenas prácticas aplicables a cualquier organización.</li>
+<li><strong>Características:</strong> es un <strong>código de práctica (recomendaciones), no una especificación de requisitos</strong>; <strong>no es certificable por sí mismo</strong> (la certificación del SGSI se hacía con BS 7799-2, luego ISO/IEC 27001); aborda la seguridad de forma integral (organizacional, física, legal, RR. HH.), basada en la tríada C-I-D.</li>
+<li><strong>Alcance:</strong> no maneja niveles jerárquicos; contiene <strong>39 objetivos de control y 133 controles</strong> agrupados en <strong>11 dominios</strong> (política de seguridad; organización de la seguridad; clasificación y control de activos; seguridad ligada al personal; seguridad física y del entorno; gestión de comunicaciones y operaciones; control de accesos; desarrollo y mantenimiento de sistemas; gestión de incidentes; gestión de continuidad del negocio; cumplimiento normativo).</li>
+<li><strong>Actualizaciones:</strong> ISO/IEC 17799:2000 (dic 2000); :2005 (revisada y ampliada); Cor 1:2007 (corrección técnica), año en que se <strong>renombró ISO/IEC 27002:2005</strong>.</li>
+<li><strong>Vigencia:</strong> <strong>retirada</strong> bajo el nombre 17799; sustituida el 1-jul-2007 por ISO/IEC 27002:2005, a su vez sustituida por ISO/IEC 27002:2022 (activa). Ficha: <em>iso.org/standard/39612.html</em>.</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-17799">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-27000"><summary><span class="chip chip-examen">examen</span><span class="stitle">Familia ISO/IEC 27000 (27000, 27001, 27002)</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<p>Reúne las normas internacionales de gestión de la seguridad de la información, ciberseguridad y protección de la privacidad. Propósito: un marco para que organizaciones de cualquier tamaño y sector protejan la información que manejan (datos financieros, propiedad intelectual, información de empleados, datos de terceros).</p>
+<p><strong>ISO/IEC 27000</strong> — versión más actual del 3-jul-2026; comité <strong>ISO/IEC JTC 1/SC 27</strong>. Da la visión general de los SGSI y sus conceptos y principios; ayuda a entender el conjunto de normas antes de implementar un SGSI.</p>
+<p><strong>ISO/IEC 27001</strong> — <em>Information security, cybersecurity and privacy protection — ISMS — Requirements</em>. Versión de octubre de 2022 (3.ª edición); enmienda de 2024. <strong>Requisitos</strong> para crear, implementar, mantener y mejorar continuamente un SGSI, en cualquier tamaño/sector. Enfoque <strong>basado en riesgos</strong>: analizar qué información proteger, amenazas, vulnerabilidades explotables, consecuencias, probabilidad y controles a implementar. <strong>Es certificable</strong> (auditoría de un organismo de certificación). Cláusulas:</p>
+<pre><code>1  Alcance
+2  Referencias normativas
+3  Términos y definiciones
+4  Contexto de la organización
+5  Liderazgo        (políticas, responsabilidades, recursos, integración en los procesos)
+6  Planificación    (qué controles usar para reducir los riesgos)
+7  Apoyo            (recursos para mantener el SGSI)
+8  Operación        (evaluación y tratamiento de riesgos)
+9  Evaluación del desempeño  (monitoreo, medición, auditorías internas, revisión por la dirección)
+10 Mejora           (corregir los problemas identificados)</code></pre>
+<p><strong>ISO/IEC 27002</strong> — <em>Information security controls</em>. Versión de marzo de 2022 (3.ª edición). Recomendaciones, controles y buenas prácticas para gestionar los riesgos (enfoque preventivo frente a ciberamenazas y protección de la información crítica). La edición 2022 reorganizó los controles en <strong>4 categorías</strong>:</p>
+<table><thead><tr><th>Categoría</th><th>N.º de controles</th><th>Ejemplos</th></tr></thead><tbody>
+<tr><td>Organizacionales</td><td>37</td><td>políticas, responsabilidades, gestión de activos, relaciones con proveedores, gestión de incidentes, cumplimiento</td></tr>
+<tr><td>Humanos</td><td>8</td><td>selección de personal, capacitación y concientización, acuerdos de confidencialidad, trabajo remoto, reporte de incidentes</td></tr>
+<tr><td>Físicos</td><td>14</td><td>acceso físico, protección de oficinas, vigilancia, protección de equipos, eliminación segura de dispositivos</td></tr>
+<tr><td>Tecnológicos</td><td>34</td><td>autenticación, privilegios de acceso, malware, vulnerabilidades técnicas, configuración, prevención de fugas, respaldos, registro y monitoreo, seguridad de redes, desarrollo seguro</td></tr>
+</tbody></table>
+<p><strong>27002 no es directamente certificable</strong>: es una guía de buenas prácticas y controles que sirve de <strong>apoyo</strong> para certificarse con <strong>27001</strong>.</p>
+</details>
+<p class="lx-ver"><a href="clase-02.html#norma-27000">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-hipaa"><summary><span class="stitle">HIPAA (sector salud, EE. UU.)</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li><strong>Siglas:</strong> Health Insurance Portability and Accountability Act (Ley de Portabilidad y Responsabilidad del Seguro Médico).</li>
+<li><strong>Año / lugar:</strong> ley federal de EE. UU., promulgada en 1996.</li>
+<li><strong>Objetivos:</strong> proteger la privacidad y seguridad de la información médica; establecer reglas para su uso y divulgación; normalizar ciertas transacciones electrónicas del sector salud.</li>
+<li><strong>Características:</strong> aplica a planes de salud, proveedores de servicios médicos, cámaras de compensación y sus asociados comerciales. Protege la <strong>PHI</strong> (Protected Health Information) y, mediante la <strong>Security Rule</strong>, la <strong>ePHI</strong> (electrónica). Exige controles de acceso, análisis de riesgos, políticas de seguridad, protección física, capacitación y procedimientos ante incidentes.</li>
+<li><strong>Niveles:</strong> la Security Rule divide las salvaguardas en <strong>administrativas, físicas y técnicas</strong>.</li>
+<li><strong>Secciones:</strong> Transactions and Code Set Standards; Identifier Standards; Privacy Rule; Security Rule; Enforcement Rule; Breach Notification Rule.</li>
+<li><strong>Actualizaciones:</strong> 2000 Privacy Rule; 2002 modif. de privacidad; 2003 Security Rule; 2009 HITECH; 2013 Omnibus Final Rule; 2016; 2024–2025 nuevas propuestas de privacidad y ciberseguridad. En 2025 HHS propuso actualizar la Security Rule (aún propuesta). Parte de las modif. de 2024 fueron anuladas judicialmente en junio de 2025.</li>
+<li><strong>Vigencia:</strong> <strong>sí</strong>, legislación federal vigente en EE. UU. <em>hhs.gov/hipaa</em>.</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-hipaa">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-nist"><summary><span class="stitle">NIST</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li><strong>Siglas:</strong> National Institute of Standards and Technology.</li>
+<li><strong>Año / lugar:</strong> 3 de marzo de 1901, Washington D. C.</li>
+<li><strong>Objetivos:</strong> promover la innovación y la competitividad industrial de EE. UU. mediante estándares, mediciones y directrices científicas y tecnológicas.</li>
+<li><strong>Características:</strong> agencia federal <strong>no reguladora</strong>; investigación y desarrollo de estándares, metodologías, guías y recomendaciones para gobierno y empresas (ciberseguridad, IA, criptografía, comunicaciones, manufactura, nanotecnología, metrología). En seguridad destaca por las publicaciones <strong>FIPS</strong> y la serie <strong>Special Publication 800</strong>.</li>
+<li><strong>Niveles:</strong> no define un único conjunto; cada estándar/publicación define controles, niveles, categorías o requisitos según su propósito (p. ej. la serie SP 800 da controles y metodologías para identificar, evaluar y administrar riesgos).</li>
+<li><strong>Estructura:</strong> Oficina del Director, programas de laboratorios, servicios de innovación e industria y administración. Laboratorios principales: Communications Technology Laboratory, Engineering Laboratory, Information Technology Laboratory, Material Measurement Laboratory, Physical Measurement Laboratory, NIST Center for Neutron Research.</li>
+<li><strong>Versiones:</strong> como institución no tiene versiones. Su <strong>Cybersecurity Framework (CSF)</strong>: 1.0 (2014), 1.1 (2018), <strong>2.0</strong> (26 de febrero de 2024, vigente).</li>
+<li><strong>Vigencia:</strong> <strong>sí</strong>, agencia activa del Departamento de Comercio de EE. UU. <em>nist.gov</em>.</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-nist">Ver en la clase 02 →</a></p><details class="section-block sec" id="norma-cobit"><summary><span class="chip chip-examen">examen</span><span class="stitle">COBIT</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li><strong>Siglas:</strong> Control Objectives for Information and Related Technologies.</li>
+<li><strong>Año / lugar:</strong> 1996, EE. UU. (ISACA).</li>
+<li><strong>Objetivos:</strong> marco para <strong>gobernar y administrar</strong> la información y la tecnología de una organización — generar valor, controlar riesgos, usar bien los recursos y <strong>alinear la TI con los objetivos del negocio</strong>.</li>
+<li><strong>Características:</strong> gobierno y gestión de TI a nivel empresarial; permite diseñar un sistema de gobierno adaptado a cada organización (objetivos, procesos, factores de diseño, métricas, componentes); integrable con otros marcos como NIST.</li>
+<li><strong>Niveles:</strong> niveles de <strong>capacidad de procesos 0 a 5</strong> (0 = capacidad insuficiente; 5 = proceso altamente desarrollado y optimizado).</li>
+<li><strong>Estructura:</strong> el <strong>Core Model</strong> tiene <strong>40 objetivos</strong> de gobierno y gestión en 5 dominios: <strong>EDM</strong> (Evaluate, Direct and Monitor), <strong>APO</strong> (Align, Plan and Organize), <strong>BAI</strong> (Build, Acquire and Implement), <strong>DSS</strong> (Deliver, Service and Support), <strong>MEA</strong> (Monitor, Evaluate and Assess). Considera 7 componentes del sistema de gobierno (procesos, estructuras organizacionales, información, personas, tecnología…).</li>
+<li><strong>Actualizaciones:</strong> 1996 1.ª ed.; 1998 2.ª; 2000 3.ª; 2005 COBIT 4.0; 2007 4.1; 2012 COBIT 5; 2018 <strong>COBIT 2019</strong>.</li>
+<li><strong>Vigencia:</strong> <strong>sí</strong>. ISACA mantiene COBIT 2019 como su marco vigente. <em>isaca.org/resources/cobit</em>.</li>
+</ul></details>
+<p class="lx-ver"><a href="clase-02.html#norma-cobit">Ver en la clase 02 →</a></p><details class="section-block sec contexto" id="clase-2-referencias"><summary><span class="chip chip-contexto">contexto</span><span class="stitle">Referencias del ejercicio (Equipo 4)</span><span class="lx-fuente">Clase 02 · 1 sep</span></summary>
+<ul>
+<li>Akamai. (s/f). <em>¿Qué es la HIPAA?</em> — akamai.com/es/glossary/what-is-hippa</li>
+<li>Alonso, C. (2022). <em>¿Qué es COBIT y para qué sirve?</em> GlobalSuite Solutions.</li>
+<li>Canadian Centre for Cyber Security. <em>Common Criteria.</em> Government of Canada — cyber.gc.ca/en/tools-services/common-criteria</li>
+<li>Carrero, E. (2023). <em>¿Qué es el NIST?</em> Mobbeel.</li>
+<li>Commission of the European Communities (1991). <em>ITSEC — Preliminary harmonised criteria</em>, versión 1.2, doc. COM(90) 314.</li>
+<li>G., A. (2020). <em>CISSP concepts – Trusted computing base / TCSEC, ITSEC and Common Criteria.</em> Cyber Management Alliance.</li>
+<li>IBM (2025). <em>¿Qué es el marco de ciberseguridad del NIST?</em></li>
+<li>ISO (2022). <em>ISO/IEC 15408-1:2022</em>; <em>ISO/IEC 27001:2022</em>; <em>ISO/IEC 27002:2022</em>. ISO (2024). <em>ISO/IEC 27001:2022/Amd 1:2024</em>. ISO (2026). <em>ISO/IEC 27000:2026</em>. ISO. <em>ISO/IEC 17799:2005</em> (y Cor 1:2007), <em>ISO/IEC 27002:2005</em>, <em>Familia ISO/IEC 27000</em>.</li>
+<li>Li, H., King, G., Ross, M. y Staples, G. (2000). <em>BS7799: A suitable model for information security management.</em> AMCIS 2000 Proceedings, 142.</li>
+</ul>
+</details>
+<p class="lx-ver"><a href="clase-02.html#clase-2-referencias">Ver en la clase 02 →</a></p>
+<h3 class="lx-sub">Para comprobar que lo sabes</h3><p class="lx-sin">Va por clase, así que puede traer preguntas de un tema vecino.</p><details class="section-block sec" id="t1-c1-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<ol class="examen-lista">
+<li><strong>El ser humano es considerado el eslabón más débil de la cadena de seguridad debido a la falta de concientización, exceso de confianza y desatención de sus propios activos</strong><span class="evid">Evidencia: La profesora lo declaró explícitamente y lo repitió como principio fundamental de la seguridad al cierre de la clase.</span></li>
+<li><strong>El ciclo de vida de la seguridad se basa en la filosofía de mejora continua (Deming) y se denomina ciclo PTCA (Planear, Hacer, Verificar, Actuar)</strong><span class="evid">Evidencia: Lo explicó paso a paso en el pizarrón detallando las cuatro fases del ciclo.</span></li>
+<li><strong>Las auditorías deben realizarse como mínimo dos veces al año para verificar el cumplimiento del esquema de seguridad y la efectividad del ciclo PTCA</strong><span class="evid">Evidencia: Lo enfatizó explícitamente al abordar la fase de verificación e interrogar a los alumnos sobre la frecuencia anual de revisiones.</span></li>
+<li><strong>Si un solo proceso dentro del alcance evaluado resulta en una no conformidad no resuelta, toda la organización pierde la certificación completa</strong><span class="evid">Evidencia: Lo advirtió explícitamente la profesora al explicar la diferencia entre hallazgos de auditoría (oportunidades de mejora, observaciones y no conformidades).</span></li>
+<li><strong>Una auditoría interna (primer nivel) puede ser realizada por personal de otra entidad o facultad de la misma institución siempre que compartan la misma legislación y reglamentos</strong><span class="evid">Evidencia: Lo resolvió y ejemplificó en vivo citando el caso de las distintas entidades de la UNAM como Aragón o Geofísica.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-01.html#c1-examen">Ver en la clase 01 →</a></p><details class="section-block sec" id="t1-c1-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 01 · 27 ago</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuáles son las tres preguntas fundamentales de la seguridad repasadas al inicio de la clase?</summary><p>Las tres preguntas son: ¿qué quiero proteger?, ¿de qué lo quiero proteger? y ¿cómo lo voy a proteger?</p></details>
+<details class="qa"><summary>2. ¿Quién fue Edwards Deming y qué concepto aportó a la gestión de la seguridad según lo explicado en clase?</summary><p>Fue el padre de la calidad y aportó el concepto de que la calidad y la seguridad no son estáticas sino dinámicas, basándose en la mejora continua mediante el ciclo de vida (oportunidades de mejora).</p></details>
+<details class="qa"><summary>3. Explica con tus palabras por qué la profesora afirma que la seguridad debe verse como una inversión y no como un gasto.</summary><p>Porque destinar recursos financieros, tiempo y personal a la prevención mediante esquemas de seguridad evita pérdidas catastróficas y costos de recuperación infinitamente mayores ante un desastre.</p></details>
+<details class="qa"><summary>4. Explica en qué consiste el eslabón más débil de la cadena de seguridad según la postura de la profesora.</summary><p>El eslabón más débil es el factor humano (propietarios, usuarios y responsables), debido a su falta de concientización, imprudencia, descuido y exceso de confianza en la gestión de sus activos.</p></details>
+<details class="qa"><summary>5. Un laboratorio de investigación biológica programa una revisión de sus protocolos por parte de investigadores de otra sede universitaria de la misma entidad. Clasifica el tipo de auditoría y justifica tu respuesta.</summary><p>Es una auditoría interna (primer nivel), porque es realizada por personal perteneciente a la misma institución que se rige bajo la misma legislación, reglamentos y políticas generales.</p></details>
+<details class="qa"><summary>6. Durante una auditoría a un centro de cómputo, el auditor nota que no hay registros de mantenimiento del aire acondicionado desde hace seis meses. El responsable argumenta que el equipo funciona bien. ¿Qué tipo de hallazgo es y qué consecuencia tiene?</summary><p>Es una observación o no conformidad por falta de evidencia de un procedimiento requerido, lo cual exige generar un plan de acción correctivo para no poner en riesgo la certificación del centro.</p></details>
+<details class="qa"><summary>7. Compara una auditoría de segundo nivel frente a una auditoría de tercer nivel según la clasificación explicada en clase.</summary><p>La auditoría de segundo nivel la realiza una empresa externa que evalúa el estándar como ensayo o segunda opinión pero no emite certificado, mientras que la de tercer nivel la realiza un organismo certificador acreditado que otorga o valida la certificación oficial.</p></details>
+<details class="qa"><summary>8. Compara un hallazgo clasificado como "oportunidad de mejora" frente a una "no conformidad" en el reporte de una auditoría.</summary><p>Una oportunidad de mejora es una sugerencia técnica opcional que la empresa decide si implementa o no sin afectar su estatus, mientras que una no conformidad es un incumplimiento estricto de la norma que obliga a presentar un plan correctivo para no perder el certificado.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-01.html#c1-prueba">Ver en la clase 01 →</a></p><details class="section-block sec" id="t1-c3-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<ol class="examen-lista">
+<li><strong>Las normas son de cumplimiento obligatorio por ley mientras que los estándares son recomendaciones voluntarias; en México las NOM son obligatorias y las NMX voluntarias</strong><span class="evid">Evidencia: Lo explicó explícitamente la profesora al inicio de la clase e hizo hincapié en el cuestionario de diez preguntas resuelto posteriormente.</span></li>
+<li><strong>El TCSEC o Libro Naranja evalúa confidencialidad militar en divisiones A a D, e ITSEC evalúa por separado funcionalidad y garantía en siete niveles del E0 al E6</strong><span class="evid">Evidencia: Lo explicó detalladamente en la revisión histórica de estándares y fue evaluado en vivo.</span></li>
+<li><strong>La versión ISO/IEC 27002 de febrero de 2022 reestructuró sus 14 dominios anteriores en 4 secciones y 2 anexos, añadiendo términos de ciberseguridad y privacidad</strong><span class="evid">Evidencia: Lo enfatizó explícitamente como la actualización más reciente que causa complejidad a las organizaciones al migrar sus manuales.</span></li>
+<li><strong>Si un profesional desarrolla un prototipo o invención con su propio dinero y tiempo libre fuera de la empresa, debe patentarlo a su nombre antes de mostrárselo a la organización</strong><span class="evid">Evidencia: Lo ligó directamente como recomendación profesional tras relatar el caso real del exalumno que regaló su circuito electrónico a cambio de unas vacaciones a Europa.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-examen">Ver en la clase 03 →</a></p><details class="section-block sec" id="t1-c3-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 03 · 3 sep</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuál es la diferencia entre una norma y un estándar expuesta por la profesora al inicio de la clase?</summary><p>Una norma es una regla o ley de cumplimiento obligatorio dictada por un país, mientras que un estándar es un conjunto de recomendaciones internacionales que una organización decide adoptar de manera voluntaria.</p></details>
+<details class="qa"><summary>2. Explica con tus palabras en qué consisten los conceptos de TOE, PP y ST dentro del estándar Criterios Comunes (ISO/IEC 15408).</summary><p>La TOE es el producto o sistema específico que se va a evaluar; el PP es el perfil que define los requisitos de seguridad que debe cumplir esa clase de productos; y la ST es la meta o especificación de seguridad concreta que el fabricante busca alcanzar.</p></details>
+<details class="qa"><summary>3. Un ingeniero desarrolla en su tiempo libre y con dinero propio un nuevo algoritmo criptográfico en su casa. Con base en la recomendación explicada en el caso del exalumno de la clase, ¿qué debe hacer antes de presentárselo a su empresa?</summary><p>Debe patentar primero la invención a su nombre ante las autoridades correspondientes y posteriormente venderla u ofrecerla a la empresa bajo un contrato formal.</p></details>
+<details class="qa"><summary>4. Compara la clasificación de seguridad del estándar TCSEC (Libro Naranja) frente a la estructura del estándar ITSEC (Libro Blanco).</summary><p>El TCSEC clasifica la seguridad de forma monolítica en cuatro divisiones jerárquicas (A, B, C y D) enfocadas en confidencialidad militar, mientras que ITSEC separa la funcionalidad (F1 a F10) del nivel de garantía o confianza (E0 a E6 en siete niveles).</p></details>
+<details class="qa"><summary>5. ¿Por qué la profesora señala que las pruebas de polígrafo en juicios no son totalmente confiables para verificar la veracidad de una persona?</summary><p>Porque personas mentirosas y frías pueden controlar sus reacciones fisiológicas haciendo pasar mentiras como verdades, mientras que personas inocentes y muy nerviosas pueden reaccionar de forma alterada pareciendo culpables.</p></details>
+<details class="qa"><summary>6. Una empresa de tecnología estaba certificada bajo la versión ISO/IEC 27002:2013 con 14 dominios y busca migrar a la versión ISO/IEC 27002:2022. Explica qué cambio estructural debe realizar en sus manuales de proceso.</summary><p>Debe reestructurar y reacomodar sus controles de los 14 dominios anteriores hacia las 4 nuevas secciones (organizacionales, personas, físicas y tecnológicas) y verificar la correspondencia con los anexos de la norma.</p></details>
+<details class="qa"><summary>7. Compara el enfoque de protección del estándar canadiense CTCPEC frente al estándar británico BS 7799.</summary><p>El CTCPEC se enfoca en evaluar la seguridad de productos de cómputo dividiendo funcionalidad y garantía en ocho niveles (T0 a T7), mientras que BS 7799 se enfoca en la gestión de la seguridad de la información en toda la organización empresarial (SGSI).</p></details>
+<details class="qa"><summary>8. Un hospital en México desea proteger la privacidad de los datos médicos de sus pacientes extranjeros y organizar la gobernanza de su infraestructura de TI. Identifica qué marcos especializados de los vistos en clase aplicaría para cada necesidad.</summary><p>Para la protección de datos médicos utilizaría los principios de la ley HIPAA, y para organizar la gobernanza y gestión general de la tecnología utilizaría el marco COBIT.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-03.html#c3-prueba">Ver en la clase 03 →</a></p><details class="section-block sec" id="t1-c4-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 04 · 8 sep</span></summary>
+<ol class="examen-lista">
+<li><strong>Los objetivos de seguridad deben redactarse siempre con acciones expresadas en verbos en infinitivo, ser muy específicos y tener una extensión máxima de dos renglones</strong><span class="evid">Evidencia: Lo explicó explícitamente la profesora en el pizarrón al desglosar la estructura del esquema de seguridad y corrigió que no deben ponerse oraciones de 50 renglones con verbos amontonados.</span></li>
+<li><strong>La metodología de Perfiles de Protección consta de 11 pasos o secciones estructuradas para desarrollar la documentación de seguridad de un bien u objeto de evaluación (TOE)</strong><span class="evid">Evidencia: Lo anotó y explicó paso a paso en el pizarrón durante la clase, detallando desde la introducción hasta las declaraciones de conformidad.</span></li>
+<li><strong>Al diseñar un esquema de seguridad o sugerir controles, nunca se deben especificar herramientas comerciales o cerraduras concretas, sino describir la necesidad de control de acceso en lenguaje claro</strong><span class="evid">Evidencia: Lo advirtió explícitamente la profesora al explicar los pasos de la metodología, señalando que comprometerse con una herramienta específica traslada la responsabilidad legal y financiera al consultor si esta falla.</span></li>
+<li><strong>Los estándares de seguridad informática consideran seis servicios esenciales, a diferencia del modelo OSI 7498 que solo considera cinco al dar por sentada la disponibilidad</strong><span class="evid">Evidencia: Lo recalcó la profesora al final de la clase al presentar la clasificación de los seis servicios (confidencialidad, integridad, disponibilidad, control de acceso, autenticación y no repudio).</span></li>
+<li><strong>Si un profesional desarrolla una solución o prototipo tecnológico con su propio dinero, tiempo y recursos fuera de la empresa, debe patentarlo a su nombre antes de mostrárselo a la organización</strong><span class="evid">Evidencia: Lo ligó directamente a una recomendación profesional al relatar el caso real del exalumno de la Facultad de Ingeniería que regaló su invento a una empresa a cambio de unas vacaciones.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-04.html#c4-examen">Ver en la clase 04 →</a></p><details class="section-block sec" id="t1-c4-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 04 · 8 sep</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cómo deben redactarse los objetivos de seguridad dentro de un esquema de seguridad según lo explicado por la profesora?</summary><p>Deben redactarse siempre como acciones expresadas con verbos en infinitivo, ser muy específicos y tener una extensión máxima de dos renglones.</p></details>
+<details class="qa"><summary>2. Explica con tus palabras la diferencia entre el modelo OSI 7498 y los estándares de seguridad informática respecto a los servicios de seguridad.</summary><p>El modelo OSI 7498 considera solo cinco servicios porque asume que la disponibilidad es automática, mientras que los estándares de seguridad consideran seis servicios y exigen planear la disponibilidad de forma intencionada.</p></details>
+<details class="qa"><summary>3. Un equipo de consultoría propone instalar una cerradura digital de marca X para proteger la entrada de un laboratorio. Con base en las advertencias de la clase, evalúa esta propuesta.</summary><p>La propuesta es incorrecta metodológicamente; no se deben recomendar herramientas o marcas específicas, sino definir la necesidad de controlar el acceso para evitar que la empresa responsabilice al consultor si la marca falla.</p></details>
+<details class="qa"><summary>4. Compara la función del Perfil de Protección (PP) frente al Objeto de Evaluación (TOE) en la metodología de Criterios Comunes.</summary><p>El PP es el documento que define los requisitos de seguridad para una clase de productos, mientras que la TOE es el producto o bien específico (hardware, software o sistema) que se somete a evaluación.</p></details>
+<details class="qa"><summary>5. ¿Qué le ocurrió al exalumno de la Facultad de Ingeniería mencionado en clase que desarrolló un circuito electrónico en su casa?</summary><p>Presentó su prototipo a la empresa donde trabajaba, la empresa lo patentó a su nombre obteniendo un gran retorno de inversión y solo le regaló unas vacaciones a Europa.</p></details>
+<details class="qa"><summary>6. En el análisis de un servidor de base de datos escolar, un estudiante propone implementar "disponibilidad e integridad". Reformula esta propuesta aplicando las reglas del ejercicio en parejas de la clase.</summary><p>Se debe redactar como la necesidad práctica: "Instalar una batería de respaldo UPS para evitar apagones y guardar un registro automático de cada comando de alto riesgo ejecutado por los administradores".</p></details>
+<details class="qa"><summary>7. ¿Por qué falló el esquema de seguridad del examen presencial de admisión a la UNAM analizado como ejemplo en clase?</summary><p>Porque no consideró el entorno completo ni los dispositivos tecnológicos externos que utilizaron los postulantes fuera del aula, limitándose únicamente a evaluar computadoras y software.</p></details>
+<details class="qa"><summary>8. Compara el concepto de servicio de seguridad frente al de mecanismo de seguridad según la clasificación explicada al final de la sesión.</summary><p>El servicio de seguridad representa la necesidad de protección que se requiere satisfacer, mientras que el mecanismo de seguridad es la herramienta física o lógica utilizada para satisfacer esa necesidad.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-04.html#c4-prueba">Ver en la clase 04 →</a></p><details class="section-block sec" id="t1-c5-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<ol class="examen-lista">
+<li><strong>El estándar 7498 del modelo OSI considera solo 5 servicios de seguridad al asumir la disponibilidad como algo automático, mientras que los estándares de seguridad informática contemplan 6 servicios y exigen diseñar la disponibilidad de forma intencionada</strong><span class="evid">Evidencia: Lo dijo explícitamente la profesora en el pizarrón al inicio de la clase y lo contrastó con el modelo OSI.</span></li>
+<li><strong>La autenticación no aplica únicamente a seres humanos, sino a cualquier tipo de entidad o bien, incluyendo servicios informáticos, procesos del sistema operativo, hardware y animales</strong><span class="evid">Evidencia: Lo enfatizó explícitamente la profesora al detallar la verificación de identidades de procesos y servicios.</span></li>
+<li><strong>La biometría pertenece a la categoría de "algo que se es" y los sensores biométricos de mayor nivel de confianza deben verificar que el sujeto esté vivo detectando pulsaciones o riego sanguíneo</strong><span class="evid">Evidencia: Lo explicó detalladamente al analizar por qué la sangre no sirve como sensor biométrico continuo y cómo se evitan fraudes con huellas o dedos cortados.</span></li>
+<li><strong>El fenómeno o síndrome del bolero consiste en minimizar la peligrosidad del entorno al hablar o manejar información sensible en espacios públicos o ante personal externo como limpiadores o prestadores de servicios</strong><span class="evid">Evidencia: Lo desarrolló extensamente la profesora como el ejemplo principal de vulnerabilidad por descuido e imprudencia en confidencialidad.</span></li>
+<li><strong>La integridad no se limita a archivos o hardware, sino que abarca la integridad del factor humano, donde cambios conductuales, golpes o empleados descontentos representan la mayor fuente de sabotajes</strong><span class="evid">Evidencia: Lo explicó explícitamente la profesora ligándolo a casos reales de cambios psicológicos, traumas craneales y descontento laboral.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-examen">Ver en la clase 05 →</a></p><details class="section-block sec" id="t1-c5-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 05 · 10 sep</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuál es la diferencia entre la cantidad de servicios de seguridad que considera el estándar 7498 del modelo OSI y los estándares de seguridad informática?</summary><p>El estándar 7498 del modelo OSI considera 5 servicios porque asume que la disponibilidad ocurre automáticamente, mientras que los estándares de seguridad informática consideran 6 servicios y exigen diseñar la disponibilidad de forma intencionada.</p></details>
+<details class="qa"><summary>2. Explica con tus palabras en qué consiste el "síndrome o fenómeno del bolero" y cómo afecta la confidencialidad en una organización.</summary><p>Consiste en minimizar la peligrosidad del entorno al hablar de información sensible frente a personas aparentemente inofensivas (como un lustrador de calzado, un mesero o personal de limpieza), lo que genera fugas de información confidencial.</p></details>
+<details class="qa"><summary>3. Una empresa instala un servidor web para inscripciones escolares y configura firewalls y contraseñas complejas, pero el servidor se reinicia y se apaga a la hora pico de tráfico. ¿Qué servicio de seguridad falló y cómo debió abordarse según la clase?</summary><p>Falló la disponibilidad. Según la clase, la disponibilidad no se obtiene en automático por tener contraseñas o firewalls; debió diseñarse intencionadamente calculando la capacidad de peticiones y contando con sistemas de respaldo como UPS.</p></details>
+<details class="qa"><summary>4. Compara el mecanismo de autenticación de "algo que se tiene" frente a "algo que se es" considerando el caso de las tarjetas de acceso y las huellas digitales.</summary><p>"Algo que se tiene" se refiere a objetos físicos o lógicos duplicables como tarjetas de acceso o claves, mientras que "algo que se es" corresponde a rasgos biológicos únicos e irrepetibles como las huellas digitales o el iris.</p></details>
+<details class="qa"><summary>5. ¿Por qué la profesora señala que la sangre no puede utilizarse como un sensor biométrico continuo en los sistemas de acceso?</summary><p>Porque la sangre fuera del cuerpo se seca y sus propiedades químicas se degradan rápidamente, perdiendo la estabilidad requerida para un muestreo biométrico confiable.</p></details>
+<details class="qa"><summary>6. Explica por qué la profesora afirma que el pilar de integridad debe aplicarse al factor humano y no solo a los datos o hardware.</summary><p>Porque las personas que operan los sistemas pueden sufrir alteraciones emocionales, golpes o resentimientos laborales (empleados descontentos), lo que las lleva a modificar o destruir la información de la empresa.</p></details>
+<details class="qa"><summary>7. Un hospital necesita asegurar que los médicos no puedan negar haber modificado la dosis de un medicamento en el expediente de un paciente. ¿Qué servicio de seguridad debe implementarse y con qué mecanismo?</summary><p>Debe implementarse el servicio de no repudio mediante sellos digitales criptográficos, firmas digitales únicas o registros de auditoría vinculados a la identidad del médico.</p></details>
+<details class="qa"><summary>8. Compara el servicio de control de acceso frente al servicio de autenticación en términos de sus objetivos dentro del esquema de seguridad.</summary><p>El control de acceso regula y limita si una entidad puede ingresar o no a un recurso o área específica, mientras que la autenticación verifica y comprueba la identidad real de dicha entidad.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-05.html#c5-prueba">Ver en la clase 05 →</a></p>
+<div class="lx-pie"><span></span><button type="button" data-lx="leida" data-pagina="tema-1">Marcar como estudiada</button><a href="tema-2.html">Tema 2 →</a></div>
+</div>
+</body>
+</html>

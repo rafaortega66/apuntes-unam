@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 05</h2>
@@ -17,7 +19,9 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase5.m4a</code>, verificado contra el cuaderno del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase05-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase05-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
-
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c5-6-servicios">Los 6 servicios de seguridad vs. Estándar 74 (modelo OSI)</a></li><li><a href="#c5-control-acceso">Control de acceso y autenticación de entidades</a></li><li><a href="#c5-mecanismos">Clasificación de mecanismos de autenticación y evaluación biométrica</a></li><li><a href="#c5-bolero">Confidencialidad y el síndrome/fenómeno del bolero</a></li><li><a href="#c5-integridad">Integridad de los bienes y del factor humano</a></li><li><a href="#c5-norepudio-disp">No repudio y disponibilidad</a></li></ol></nav>
+<p class="lx-sin">✍️ No hay .txt tuyo de esta clase.</p><!--/lx:arriba-->
 
 <details class="section-block sec" id="c5-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
@@ -29,7 +33,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c5-6-servicios"><summary><span class="stitle">Los 6 servicios de seguridad vs. Estándar 74 (modelo OSI)</span></summary>
+<details class="section-block sec" id="c5-6-servicios" open><summary><span class="stitle">Los 6 servicios de seguridad vs. Estándar 74 (modelo OSI)</span></summary>
 <p>El estándar 74 (modelo OSI) contempla solo 5 servicios porque asume que la disponibilidad se obtiene automáticamente al implementar autenticación, integridad, confidencialidad y control de acceso. La Dra. Quezada enfatizó que en entornos reales la disponibilidad <strong>no</strong> se implementa sola: un equipo puede reiniciarse inesperadamente en pleno uso, y tener control de acceso o no repudio no evita que el sistema quede inoperable si no se diseñaron mecanismos específicos de disponibilidad.</p>
 <p class="ojo">Ojo con el número del estándar: los apuntes dicen "estándar 74", pero casi seguro se refiere al ISO 7498-2 (arquitectura de seguridad del modelo OSI). Al volver a consultar el audio en NotebookLM salió "7498".</p>
 <div class="estudio-extra">
@@ -41,7 +45,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c5-control-acceso"><summary><span class="stitle">Control de acceso y autenticación de entidades</span></summary>
+<details class="section-block sec" id="c5-control-acceso" open><summary><span class="stitle">Control de acceso y autenticación de entidades</span></summary>
 <p><strong>Control de acceso:</strong> servicio que permite o deniega el paso de un bien (persona, proceso o dispositivo) hacia un área, servicio u otro bien. Requiere obligatoriamente autenticación previa.</p>
 <p><strong>Autenticación:</strong> verifica identidades para comprobar que una entidad es realmente quien dice ser. No se restringe a personas — aplica también a procesos de software, servicios de red y activos físicos.</p>
 <p><strong>Analogías usadas en clase:</strong></p>
@@ -58,7 +62,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c5-mecanismos"><summary><span class="stitle">Clasificación de mecanismos de autenticación y evaluación biométrica</span></summary>
+<details class="section-block sec" id="c5-mecanismos" open><summary><span class="stitle">Clasificación de mecanismos de autenticación y evaluación biométrica</span></summary>
 <ol>
 <li><strong>Algo que se sabe:</strong> información en la memoria (contraseñas, conocimiento exclusivo de eventos pasados). <em>Riesgo:</em> contraseñas débiles o anotadas en papel destruyen la responsabilidad individual; compartir contraseñas vuelve la responsabilidad legal/operativa compartida entre todos los involucrados. <em>Buenas prácticas de gestión:</em> cambiar las contraseñas de fábrica (ej. <code>admin123</code>) desde el primer uso, rotarlas periódicamente y prohibir reutilizar contraseñas previas.</li>
 <li><strong>Algo que se tiene:</strong> elementos lógicos o físicos transferibles/duplicables. Lógico: el inode de un archivo en Linux, una firma digital (~256 caracteres), la extensión de archivo (ej. detectar doble extensión sospechosa). Físico: credenciales con fotografía, tarjetas plásticas, fotochecks.</li>
@@ -79,7 +83,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c5-bolero"><summary><span class="stitle">Confidencialidad y el síndrome/fenómeno del bolero</span></summary>
+<details class="section-block sec" id="c5-bolero" open><summary><span class="stitle">Confidencialidad y el síndrome/fenómeno del bolero</span></summary>
 <p><strong>Confidencialidad:</strong> garantiza que la información o los bienes permanezcan ocultos y accesibles solo para personal autorizado.</p>
 <p><strong>Síndrome/fenómeno del bolero:</strong> vulnerabilidad social donde las personas minimizan el riesgo de su entorno asumiendo que quienes los rodean (un bolero, personal de limpieza, pasajeros de un elevador, comensales) son inofensivos o no entienden la relevancia de sus pláticas.</p>
 <p><strong>Manifestaciones descritas en clase:</strong></p>
@@ -99,7 +103,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c5-integridad"><summary><span class="stitle">Integridad de los bienes y del factor humano</span></summary>
+<details class="section-block sec" id="c5-integridad" open><summary><span class="stitle">Integridad de los bienes y del factor humano</span></summary>
 <p><strong>Integridad:</strong> evita la modificación no autorizada de información e infraestructura — pero también abarca la integridad de las personas que los operan.</p>
 <p><strong>Factores de riesgo humano:</strong></p>
 <ul>
@@ -115,7 +119,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c5-norepudio-disp"><summary><span class="stitle">No repudio y disponibilidad</span></summary>
+<details class="section-block sec" id="c5-norepudio-disp" open><summary><span class="stitle">No repudio y disponibilidad</span></summary>
 <p><strong>No repudio:</strong> garantiza que un usuario o entidad no pueda negar la autoría de una acción ejecutada. Mecanismos: acuse de recibido en oficios físicos, peritaje caligráfico sobre firmas autógrafas, llaves de firma digital, registro (logging) de comandos de alto riesgo ejecutados por administradores.</p>
 <p><strong>Disponibilidad:</strong> garantiza que los activos estén accesibles en los días/horarios oficialmente estipulados. No definir con precisión las necesidades de disponibilidad deja al sistema descubierto y vulnerable.</p>
 <p><strong>Equilibrio operacional:</strong> los servicios se gradúan según las necesidades del negocio. Ej. Liverpool: el catálogo público está disponible 24/7 sin autenticar, mientras el módulo de pago y entrega (Click and Collect) exige autenticación y controles de no repudio.</p>
@@ -172,7 +176,7 @@
 <li>El síndrome del bolero es la vulnerabilidad de minimizar el riesgo de confidencialidad asumiendo que el entorno inmediato es inofensivo.</li>
 <li>La integridad no solo protege datos e infraestructura, también evalúa la estabilidad del factor humano que los opera; el no repudio impide que una entidad niegue haber realizado una acción.</li>
 </ul></details>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-04.html">← Clase 04</a><button type="button" data-lx="leida" data-pagina="clase-05">Marcar como estudiada</button><a href="clase-06.html">Clase 06 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 06</h2>
@@ -17,7 +19,9 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase6.m4a</code>, verificado contra el cuaderno del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase06-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase06-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
-
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c6-transicion">Transición: equilibrio operacional y el Tema 2 — Amenazas y vulnerabilidades</a></li><li><a href="#c6-precision-amenazas">Precisión al describir amenazas y jerarquización de las pérdidas</a></li><li><a href="#c6-definiciones">Definiciones formales: amenaza y riesgo</a></li><li><a href="#c6-cinco-fuentes">Las cinco fuentes de origen de las amenazas</a></li><li><a href="#c6-clasificaciones">Clasificación de las amenazas: por flujo, por objetivo y por ubicación</a></li></ol></nav>
+<p class="lx-sin">✍️ No hay .txt tuyo de esta clase.</p><!--/lx:arriba-->
 
 <details class="section-block sec" id="c6-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
@@ -28,7 +32,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c6-transicion"><summary><span class="stitle">Transición: equilibrio operacional y el Tema 2 — Amenazas y vulnerabilidades</span></summary>
+<details class="section-block sec" id="c6-transicion" open><summary><span class="stitle">Transición: equilibrio operacional y el Tema 2 — Amenazas y vulnerabilidades</span></summary>
 <p>La clase inicia con un repaso breve del concepto de <strong>equilibrio operacional</strong> y la graduación de los servicios de seguridad según las necesidades del negocio, retomando el ejemplo de Liverpool. A partir de ahí se da paso formal al Tema 2, dedicado a las amenazas y las vulnerabilidades. La profesora enfatiza que <strong>estos dos términos no son sinónimos</strong>, y que un error común en las organizaciones es detectar solo vulnerabilidades ignorando las amenazas, o viceversa. Tampoco existe una relación uno a uno entre una amenaza y una vulnerabilidad: dentro de una organización hay una amplia diversidad de amenazas que requieren análisis profundo para minimizar el riesgo. Para priorizar ese análisis es vital evaluar la <strong>frecuencia de aparición</strong> de las amenazas, que puede ir desde eventos que ocurren una vez al año hasta amenazas críticas que se presentan cada 24 horas, cada 2 horas o varias veces por semana. Identificar bien los activos, amenazas y vulnerabilidades permite responder la primera pregunta clave de la seguridad: <em>"¿qué quiero proteger?"</em>.</p>
 <div class="estudio-extra">
 <span class="lbl">Explicado en simple</span>
@@ -39,7 +43,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c6-precision-amenazas"><summary><span class="stitle">Precisión al describir amenazas y jerarquización de las pérdidas</span></summary>
+<details class="section-block sec" id="c6-precision-amenazas" open><summary><span class="stitle">Precisión al describir amenazas y jerarquización de las pérdidas</span></summary>
 <p>Al identificar un bien o activo (por ejemplo, la propia vivienda), se puede analizar qué daños podría sufrir y por qué sería grave que ocurrieran: quedarse sin lugar para vivir, incurrir en gastos extraordinarios no contemplados, o perder bienes de alto valor irrecuperables. Para ilustrar la evaluación del impacto y la jerarquización de las inversiones de seguridad, se usó el ejemplo visual de una figura de globo con forma de perro que teme a un cerillo encendido, frente a una figura de origami de papel que teme a una chincheta: aunque una chincheta es una amenaza directa para el papel, una llama de cerillo provocaría una <strong>pérdida total e irreversible</strong> en ambos objetos. Como existen pérdidas totales que no se pueden recuperar "ni con todo el oro del mundo", organizaciones y personas deben establecer prioridades de inversión para prevenir los escenarios más catastróficos.</p>
 <p>También se recalcó la importancia de una <strong>descripción de amenazas precisa</strong>: no basta con enunciar de forma vaga "robo" o "que tiemble" — hay que detallar qué modalidad de robo, o qué magnitud sismológica se contempla (por ejemplo, sismos de magnitud 1.3 frente a eventos de 7.1, 7.5 u 8.1/8.5, recordando el sismo de 2017 con epicentro en la Ciudad de México, y la ausencia histórica de protocolos sismológicos en lugares como Haití). Aunque ciertos sucesos tengan frecuencia de aparición muy baja (como la caída de un meteorito o el desplome de un avión o helicóptero sobre una vivienda), no deben descartarse arbitrariamente del análisis de riesgo.</p>
 <div class="estudio-extra">
@@ -51,7 +55,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c6-definiciones"><summary><span class="stitle">Definiciones formales: amenaza y riesgo</span></summary>
+<details class="section-block sec" id="c6-definiciones" open><summary><span class="stitle">Definiciones formales: amenaza y riesgo</span></summary>
 <p><strong>Amenaza:</strong> cualquier actividad, evento o circunstancia que intenta o puede causar un daño a la información o a cualquier bien de la organización (incluyendo hardware, software, instalaciones, y el propio recurso humano, protegido mediante seguros de gastos médicos o de vida). La amenaza es un <strong>factor latente y multifactorial</strong> que siempre está presente — como la probabilidad de lluvia del 80%, sufrir un ataque cardíaco, ser víctima de un delito tras ganar la lotería, o lesionarse jugando fútbol o bajando escaleras.</p>
 <p><strong>Riesgo:</strong> se define formalmente como el producto de la ocurrencia de la amenaza y su consecuencia: <strong>Riesgo = Ocurrencia × Consecuencia</strong>. El riesgo determina la probabilidad concreta y la severidad del impacto en caso de que la amenaza llegue a materializarse.</p>
 <p>Sobre disponibilidad, se plantearon escenarios de <strong>denegación de servicio</strong> tanto en suministros cotidianos (agua, gas, internet, educación, compras y pagos en línea) como en instituciones: qué pasaría si la UNAM dejara de existir, o las consecuencias operativas de las fallas del portal del SAT durante las declaraciones anuales de abril, que generan pérdidas severas de tiempo e ineficiencias. Sobre puntos de acceso (físicos o lógicos), se revisaron las eventualidades al intentar ingresar a una instalación o las desconfiguraciones por ejecución inadvertida de software — desmintiendo la típica justificación de <em>"así estaba cuando llegué"</em>. También se trataron los errores de programación: gran parte del software actual se desarrolla sin principios básicos de seguridad por la urgencia de entrega ("para ayer"), desmontando la falsa creencia de que los especialistas en seguridad no necesitan saber programar, o que los desarrolladores no necesitan saber de seguridad.</p>
@@ -64,7 +68,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c6-cinco-fuentes"><summary><span class="stitle">Las cinco fuentes de origen de las amenazas</span></summary>
+<details class="section-block sec" id="c6-cinco-fuentes" open><summary><span class="stitle">Las cinco fuentes de origen de las amenazas</span></summary>
 <ul>
 <li><strong>Factor humano:</strong> la principal y más frecuente fuente de amenazas, debido a la alta densidad poblacional, los comportamientos, los descuidos y el exceso de confianza.</li>
 <li><strong>Fallas de hardware:</strong> averías o fallos en componentes físicos.</li>
@@ -82,7 +86,7 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c6-clasificaciones"><summary><span class="stitle">Clasificación de las amenazas: por flujo, por objetivo y por ubicación</span></summary>
+<details class="section-block sec" id="c6-clasificaciones" open><summary><span class="stitle">Clasificación de las amenazas: por flujo, por objetivo y por ubicación</span></summary>
 <p><strong>Por el flujo de información o del bien:</strong></p>
 <ul>
 <li><strong>Intercepción:</strong> un agente no autorizado observa, lee, escucha o visualiza el bien o la información durante su traslado del emisor al receptor — atenta contra la <strong>confidencialidad</strong> sin interrumpir el flujo.</li>
@@ -150,7 +154,7 @@
 <li>Por objetivo: intencionadas (85-95% de los incidentes) vs. no intencionadas/accidentales.</li>
 <li>Por ubicación: internas (85-95% de los problemas reales, por el conocimiento directo de la infraestructura) vs. externas.</li>
 </ul></details>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-05.html">← Clase 05</a><button type="button" data-lx="leida" data-pagina="clase-06">Marcar como estudiada</button><a href="clase-07.html">Clase 07 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

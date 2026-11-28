@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="formato" content="no-aplica">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIB · Tema 2</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261110a">
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/app.js?v=20261103a" defer></script>
+<script src="../../assets/lector.js?v=20261128a" defer></script>
+</head>
+<body class="lector">
+<div class="wrap">
+<a class="back" href="por-tema.html">← Todos los temas</a>
+<div class="detail-head" style="border-color:#E8735C"><h2>Tema 2 · Amenazas y vulnerabilidades</h2>
+  <p class="prof">Clases 6–10 · todo lo visto, ordenado por subtema.</p>
+</div>
+<div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase">Por clase</a><a href="por-tema.html" class="on">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>Subtemas</strong><ol><li><a href="#s0">2.1 Amenazas</a></li><li><a href="#s1">2.2 Vulnerabilidades: definición, tipos y cómo identificarlas</a></li><li><a href="#s2">2.2 Amenaza contra vulnerabilidad (práctica)</a></li><li><a href="#s3">2.2 Análisis y escaneo de vulnerabilidades, CVE, NVD y CVSS</a></li></ol></nav>
+<h3 class="lx-sub" id="s0">2.1 Amenazas</h3>
+<details class="section-block sec" id="c6-transicion" open><summary><span class="stitle">Transición: equilibrio operacional y el Tema 2 — Amenazas y vulnerabilidades</span><span class="lx-fuente">Clase 06 · 17 sep</span></summary>
+<p>La clase inicia con un repaso breve del concepto de <strong>equilibrio operacional</strong> y la graduación de los servicios de seguridad según las necesidades del negocio, retomando el ejemplo de Liverpool. A partir de ahí se da paso formal al Tema 2, dedicado a las amenazas y las vulnerabilidades. La profesora enfatiza que <strong>estos dos términos no son sinónimos</strong>, y que un error común en las organizaciones es detectar solo vulnerabilidades ignorando las amenazas, o viceversa. Tampoco existe una relación uno a uno entre una amenaza y una vulnerabilidad: dentro de una organización hay una amplia diversidad de amenazas que requieren análisis profundo para minimizar el riesgo. Para priorizar ese análisis es vital evaluar la <strong>frecuencia de aparición</strong> de las amenazas, que puede ir desde eventos que ocurren una vez al año hasta amenazas críticas que se presentan cada 24 horas, cada 2 horas o varias veces por semana. Identificar bien los activos, amenazas y vulnerabilidades permite responder la primera pregunta clave de la seguridad: <em>"¿qué quiero proteger?"</em>.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como administrar un restaurante donde debes cuidar tanto que no se te acaben los insumos como que la puerta trasera no se quede abierta; son problemas distintos que debes graduar según lo que necesita tu negocio.<span class="rompe">Dónde falla la analogía: La analogía se rompe porque en la seguridad informática no existe una relación simple de uno a uno entre cada tipo de amenaza y cada vulnerabilidad, y las amenazas varían en frecuencias desde una vez al año hasta cada 2 horas.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque evita el error común de las empresas de concentrarse únicamente en buscar vulnerabilidades u olvidar las amenazas, ayudando a contestar la primera pregunta de la seguridad: "¿qué quiero proteger?".</p>
+<div class="errores"><p><strong>Errores comunes:</strong> La profesora señaló que las organizaciones suelen cometer el error de buscar una correspondencia unívoca uno a uno entre amenaza y vulnerabilidad, o descuidar la frecuencia con la que aparecen.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-06.html#c6-transicion">Ver en la clase 06 →</a></p>
+<details class="section-block sec" id="c6-precision-amenazas" open><summary><span class="stitle">Precisión al describir amenazas y jerarquización de las pérdidas</span><span class="lx-fuente">Clase 06 · 17 sep</span></summary>
+<p>Al identificar un bien o activo (por ejemplo, la propia vivienda), se puede analizar qué daños podría sufrir y por qué sería grave que ocurrieran: quedarse sin lugar para vivir, incurrir en gastos extraordinarios no contemplados, o perder bienes de alto valor irrecuperables. Para ilustrar la evaluación del impacto y la jerarquización de las inversiones de seguridad, se usó el ejemplo visual de una figura de globo con forma de perro que teme a un cerillo encendido, frente a una figura de origami de papel que teme a una chincheta: aunque una chincheta es una amenaza directa para el papel, una llama de cerillo provocaría una <strong>pérdida total e irreversible</strong> en ambos objetos. Como existen pérdidas totales que no se pueden recuperar "ni con todo el oro del mundo", organizaciones y personas deben establecer prioridades de inversión para prevenir los escenarios más catastróficos.</p>
+<p>También se recalcó la importancia de una <strong>descripción de amenazas precisa</strong>: no basta con enunciar de forma vaga "robo" o "que tiemble" — hay que detallar qué modalidad de robo, o qué magnitud sismológica se contempla (por ejemplo, sismos de magnitud 1.3 frente a eventos de 7.1, 7.5 u 8.1/8.5, recordando el sismo de 2017 con epicentro en la Ciudad de México, y la ausencia histórica de protocolos sismológicos en lugares como Haití). Aunque ciertos sucesos tengan frecuencia de aparición muy baja (como la caída de un meteorito o el desplome de un avión o helicóptero sobre una vivienda), no deben descartarse arbitrariamente del análisis de riesgo.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como comparar un perro de globo que le teme a un cerillo contra una pajarita de papel que le teme a una chincheta; si el cerillo se prende, quema ambos juguetes por completo y causa una pérdida total irrecuperable.<span class="rompe">Dónde falla la analogía: Se rompe porque en los sistemas los daños no siempre son destrucción física, sino la suspensión de servicios esenciales como el portal del SAT o la UNAM, generando pérdidas intangibles de tiempo e ineficiencias.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque permite a las organizaciones establecer jerarquías de inversión para prevenir pérdidas catastróficas que no se pueden recuperar ni con todo el oro del mundo, sin descartar arbitrariamente amenazas de baja frecuencia.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Se criticó el error de describir amenazas vagamente como "robo" o "que tiemble" sin especificar modalidades o magnitudes sísmicas, o asumir falsamente que el software se puede desarrollar "para ayer" sin principios de seguridad.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-06.html#c6-precision-amenazas">Ver en la clase 06 →</a></p>
+<details class="section-block sec" id="c6-definiciones" open><summary><span class="stitle">Definiciones formales: amenaza y riesgo</span><span class="lx-fuente">Clase 06 · 17 sep</span></summary>
+<p><strong>Amenaza:</strong> cualquier actividad, evento o circunstancia que intenta o puede causar un daño a la información o a cualquier bien de la organización (incluyendo hardware, software, instalaciones, y el propio recurso humano, protegido mediante seguros de gastos médicos o de vida). La amenaza es un <strong>factor latente y multifactorial</strong> que siempre está presente — como la probabilidad de lluvia del 80%, sufrir un ataque cardíaco, ser víctima de un delito tras ganar la lotería, o lesionarse jugando fútbol o bajando escaleras.</p>
+<p><strong>Riesgo:</strong> se define formalmente como el producto de la ocurrencia de la amenaza y su consecuencia: <strong>Riesgo = Ocurrencia × Consecuencia</strong>. El riesgo determina la probabilidad concreta y la severidad del impacto en caso de que la amenaza llegue a materializarse.</p>
+<p>Sobre disponibilidad, se plantearon escenarios de <strong>denegación de servicio</strong> tanto en suministros cotidianos (agua, gas, internet, educación, compras y pagos en línea) como en instituciones: qué pasaría si la UNAM dejara de existir, o las consecuencias operativas de las fallas del portal del SAT durante las declaraciones anuales de abril, que generan pérdidas severas de tiempo e ineficiencias. Sobre puntos de acceso (físicos o lógicos), se revisaron las eventualidades al intentar ingresar a una instalación o las desconfiguraciones por ejecución inadvertida de software — desmintiendo la típica justificación de <em>"así estaba cuando llegué"</em>. También se trataron los errores de programación: gran parte del software actual se desarrolla sin principios básicos de seguridad por la urgencia de entrega ("para ayer"), desmontando la falsa creencia de que los especialistas en seguridad no necesitan saber programar, o que los desarrolladores no necesitan saber de seguridad.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>La amenaza es como la posibilidad latente de que llueva cuando sales a la calle, mientras que el riesgo es el cálculo real de qué tanto te vas a mojar y qué tan grave será arruinar tu ropa si cae la tormenta.<span class="rompe">Dónde falla la analogía: Deja de servir porque la amenaza en seguridad no es un evento climático natural inevitable, sino una circunstancia multifactorial que busca causar daño directo a bienes lógicos, físicos o personas aseguradas.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque brinda la fórmula matemática formal (Riesgo = Ocurrencia x Consecuencia) para evaluar la severidad de un impacto y determinar la probabilidad concreta de materialización de un daño.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> La confusión más común de los alumnos es tratar la amenaza y el riesgo como sinónimos, omitiendo que la amenaza es el factor latente y el riesgo es el resultado formal de su ocurrencia por la consecuencia.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-06.html#c6-definiciones">Ver en la clase 06 →</a></p>
+<details class="section-block sec" id="c6-cinco-fuentes" open><summary><span class="stitle">Las cinco fuentes de origen de las amenazas</span><span class="lx-fuente">Clase 06 · 17 sep</span></summary>
+<ul>
+<li><strong>Factor humano:</strong> la principal y más frecuente fuente de amenazas, debido a la alta densidad poblacional, los comportamientos, los descuidos y el exceso de confianza.</li>
+<li><strong>Fallas de hardware:</strong> averías o fallos en componentes físicos.</li>
+<li><strong>Fallas de software:</strong> errores en código, aplicaciones o sistemas operativos.</li>
+<li><strong>Red:</strong> el conjunto integrado de hardware, software y servicios de comunicaciones.</li>
+<li><strong>Desastres naturales / Actos de Dios:</strong> eventos ambientales e imponderables de la naturaleza donde no existe responsabilidad humana directa (<em>Acts of God</em>).</li>
+</ul>
+<p>Todas estas fuentes se interrelacionan con el factor humano, ya que son las personas quienes diseñan, configuran y mantienen el hardware, el software y las redes.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como si en una casa las fallas eléctricas, las fugas de agua, las fisuras y las tormentas tuvieran todas como responsable al dueño que construyó mal, compró materiales corrientes y no dio mantenimiento.<span class="rompe">Dónde falla la analogía: La analogía rompe ante los desastres naturales o eventos imponderables ("actos de Dios"), donde no existe una responsabilidad humana directa en la generación del fenómeno climático.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque demuestra que, aunque existen cinco fuentes de origen (humano, hardware, software, red y desastres naturales), el factor humano es la causa raíz predominante al diseñar, configurar y operar toda la tecnología.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> El error principal de las empresas es concentrar sus defensas en fallas de hardware, software o red, descuidando que el factor humano es la fuente de amenazas más activa y frecuente.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-06.html#c6-cinco-fuentes">Ver en la clase 06 →</a></p>
+<details class="section-block sec" id="c6-clasificaciones" open><summary><span class="stitle">Clasificación de las amenazas: por flujo, por objetivo y por ubicación</span><span class="lx-fuente">Clase 06 · 17 sep</span></summary>
+<p><strong>Por el flujo de información o del bien:</strong></p>
+<ul>
+<li><strong>Intercepción:</strong> un agente no autorizado observa, lee, escucha o visualiza el bien o la información durante su traslado del emisor al receptor — atenta contra la <strong>confidencialidad</strong> sin interrumpir el flujo.</li>
+<li><strong>Interrupción o destrucción:</strong> el bien o servicio deja de estar disponible o no llega a su destino — atenta contra la <strong>disponibilidad</strong>.</li>
+<li><strong>Modificación:</strong> una tercera entidad maliciosa altera el contenido o formato del bien durante el tránsito y lo entrega modificado al receptor — atenta contra la <strong>integridad</strong>.</li>
+<li><strong>Suplantación o falsificación:</strong> una entidad maliciosa se hace pasar por el emisor legítimo para engañar al receptor.</li>
+</ul>
+<p><strong>Por el objetivo de la acción:</strong></p>
+<ul>
+<li><strong>Intencionadas (conscientes):</strong> hay una planificación deliberada para causar daño o un abuso de autoridad — representan entre el <strong>85% y el 95%</strong> de los incidentes en las organizaciones.</li>
+<li><strong>No intencionadas (inconscientes/accidentales):</strong> ocurren sin objetivo deliberado, por negligencia, ignorancia o accidentes (como mancharse la ropa con comida, o accidentes caseros en vacaciones).</li>
+</ul>
+<p><strong>Por el lugar y la cercanía (ubicación):</strong></p>
+<ul>
+<li><strong>Internas:</strong> generadas dentro de la organización por empleados o activos internos — constituyen del <strong>85% al 95%</strong> de los problemas reales, por el conocimiento directo que tienen los usuarios internos de la infraestructura.</li>
+<li><strong>Externas:</strong> se originan fuera de la organización, aunque para consumarse suelen requerir algún grado de complicidad o descuido interno.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como enviar una carta por correo: si alguien la lee en el camino es intercepción, si la rompen y no llega es interrupción, si le cambian las palabras es modificación, y si envían una carta falsa a tu nombre es suplantación.<span class="rompe">Dónde falla la analogía: Se rompe porque las amenazas internas no son simples mensajeros externos maliciosos, sino empleados autorizados que aprovechan credenciales legítimas, contraseñas débiles o sesiones abiertas.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque vincula las amenazas con el pilar de seguridad afectado (confidencialidad, disponibilidad e integridad) y demuestra que del 85% al 95% de los incidentes son provocados por amenazas internas e intencionadas.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Las organizaciones creen erróneamente que las amenazas más peligrosas provienen del exterior, ignorando que entre el 85% y el 95% de los problemas reales se originan internamente por empleados o descuidos como usar la clave "Hola123".</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-06.html#c6-clasificaciones">Ver en la clase 06 →</a></p>
+<h3 class="lx-sub" id="s1">2.2 Vulnerabilidades: definición, tipos y cómo identificarlas</h3>
+<details class="section-block sec" id="c7-vulnerabilidad" open><summary><span class="stitle">Concepto formal de vulnerabilidad y su distinción con la amenaza</span><span class="lx-fuente">Clase 07 · 22 sep</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Vulnerabilidad:</strong> debilidad en los procedimientos de seguridad, diseño, implementación o control interno que podría ser explotada (accidental o intencionalmente) y que resulta en una brecha de seguridad o una violación de la política de seguridad de sistemas.</li>
+<li>Punto débil de cualquier bien · «talón de Aquiles».</li>
+<li>El nivel de riesgo se determina analizando la relación entre las amenazas y las vulnerabilidades. Hay riesgo cuando una amenaza tiene una vulnerabilidad correspondiente; puede haber áreas de alta vulnerabilidad sin consecuencia si no presentan amenazas.</li>
+</ul>
+</div><!--/lx:caja-->
+<p>Después de la actividad, la profesora introdujo formalmente el tema de las <strong>vulnerabilidades</strong>. Subrayó que las vulnerabilidades <strong>no son amenazas</strong> — un error conceptual recurrente que se ve en internet, donde se explican vulnerabilidades de red usando ejemplos que en realidad son amenazas. Identificar las vulnerabilidades responde a la segunda pregunta clave de la seguridad: <strong>"¿De qué se quiere proteger?"</strong></p>
+<p><strong>Definición formal (dictada en clase):</strong> una vulnerabilidad es una <em>debilidad en los procedimientos de seguridad, diseño, implementación o control interno que podría ser explotada (accidental o intencionalmente) y que resulta en una brecha de seguridad o una violación de la política de seguridad de sistemas</em>. De forma más simple, es el <strong>punto débil de cualquier bien</strong> — la profesora la resumió con la analogía del <strong>"talón de Aquiles"</strong>.</p>
+<p><strong>Relación entre riesgo, amenaza y vulnerabilidad:</strong> el nivel de riesgo se determina analizando la relación entre las amenazas y las vulnerabilidades. Un riesgo existe cuando una amenaza tiene una vulnerabilidad correspondiente que le permite concretarse; sin embargo, puede haber áreas de alta vulnerabilidad que no representan ninguna consecuencia si no existe una amenaza que las explote. Es decir, vulnerabilidad y amenaza tienen que coincidir para que haya riesgo real.</p>
+<p>Se aclaró también que no existe una relación de uno a uno entre un activo y una vulnerabilidad: un bien o una persona suele tener múltiples puntos débiles a la vez (2, 3, 20 o hasta 50 vulnerabilidades).</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como tener un muro de castillo con un ladrillo flojo: los soldados enemigos afuera son la amenaza latente, mientras que la rendija o el ladrillo faltante es la vulnerabilidad que les permite colarse.<span class="rompe">Dónde falla la analogía: Deja de servir porque una vulnerabilidad en seguridad no siempre es un agujero físico en una pared, sino que puede ser una falla de configuración, una omisión en un procedimiento o una actitud de confianza ciega.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque demuestra que las amenazas externas no se pueden erradicar del todo, por lo que la única forma real de prevenir desastres y responder la segunda pregunta de seguridad es identificando y eliminando las vulnerabilidades internas.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> La profesora señaló expresamente el error común en internet de explicar vulnerabilidades utilizando ejemplos de amenazas o considerar que existe una relación de uno a uno entre una amenaza y una vulnerabilidad.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-07.html#c7-vulnerabilidad">Ver en la clase 07 →</a></p>
+<details class="section-block sec" id="c7-clasificaciones" open><summary><span class="stitle">Las seis clasificaciones de vulnerabilidades y la "pregunta de carencia"</span><span class="lx-fuente">Clase 07 · 22 sep</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>6 tipos:</strong> humana, red, natural, hardware, software, física.</p>
+<p><strong>Para identificarlas (4 preguntas):</strong></p>
+<ol><li>¿Qué hizo / hace falta?</li><li>¿Qué no se ha hecho, implementado o considerado?</li><li>¿Qué es lo que no se tiene?</li><li>¿Qué es lo que se ha omitido / se omitió?</li></ol>
+</div><!--/lx:caja-->
+<p>A diferencia de las cinco fuentes de origen de las amenazas (vistas en la Clase 06), las vulnerabilidades se estructuran en <strong>seis clasificaciones</strong>:</p>
+<ul>
+<li><strong>Humanas:</strong> vinculadas a conductas, omisiones y exceso de confianza de las personas.</li>
+<li><strong>Hardware:</strong> fallos o debilidades en componentes físicos.</li>
+<li><strong>Software:</strong> errores en código, aplicaciones o sistemas operativos.</li>
+<li><strong>Red:</strong> puntos débiles en la infraestructura de comunicaciones integradas.</li>
+<li><strong>Naturales:</strong> vulnerabilidades ante inclemencias ambientales o fenómenos climáticos.</li>
+<li><strong>Físicas o de edificaciones:</strong> las relacionadas con la construcción e infraestructura física donde se alojan los activos.</li>
+</ul>
+<p>Se enfatizó que de nada sirve capacitar al personal o colocar candados si la infraestructura es deficiente; como ejemplo real, se mencionó el salón A301 de la Facultad de Ingeniería, donde durante las lluvias intensas el agua se filtra y daña los muros, acumulando polvo húmedo por fallas estructurales.</p>
+<p>Finalmente, la profesora dio el método para diferenciar la identificación de amenazas de la de vulnerabilidades: mientras que la <strong>amenaza</strong> se identifica preguntando "¿Qué malo me podría pasar?", la <strong>vulnerabilidad</strong> se determina con cuatro preguntas de carencia: "¿Qué hizo/hace falta?", "¿Qué no se ha hecho, implementado o considerado?", "¿Qué es lo que no se tiene?" y "¿Qué es lo que se ha omitido/se omitió?". Lo ilustró con dos ejemplos exactos:</p>
+<ul>
+<li>Si la amenaza es que llueva y la persona se moje, la vulnerabilidad es la carencia de un paraguas.</li>
+<li>Si la amenaza es que unos tacos al pastor causen malestar estomacal, la vulnerabilidad es carecer de una buena digestión, faltar anticuerpos o tener un estómago delicado.</li>
+</ul>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como revisar un coche antes de un viaje largo mirando el motor, la carrocería, los frenos, los cables, las llantas y al chofer para ver qué le falta a cada parte.<span class="rompe">Dónde falla la analogía: La analogía rompe porque las edificaciones y los entornos naturales de un sistema informático enfrentan imponderables ambientales e intrincadas fallas de infraestructura que van más allá del mantenimiento mecánico de un auto.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque establece la estructura metodológica formal de seis clasificaciones de vulnerabilidades (humanas, hardware, software, red, naturales y físicas/edificaciones) y proporciona la regla de preguntas de carencia para distinguirlas.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> La profesora criticó la tendencia a descuidar las vulnerabilidades físicas de edificaciones e instalaciones, citando como caso real el salón A301 donde el agua se filtra por muros mal construidos mojando el polvo acumulado.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-07.html#c7-clasificaciones">Ver en la clase 07 →</a></p>
+<details class="section-block sec" id="c7-organizacional" open><summary><span class="stitle">Análisis organizacional, perfiles de comportamiento y exceso de confianza</span><span class="lx-fuente">Clase 07 · 22 sep</span></summary>
+<p>La profesora señaló que en las organizaciones suele pensarse erróneamente que todos los ataques vendrán del exterior o de agentes terroristas. Sin embargo, es fundamental analizar qué controles existen para detectar intenciones dañinas <strong>dentro de la propia organización</strong>, considerando que las personas maliciosas visten y actúan con amabilidad cotidiana.</p>
+<p>Para gestionar esto se recurre a la <strong>perfilación de conductas</strong> (donde expertos deducen edad, características físicas y hábitos de una persona a partir de sus comportamientos) y al diseño de <strong>escenarios o simulacros organizacionales</strong> que evalúan la reacción de los empleados ante situaciones inusuales — recordando la máxima "en arca abierta el justo peca".</p>
+<p>En este panorama, la <strong>fuente humana</strong> se ubica como el origen más recurrente de amenazas y como la mayor vulnerabilidad, debido al exceso de confianza. Pecar de confiado al suponer que alguien no hará daño simplemente porque saluda sonriente, o al caminar dentro del campus de la Facultad de Ingeniería (donde no existen controles de acceso ni torniquetes de revisión), constituye una vulnerabilidad humana crítica.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como dejar pasar a tu casa a un desconocido solo porque entró sonriendo y con un ramo de flores, sin darte cuenta de que trae un martillo escondido en la espalda para robarte.<span class="rompe">Dónde falla la analogía: Se rompe porque en una organización sofisticada el riesgo no solo proviene de intrusos con intenciones violentas, sino de empleados capacitados o usuarios internos que filtran datos por negligencia o exceso de confianza.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque demuestra que la fuente humana es la vulnerabilidad más frecuente y peligrosa en cualquier sistema, y que el exceso de confianza o la falta de controles estrictos de acceso facilita que el riesgo se materialice.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> El error señalado fue pecar de confiados al suponer que alguien no hará daño simplemente porque saluda sonriente o camina dentro del campus de la Facultad de Ingeniería sin controles de acceso.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-07.html#c7-organizacional">Ver en la clase 07 →</a></p>
+<details class="section-block sec" id="c7-actividad" open><summary><span class="stitle">Actividad práctica individual: identificación de activos y amenazas en hoja carta</span><span class="lx-fuente">Clase 07 · 22 sep</span></summary>
+<p>La sesión comenzó dando tiempo a los alumnos para terminar la dinámica práctica individual que se había dejado en la sesión anterior. En el <strong>frente</strong> de una hoja tamaño carta, alrededor de la fotografía individual de cada quien, se escribieron todas las situaciones adversas o amenazas que le podrían ocurrir a la propia persona o en sus rutinas cotidianas y deportivas (por ejemplo, imprevistos con mascotas: que un perro chihuahuense muerda, o que se le peguen pulgas al pasearlo y el alumno amanezca picado). En el <strong>reverso</strong>, alrededor de una foto de la fachada de la vivienda (sin número exterior ni dirección visible, por privacidad), se anotaron todos los eventos dañinos que le podrían suceder a la propiedad.</p>
+<p>Durante la actividad, la profesora permitió consumir el desayuno personal que cada quien llevó en recipientes cerrados, con la instrucción estricta de limpiar y recoger la basura al terminar.</p>
+<p><strong>Propósito pedagógico:</strong> enfrentar al estudiante con la dificultad real de concientizarse sobre la identificación de sus propios activos —respondiendo la primera pregunta de la seguridad, "¿Qué quiero proteger?"— y evaluar el espectro completo de amenazas y escenarios de pérdida total o irreversible, tanto para la persona como para su casa.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como hacer una tarjeta de tu superhéroe favorito en una hoja de papel, donde dibujas su foto en el centro y alrededor le anotas todos los monstruos o peligros que intentan atacarlo en la calle y en su cueva.<span class="rompe">Dónde falla la analogía: La analogía se rompe porque en la vida real las personas y las casas no son personajes invencibles de historieta, sino activos con valores afectivos y financieros reales que enfrentan pérdidas totales o irreversiblemente catastróficas.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque obliga al estudiante a concientizarse sobre sus propios activos y responder la primera pregunta clave de la seguridad ("¿qué quiero proteger?"), evaluando el espectro completo de amenazas antes de proponer controles.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> La profesora notó que al principio a los alumnos les costaba trabajo identificar amenazas cotidianas a su persona o vivienda, por lo que tuvo que guiar con ejemplos como la mordedura de un perro chihuahuense o las pulgas al pasearlo.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-07.html#c7-actividad">Ver en la clase 07 →</a></p>
+<h3 class="lx-sub" id="s2">2.2 Amenaza contra vulnerabilidad (práctica)</h3>
+<details class="section-block sec" id="c8-repaso" open><summary><span class="stitle">Corrección del error más común: confundir vulnerabilidad con acción</span><span class="lx-fuente">Clase 08 · 24 sep</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>Las 5 reglas:</strong></p>
+<ol><li>Las amenazas NO son vulnerabilidades.</li><li>Las amenazas explotan (aprovechan) vulnerabilidades.</li><li>Una amenaza puede explotar 1 o varias vulnerabilidades.</li><li>Una vulnerabilidad puede ser explotada por 1 o varias amenazas.</li><li>Las vulnerabilidades son omisiones: algo que NO se ha tomado en cuenta, que falta, de lo que se carece.</li></ol>
+<p class="lx-ojo">Ojo: en tu .txt las reglas 3 y 4 quedaron casi iguales; la 4 está escrita aquí en el sentido inverso, como en el audio.</p>
+</div><!--/lx:caja-->
+<p>La profesora regresó calificaciones de la actividad anterior (no todos sacaron 10) y señaló el error conceptual más repetido: los ejercicios piden identificar "lo malo que podría pasar" con base en un escenario dado, no una acción o carencia disfrazada de amenaza. Ejemplo trabajado: si el escenario dice "falta personal", eso <strong>no es una amenaza</strong> — ya es en sí mismo una carencia, es decir, una <strong>vulnerabilidad</strong>. La amenaza correspondiente sería lo malo que esa falta de personal permite que ocurra, por ejemplo que alguien se robe cosas al no haber quién vigile. De la misma forma, "falta orden al manipular el material" no es una amenaza — lo malo que podría pasar es que alguien resulte dañado o que se pierdan cosas por esa falta de orden.</p>
+<p>Antes de seguir, varios alumnos repasaron en voz alta lo visto en la clase anterior: la vulnerabilidad es la debilidad de los procedimientos de seguridad (el "talón de Aquiles"); se identifica preguntando qué hace falta, qué no se ha hecho o implementado, o qué se omitió; puede clasificarse como humana, de hardware, de red, de software o física; y un riesgo existe cuando una amenaza tiene una vulnerabilidad correspondiente que le permite concretarse — pueden existir vulnerabilidades sin ninguna amenaza asociada, o amenazas sin ninguna vulnerabilidad que las haga posibles, sin que eso represente un riesgo real.</p>
+<p>La profesora insistió en un punto clave: la relación entre amenazas y vulnerabilidades <strong>no es de uno a uno</strong> — una sola amenaza puede aprovecharse de varias vulnerabilidades a la vez, y una vulnerabilidad puede ser explotada por más de una amenaza. Mencionó también que, en el ámbito profesional, a las herramientas o actividades que ayudan a detectar vulnerabilidades de forma sistemática se les conoce comúnmente como "exploits" (en el sentido de programas o pruebas diseñadas para identificarlas), aunque coloquialmente se dice que las amenazas "explotan" las vulnerabilidades.</p>
+<p>Las cinco reglas que dictó como resumen del tema, tal cual las proyectó:</p>
+<ol>
+<li>Las amenazas <strong>no son</strong> vulnerabilidades.</li>
+<li>Las amenazas <strong>explotan (aprovechan)</strong> vulnerabilidades.</li>
+<li>Una amenaza puede explotar <strong>1 vulnerabilidad o varias</strong> vulnerabilidades.</li>
+<li>Una vulnerabilidad puede ser explotada por <strong>1 amenaza o varias</strong> amenazas.</li>
+<li>Las vulnerabilidades son <strong>omisiones</strong>: algo que no se ha tomado en cuenta, algo que falta, algo de lo que se carece.</li>
+</ol>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como una gotera en el techo: la gotera o la grieta es la vulnerabilidad (lo que le falta al techo para estar sellado), mientras que la lluvia que entra y arruina tus muebles es la amenaza.<span class="rompe">Dónde falla la analogía: La analogía deja de servir porque una carencia de seguridad en un sistema no siempre es un agujero físico visible; puede ser una omisión de procedimiento, una actitud de exceso de confianza o una mala configuración de software.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque confundir una carencia con una amenaza impide diseñar el control adecuado: no se puede eliminar la amenaza externa (como la lluvia o los delincuentes), pero sí se debe reparar la vulnerabilidad interna (sellar el techo o poner respaldos).</p>
+<div class="errores"><p><strong>Errores comunes:</strong> En las tareas entregadas al inicio de la clase, los alumnos confundieron enunciados de carencia (como "falta de personal" o "falta de orden") con amenazas, o redactaron vulnerabilidades como eventos dañinos en lugar de reformularlos como omisiones.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-08.html#c8-repaso">Ver en la clase 08 →</a></p>
+<details class="section-block sec" id="c8-ejercicio-celular" open><summary><span class="stitle">Ejercicio dirigido: reformular vulnerabilidades como "carencia de..."</span><span class="lx-fuente">Clase 08 · 24 sep</span></summary>
+<p>Para practicar la reformulación correcta, la profesora usó como activo el <strong>teléfono celular</strong> y preguntó al grupo qué cosas malas le podrían pasar (amenazas). La lista que se armó en clase, tal como quedó en las diapositivas: que se rompa, que lo roben, que se caiga al agua, que se infle la batería y explote, que se apague y ya no prenda, que se formatee solo, que se dañe la pantalla, y que le roben las tarjetas guardadas (por NFC). Aclaró que si estas cosas son "malas" depende del contexto y del momento — por ejemplo, que el celular se apague no representa ningún daño si en ese momento no se iba a usar, pero sí es grave si se necesitaba justo entonces para inscribirse, resolver un cuestionario o leer un código QR.</p>
+<p>Después trabajó, ejemplo por ejemplo, cómo convertir cada causa en la forma correcta de nombrar una vulnerabilidad (como una carencia, nunca como una acción):</p>
+<ul>
+<li><strong>Que se rompa</strong> → no por "los materiales son malos", sino reformulado como: <em>falta / carece de materiales de buena calidad</em>.</li>
+<li><strong>Que se rompa por no tener funda</strong> → <em>falta / carece de una funda de protección</em>.</li>
+<li><strong>Que se rompa por descuido al caer</strong> → no se dice "porque no tuve cuidado", sino: <em>falta / carece de cuidado</em>.</li>
+<li><strong>Que se raye la pantalla</strong> → <em>falta / carece de una mica protectora</em>.</li>
+</ul>
+<p>Con este mismo patrón, comparó otros ejemplos humanos: decir que alguien "es bien confiado" no es una vulnerabilidad tal cual — hay que voltearlo y decir que <strong>carece de desconfianza</strong>. Decir que alguien "se enferma seguido" se reformula como que <strong>carece de buena salud</strong>. La regla general: si no se puede plantear como "me falta..." o "carezco de...", entonces no es una vulnerabilidad, sino una amenaza o una acción distinta.</p>
+<p>También explicó el paso siguiente, una vez identificada la vulnerabilidad correctamente: decidir qué acciones tomar para reducirla. Con el ejemplo del celular: si la vulnerabilidad es la falta de materiales resistentes, la solución implica investigar marcas y hacer pruebas de resistencia (comparó esto con las pruebas que hace Profeco); si es falta de funda, elegir el tipo de funda adecuado (piel con bordes acolchados, plástico con esquinas reforzadas, etc.); si es falta de cuidado, tomar medidas como sujetar el celular con correas o amarres; y si es falta de mica protectora, considerar el tipo de cristal (templado, con cierto nivel de resistencia a impactos).</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como llevar un vaso de cristal fino en la mano al caminar: el vaso fino carece de un empaque acolchado para amortiguar golpes si tropiezas.<span class="rompe">Dónde falla la analogía: La analogía rompe porque un celular no solo sufre daños físicos por caídas, sino que tiene vulnerabilidades lógicas (NFC, falta de antivirus, sesiones abiertas) y de procedimiento que un vaso de vidrio no posee.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque enseña la metodología práctica para auditorías y esquemas de seguridad: primero se lista el activo y sus amenazas, y luego se identifican minuciosamente todas las carencias específicas para colocar salvaguardas.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Al principio del ejercicio los alumnos respondían con causas o acciones ("se cayó porque no me fije"), y la profesora tuvo que corregirlos para que expresaran la vulnerabilidad estrictamente en términos de "me falta...", "carece de..." o "no tiene...".</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-08.html#c8-ejercicio-celular">Ver en la clase 08 →</a></p>
+<details class="section-block sec" id="c8-vulnerabilidades-humanas" open><summary><span class="stitle">Vulnerabilidades humanas: contraseñas, modas de IA y fotos de menores</span><span class="lx-fuente">Clase 08 · 24 sep</span></summary>
+<p>La profesora profundizó en las vulnerabilidades humanas como las más difíciles de controlar, incluso cuando la parte técnica (código, cifrado) está bien protegida. Ejemplos trabajados:</p>
+<p><strong>Sesiones abiertas y exceso de confianza.</strong> El ejemplo típico: "no sé por qué me hackearon el Facebook" — la causa más común es dejar sesiones abiertas en computadoras compartidas (mencionó específicamente las máquinas de la Facultad, donde es común encontrar sesiones de Facebook u otras cuentas abiertas entre clase y clase) o prestar el celular a alguien de confianza sin considerar el riesgo. Esa vulnerabilidad se reformula como <strong>falta de cuidado al cerrar la sesión</strong>.</p>
+<p><strong>Modas con inteligencia artificial.</strong> Puso el ejemplo de la moda de subir una foto propia para que una IA la transforme a distintos estilos (mencionó el estilo "Studio Ghibli" y el de los años 80): al subir la imagen, esta pasa a pertenecer a la herramienta de IA, que puede usarla como quiera después — si esa imagen termina en un contexto no deseado, la responsabilidad es de quien la subió por descuido, no de la inteligencia artificial. Esta vulnerabilidad se nombra como <strong>falta de cuidado con la propia imagen</strong>.</p>
+<p><strong>Fotos de menores en redes sociales.</strong> Advirtió explícitamente sobre la costumbre de los padres de subir fotos de sus hijos (por ejemplo, el primer día de clases) — pidió específicamente no traer fotografías con datos numéricos visibles (como el número de casa) porque facilitan la ubicación. Señaló que estas imágenes, subidas sin pensar en las consecuencias, terminan siendo usadas sin consentimiento en contextos de explotación infantil, y que el problema no es solo que alguien vea una imagen, sino que la mayoría de quienes buscan ese tipo de contenido tienen intenciones dañinas.</p>
+<p><strong>Suplantación de identidad con fotos robadas.</strong> Explicó que personas de otros países (dio ejemplos hipotéticos como China, Ucrania o Italia) que buscan hacerse pasar por alguien de determinada nacionalidad toman fotos de perfiles públicos de esa región para dar credibilidad a un perfil falso — de forma que si alguien busca a esa "persona", encuentra una imagen real, aunque no corresponda a quien está detrás del perfil.</p>
+<p><strong>Daño al prestigio como bien irrecuperable.</strong> Insistió en que, una vez que algo se sube a internet, prácticamente ya no se puede controlar ni retirar por completo, sin importar acciones legales internacionales. Puso como ejemplo un caso mediático real (un canal familiar, mencionado en el audio como algo similar a "Siete pasajeros") donde una madre grababa y ridiculizaba a sus hijos desde pequeños; al crecer, los hijos demandaron y el canal tuvo que bajar el contenido, pero ya con consecuencias psicológicas previas. Comparó el manejo de la privacidad infantil en otros países (mencionó a Costa Rica como un país con regulaciones civiles mucho más estrictas en este tema) frente a México.</p>
+<p><strong>Vulnerabilidad ante la presión y el miedo.</strong> Otro ejemplo de vulnerabilidad humana: entregar contraseñas o información por teléfono solo porque alguien dice hablar "de parte del jefe", sin verificarlo, por miedo a la reacción de una figura de autoridad — la gente vulnerable ante los gritos o el tono autoritario cede información sin cuestionar.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como dejar la puerta de tu casa abierta de par en par porque confiaste en que los vecinos son amables, regalando además copias de tus llaves a desconocidos en la calle.<span class="rompe">Dónde falla la analogía: Se rompe porque al regalar tu imagen o datos digitales en internet, la pérdida no es solo física; la información digital se duplica infinitamente y no se puede borrar ni recuperar el prestigio destruido.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque demuestra que el factor humano es el eslabón más débil del sistema de seguridad; de nada sirve tener cifrado o servidores seguros si el usuario regala su biometría a la IA o usa contraseñas débiles por flojera.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> La gente minimiza los riesgos creyendo que las fotos subidas a redes o filtros de IA no tienen consecuencias o que "ya las borró", ignorando que pertenecen a la plataforma y pueden ser usadas por ciberdelincuentes o pedófilos.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-08.html#c8-vulnerabilidades-humanas">Ver en la clase 08 →</a></p>
+<details class="section-block sec" id="c8-ejercicio20" open><summary><span class="stitle">Ejercicio de 20 reactivos: completar amenaza o vulnerabilidad</span><span class="lx-fuente">Clase 08 · 24 sep</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>Conclusiones:</strong></p>
+<ul><li>Una vulnerabilidad se identifica fácilmente si se analiza «¿qué es lo que NO se ha hecho?».</li><li>Al eliminar vulnerabilidades se corren menos riesgos, se contrarrestan amenazas y disminuyen los ataques.</li></ul>
+</div><!--/lx:caja-->
+<p>La profesora dictó un ejercicio de 20 enunciados (no se entregó, se calificó como participación oral al ir revisándolo en grupo): cada reactivo da una amenaza o una vulnerabilidad ya definida, y hay que completar con el elemento contrario correspondiente. Ejemplos de formato dados como modelo: "no considerar cerrar bien la puerta" (vulnerabilidad) se completa con la amenaza "que alguien pueda entrar a la casa y robar los bienes del interior"; "caerse de las escaleras" (amenaza) se completa con la vulnerabilidad "no sujetarse del barandal".</p>
+<p>Las 20 respuestas correctas, tal como quedaron en el material oficial de la profesora:</p>
+<ol>
+<li><strong>Que alguien entre en mi cuenta de Facebook</strong> (amenaza) → vulnerabilidad: no usar contraseña segura ni verificación de dos pasos.</li>
+<li><strong>Que alguien me suplante al hablar por teléfono</strong> (amenaza) → vulnerabilidad: no verificar la identidad de quien llama antes de dar información.</li>
+<li><strong>No seguir las normas del cableado estructurado</strong> (vulnerabilidad) → amenaza: que se generen fallas en la red, cortocircuitos o pérdida de conectividad.</li>
+<li><strong>No lavarse las manos antes de comer</strong> (vulnerabilidad) → amenaza: que me enferme por contaminación con bacterias o virus.</li>
+<li><strong>No tener en el dispositivo un antivirus</strong> (vulnerabilidad) → amenaza: que el dispositivo se infecte con malware.</li>
+<li><strong>Resbalarse en el pasillo de la Facultad de Ingeniería</strong> (amenaza) → vulnerabilidad: el piso está mojado y no hay señalización de advertencia.</li>
+<li><strong>Posibilidad de reprobar algún examen</strong> (amenaza) → vulnerabilidad: no haber estudiado lo suficiente.</li>
+<li><strong>Confianza plena en lo que me dice mi amigo</strong> (vulnerabilidad) → amenaza: que me dé información falsa y tome una decisión equivocada.</li>
+<li><strong>Llegar tarde a una cita</strong> (amenaza) → vulnerabilidad: no calcular bien el tiempo de traslado ni salir con anticipación.</li>
+<li><strong>Perder el proyecto final que estaba almacenado en mi dispositivo</strong> (amenaza) → vulnerabilidad: no contar con un respaldo del proyecto.</li>
+<li><strong>No tener cuidado al instalar cierto software en el servidor</strong> (vulnerabilidad) → amenaza: que el servidor se vea comprometido o infectado.</li>
+<li><strong>No salir con cubrebocas a la calle estando enfermo</strong> (vulnerabilidad) → amenaza: que contagie mi enfermedad a otras personas.</li>
+<li><strong>Enfermarse de COVID</strong> (amenaza) → vulnerabilidad: no usar cubrebocas ni mantener sana distancia.</li>
+<li><strong>No contar con un respaldo</strong> (vulnerabilidad) → amenaza: que se pierda la información importante de forma definitiva.</li>
+<li><strong>Perder el trabajo</strong> (amenaza) → vulnerabilidad: no cumplir con las responsabilidades laborales asignadas.</li>
+<li><strong>Carecer de los medios económicos</strong> (vulnerabilidad) → amenaza: que no pueda cubrir mis necesidades básicas.</li>
+<li><strong>Quedarse sin red al momento de las sesiones en línea</strong> (amenaza) → vulnerabilidad: no contar con un respaldo de conexión (datos móviles).</li>
+<li><strong>Perder la contraseña para ingresar a algún servicio en línea</strong> (amenaza) → vulnerabilidad: no usar un gestor de contraseñas ni guardarla de forma segura.</li>
+<li><strong>Falta de pintura no inflamable en las paredes de la organización</strong> (vulnerabilidad) → amenaza: que un incendio se propague con mayor facilidad.</li>
+<li><strong>Omitir las protecciones contra filtraciones en el techo</strong> (vulnerabilidad) → amenaza: que se dañen equipos o documentos por filtraciones de agua.</li>
+</ol>
+<p>Como conclusión del ejercicio, la profesora dictó dos ideas centrales: una vulnerabilidad se identifica fácilmente si se analiza "¿qué es lo que NO se ha hecho?"; y en la medida en que se eliminen vulnerabilidades, se correrán menos riesgos, se contrarrestarán amenazas y, en consecuencia, disminuirán los ataques.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un juego de parejas donde cada pieza de "falla personal" encaja únicamente con su correspondiente "evento de desastre".<span class="rompe">Dónde falla la analogía: La analogía deja de servir porque en la realidad una misma carencia puede desencadenar múltiples desastres distintos simultáneamente, no uno solo.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque sirvió de entrenamiento metodológico directo para el examen parcial, enseñando a formular la relación entre causas de omisión y sus consecuencias catastróficas.</p>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-08.html#c8-ejercicio20">Ver en la clase 08 →</a></p>
+<details class="section-block sec" id="c8-casos-reales" open><summary><span class="stitle">Casos reales: consecuencias de no gestionar vulnerabilidades</span><span class="lx-fuente">Clase 08 · 24 sep</span></summary>
+<p>Para cerrar el tema, la profesora presentó ejemplos reales donde ignorar vulnerabilidades detectables tuvo consecuencias graves:</p>
+<p><strong>Línea 12 del Metro (CDMX).</strong> Explicó que, al planear el proyecto, existían varias opciones de ruta y tiempos de construcción; se descartó la opción técnicamente más viable (aunque tomara más tiempo) por razones políticas —para que la obra pudiera inaugurarse dentro de la administración vigente— y se optó por una ruta distinta y más rápida. Esa decisión implicó no considerar correctamente la cantidad de material necesaria para la nueva ruta (más larga de lo planeado), lo que llevó a rellenar columnas con materiales inadecuados. El resultado, según explicó, fueron fallas estructurales derivadas directamente de vulnerabilidades no gestionadas desde la planeación.</p>
+<p><strong>Recorte de gastos en seguros médicos.</strong> Mencionó el caso de organizaciones que, para reducir costos, recortan el seguro de gastos médicos de su personal sin considerar que en algún momento sí se necesitará — con consecuencias graves cuando alguien clave para la organización fallece o se enferma sin esa cobertura.</p>
+<p><strong>Dispositivos para hacer trampa en exámenes.</strong> Como ejemplo más reciente y cercano, mencionó un caso (sin dar más detalles específicos en el audio) donde no se consideró que el alumnado pudiera usar cierta tecnología o método para aprobar un examen de manera indebida — una vulnerabilidad de proceso por exceso de confianza en la honestidad de los evaluados, que terminó generando un gasto o problema adicional no previsto.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como construir una casa apresuradamente con cimientos delgados solo para acabar antes de que llegue la fiesta, provocando que la casa se caiga cuando se llene de gente.<span class="rompe">Dónde falla la analogía: Deja de funcionar porque en grandes obras de infraestructura o sistemas institucionales los daños no se limitan a la pérdida de una casa, sino a pérdidas humanas masivas, colapsos financieros y crisis políticas.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque demuestra que las vulnerabilidades procesales y de planificación, motivadas por prisas o ahorro mal entendido, terminan generando costos y pérdidas infinitamente mayores que la inversión inicial de seguridad.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> El error común en las organizaciones es minimizar las pequeñas omisiones procesales (como ignorar tiempos de secado de concreto o no considerar mañas de usuarios) pensando que "no pasará nada", hasta que ocurre el colapso catastrófico.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-08.html#c8-casos-reales">Ver en la clase 08 →</a></p>
+<details class="section-block sec" id="c9-recapitulacion" open><summary><span class="stitle">Recapitulación: amenazas, vulnerabilidades y riesgo</span><span class="lx-fuente">Clase 09 · 29 sep</span></summary>
+<p>La clase empezó con una puesta en común de los conceptos de sesiones anteriores para consolidar la diferencia entre amenaza y vulnerabilidad antes de las dinámicas. Los alumnos recordaron que la <strong>vulnerabilidad</strong> se enfoca en “qué es” el bien, o de qué carece la organización o persona (una omisión), mientras que la <strong>amenaza</strong> responde a “qué es lo malo que puede pasar”.</p>
+<p>Los estudiantes destacaron tres ideas sobre cómo se relacionan:</p>
+<ol>
+<li>Las amenazas <strong>explotan o se aprovechan</strong> de las vulnerabilidades existentes.</li>
+<li>Una amenaza puede atacar una o varias vulnerabilidades a la vez, y varias amenazas pueden dirigirse a una sola vulnerabilidad.</li>
+<li>Las vulnerabilidades son, en esencia, <strong>omisiones o fallas en los controles</strong>.</li>
+</ol>
+<p>La profesora validó estas aportaciones y confirmó que, en la medida en que se eliminan o mitigan las vulnerabilidades y se contrarrestan las amenazas, <strong>el riesgo disminuye directamente</strong>.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un colador usado bajo la lluvia: la lluvia representa las amenazas que caen del entorno y los orificios del colador son las vulnerabilidades por donde el agua puede filtrarse; si tapas los hoyos, la lluvia sigue cayendo afuera pero ya no te moja.<span class="rompe">Dónde falla la analogía: La analogía deja de funcionar porque las vulnerabilidades en seguridad no son orificios físicos estáticos ni sencillos de tapar con un dedo, sino que pueden ser dinámicas, de origen humano o conductual, y una sola amenaza puede aprovechar múltiples debilidades a la vez.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque comprender que las vulnerabilidades son omisiones o carencias y que su relación con las amenazas es de muchos a muchos evita la falsa sensación de seguridad al corregir un solo punto, demostrando que el riesgo baja al atacar ambos factores.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> El error más frecuente en los alumnos es asumir una relación de uno a uno entre cada amenaza y cada vulnerabilidad, o confundir la vulnerabilidad con el evento dañino mismo en lugar de identificarla como la carencia o falla en el control.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-09.html#c9-recapitulacion">Ver en la clase 09 →</a></p>
+<details class="section-block sec" id="c9-video" open><summary><span class="stitle">Ejercicio en equipo: amenazas y vulnerabilidades de los personajes de un video</span><span class="lx-fuente">Clase 09 · 29 sep</span></summary>
+<p>La primera actividad del día se hizo en equipos, con sus representantes, y con <strong>45 minutos</strong> de tiempo. Consistió en ver un video e investigar para identificar de forma estructurada las amenazas y vulnerabilidades asociadas a cada personaje de la secuencia.</p>
+<p>Durante el trabajo, los alumnos discutieron si incluir ciertos personajes, como “Benjamin Button”: señalaron que ese personaje no debía evaluarse con las mismas variables porque su papel se limitaba a observar toda la cadena del proceso sin intervenir en la acción. La profesora supervisó el avance y marcó los tiempos hasta que los equipos terminaron y acomodaron el salón para la segunda parte.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como analizar los riesgos en un partido de fútbol comparando a los jugadores que corren y chocan en la cancha contra el fotógrafo que está sentado en la banda únicamente registrando la escena.<span class="rompe">Dónde falla la analogía: Se rompe porque un observador en un sistema real o proceso informático, aunque no intervenga activamente en la acción, sí puede recopilar información sensible, ser víctima de amenazas ambientales o verse afectado si todo el sistema colapsa.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque enseña a mapear y diferenciar con precisión los roles dentro de un proceso de negocio o sistema, evitando aplicar controles innecesarios o diagnósticos erróneos a componentes que no interactúan en la cadena de eventos.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Los alumnos dudaron e intentaron evaluar al personaje de Benjamin Button exactamente igual que al resto de los personajes activos, hasta que se aclaró que por ser un mero observador de la cadena sus variables eran distintas.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-09.html#c9-video">Ver en la clase 09 →</a></p>
+<details class="section-block sec" id="c9-escudo" open><summary><span class="stitle">Dinámica individual: el “Escudo de Vulnerabilidades”</span><span class="lx-fuente">Clase 09 · 29 sep</span></summary>
+<p>En la segunda mitad la profesora dio las instrucciones de un ejercicio <strong>individual con calificación</strong>, en una hoja blanca tamaño carta, con colores, materiales de dibujo y dispositivos con imágenes solicitados previamente. La instrucción principal:</p>
+<ul>
+<li>Poner los datos personales en la hoja.</li>
+<li>Trazar un escudo que ocupe prácticamente todo el espacio, con la forma que cada quien prefiera (cuadrada, redonda, con cruces, flores o un diseño propio).</li>
+<li>Escribir <strong>dentro del escudo todas las vulnerabilidades personales</strong>, llenándolo por completo en lugar de poner solo 3 o 4.</li>
+<li>Usar <strong>de una a tres palabras clave por vulnerabilidad</strong>, sin explicaciones largas (por ejemplo, “chocolates” en vez de explicar la falta de autocontrol al comerlos, o “la puntualidad” / “no soy puntual”).</li>
+</ul>
+<p>El abanico de vulnerabilidades fue amplio: alimentos, bebidas, pasatiempos, marcas, ropa o dependencia de la tecnología (por ejemplo, laptops de una marca específica), vicios, objetos, deportes, afecciones físicas y debilidades emocionales o de conducta.</p>
+<p>Un alumno preguntó cómo los colores o las franquicias podían ser vulnerabilidades. La profesora lo aclaró con dos casos:</p>
+<ul>
+<li><strong>Colores:</strong> son una vulnerabilidad técnica o fisiológica para quien tiene dificultades de percepción visual (como el daltonismo), y una vulnerabilidad conductual para quien tiene una fijación extrema con un color (por ejemplo el morado), al punto de incomodarse, distraerse o negarse a comprar productos que no vengan en ese tono.</li>
+<li><strong>Franquicias y equipos deportivos:</strong> la afición intensa por franquicias de entretenimiento (Star Wars, Harry Potter) o por equipos (Dodgers, América, Pumas) se vuelve vulnerabilidad porque se explota con apuestas, discusiones violentas o manipulación emocional que nubla el criterio cuando el equipo gana o pierde.</li>
+</ul>
+<p>El propósito del ejercicio fue la <strong>concientización personal</strong>: si una persona no es consciente de qué carece o por dónde es frágil, sigue siendo un blanco fácil para los atacantes.</p>
+<div class="estudio-extra">
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como un guerrero que dibuja su armadura y marca con un plumón rojo las zonas donde le falta metal o donde el cuero está roto, para saber exactamente en qué puntos debe tener cuidado antes de entrar a la batalla.<span class="rompe">Dónde falla la analogía: Deja de servir porque las vulnerabilidades del escudo personal no son agujeros en una coraza física, sino aspectos emocionales, vicios, hábitos, marcas, alimentos o aficiones que un atacante explota psicológicamente mediante ingeniería social.</span></p></div>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Importa porque si una persona o una organización no concientiza y acepta de qué carece o por dónde es frágil, es imposible que implemente defensas y se mantiene como un blanco vulnerable sin protección.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> Un alumno dudó al no entender cómo elementos cotidianos como un color o un equipo deportivo podían ser vulnerabilidades, a lo que la profesora aclaró que el daltonismo, la fijación extrema o la pasión ciega son explotadas mediante manipulación, apuestas o distracciones.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-09.html#c9-escudo">Ver en la clase 09 →</a></p>
+<h3 class="lx-sub" id="s3">2.2 Análisis y escaneo de vulnerabilidades, CVE, NVD y CVSS</h3>
+<details class="section-block sec" id="c10-verificacion" open><summary><span class="stitle">Verificación periódica y reportes de análisis de vulnerabilidades</span><span class="lx-fuente">Clase 10 · 1 oct</span></summary>
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Es el proceso continuo y documentado de evaluación de seguridad que debe ejecutarse periódicamente (cada 6 meses o al menos una vez al año) para detectar debilidades en los activos antes de que ocurran cambios imprevistos.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como hacerse análisis médicos o pruebas de COVID con regularidad: aunque hoy te sientas bien o la prueba salga negativa, puede haber un periodo de incubación o cambios internos. La analogía deja de servir porque en los sistemas las condiciones cambian en milisegundos por una sola tecla, una mala configuración o un archivo borrado, a diferencia de los procesos biológicos, que son más lentos.</p></div>
+<span class="lbl">Cómo funciona</span>
+<p>Para evitar falsos positivos y falsos negativos no se debe confiar en un solo tipo de escaneo ni en una prueba rápida de 5 minutos: hay que hacer varias pruebas de forma sistemática. Como las organizaciones suelen carecer de tiempo, presupuesto y personal, exigen resultados inmediatos. La profesora explicó que el profesional de la UNAM jamás debe prometer «de palabra» que una empresa no tiene vulnerabilidades solo porque el tiempo no alcanzó para completar las pruebas. Todo debe formalizarse en reportes escritos que digan qué pruebas se hicieron, con qué metodología, qué resultados se obtuvieron y qué limitaciones hubo. Si no se documenta por escrito, el cliente puede usar la falta de pruebas para deslindarse o culpar al consultor si luego ocurre una falla.</p>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Se conecta con la ética profesional y la responsabilidad legal del especialista. Documentar protege el prestigio profesional y justifica técnicamente el nivel de riesgo ante la alta dirección.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> garantizar de palabra que un sistema es 100 % seguro, hacer un único escaneo superficial, o suponer que un sistema que funcionaba ayer seguirá igual hoy sin cambios.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-10.html#c10-verificacion">Ver en la clase 10 →</a></p>
+<details class="section-block sec" id="c10-tipos-analisis" open><summary><span class="stitle">Tipos de análisis de vulnerabilidades (estático, dinámico, SCA, red y configuración)</span><span class="lx-fuente">Clase 10 · 1 oct</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ol>
+<li><strong>Estático:</strong> examinar <em>sin ejecutar</em> el sistema bajo análisis.</li>
+<li><strong>Dinámico:</strong> observar el comportamiento <em>durante su ejecución</em>.</li>
+<li><strong>De composición de software (SCA):</strong> identifica componentes y sus vulnerabilidades conocidas.</li>
+<li><strong>Basado en red:</strong> examina hosts, puertos, servicios y versiones.</li>
+<li><strong>Revisión de configuración:</strong> busca parámetros inseguros frente a una línea base o estándar.</li>
+</ol>
+<p>Los enfoques pueden combinarse para tener una visión más completa.</p>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Una clasificación de cinco modalidades para examinar activos informáticos, físicos o humanos: <strong>estático</strong> (observación sin ejecutar), <strong>dinámico</strong> (evaluación en ejecución con datos de estrés), <strong>de composición de software (SCA)</strong>, <strong>basado en red</strong> (dispositivos y niveles de confianza) y <strong>revisión de configuración</strong> (comparar contra líneas base).</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como revisar un vehículo: el estático es inspeccionar el motor apagado en el taller; el dinámico, manejarlo a máxima velocidad sobre piso mojado; el SCA, verificar que las piezas no sean pirata; el de red, revisar el camino y la suspensión; y el de configuración, ajustar la presión exacta de las llantas. La analogía deja de servir porque el software y los protocolos sufren colisiones de memoria, fugas de dependencias y saturaciones lógicas que no existen en piezas mecánicas rígidas.</p></div>
+<span class="lbl">Cómo funciona</span>
+<ul>
+<li><strong>Análisis estático:</strong> se observa el sistema en su modo habitual de trabajo, sin ejecutar sus funciones activas, y se compara su comportamiento contra datos estandarizados o <em>baselines</em> ya registrados.</li>
+<li><strong>Análisis dinámico:</strong> se evalúa el sistema durante su ejecución, con cargas extremas o datos anómalos. <em>Ejercicio de clase:</em> en el sistema de inscripciones de la UNAM la carga no es igual un día normal que en la primera hora de inscripciones o en altas y bajas. Para detectar vulnerabilidades dinámicas se ingresan datos incorrectos o inusuales a propósito: números de cuenta de alumnos ya titulados, contraseñas en minúsculas cuando están registradas en mayúsculas, espacios en blanco adicionales o intermitencias en la energía eléctrica, para ver cómo responde la aplicación.</li>
+<li><strong>Análisis de composición de software (SCA):</strong> examina las bibliotecas y dependencias del código. La profesora señaló que los programadores, por falta de confianza o costumbre, a veces incluyen hasta 20 bibliotecas cuando solo necesitan una, lo que gasta recursos del sistema y mete huecos de seguridad conocidos.</li>
+<li><strong>Análisis basado en red y niveles de confianza:</strong> examina el estado de sistemas operativos, dispositivos y medios de transmisión de la red, y asigna niveles de confianza (alto, medio, bajo) a hardware, software, procesos y personas. Ejemplos: un switch nuevo empieza con nivel de confianza alto, pero si está mal configurado o mal conectado baja a bajo; un empleado recién contratado empieza con nivel bajo porque se desconoce su desempeño; y el nivel de confianza en la propia salud (por ejemplo, la rodilla al correr) puede caer de alto a bajo tras un evento de estrés o cambios de clima. Los niveles son dinámicos: pueden subir de bajo a medio y alto conforme se corrigen configuraciones o procesos.</li>
+<li><strong>Revisión de configuración:</strong> compara los parámetros del sistema contra manuales de buenas prácticas y líneas base. <em>Ejemplo real (FileZilla):</em> es un software para conexiones remotas y transferencia de archivos. En ciertas versiones, al ingresar los datos de conexión se genera automáticamente un espacio en blanco o un «enter» invisible al final de la cadena. Si el administrador no activa en los ajustes la opción de eliminar los espacios en blanco finales, la conexión remota se rechaza sistemáticamente aunque la contraseña sea correcta.</li>
+</ul>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Permite elegir el enfoque de auditoría sin cerrarse a un solo método: lo que un análisis estático no detecta lo puede descubrir uno dinámico o de configuración.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> casarse con un solo tipo de análisis, asumir que un hardware nuevo no tendrá fallas sin importar cómo esté configurado, e importar bibliotecas masivas e innecesarias al programar.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-10.html#c10-tipos-analisis">Ver en la clase 10 →</a></p>
+<details class="section-block sec" id="c10-escaneo" open><summary><span class="stitle">Técnicas de escaneo de vulnerabilidades (DAST, SAST, SCA)</span><span class="lx-fuente">Clase 10 · 1 oct</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p><strong>Escaneo de vulnerabilidades:</strong></p>
+<ul>
+<li>Proceso <em>automatizado o semiautomatizado</em> para identificar vulnerabilidades y condiciones inseguras.</li>
+<li>Sobre hosts, redes, sistemas operativos, servicios, aplicaciones o configuraciones.</li>
+<li>Dos tipos: <strong>autenticado</strong> y <strong>no autenticado</strong>.</li>
+<li>Puede dar <strong>falsos positivos y falsos negativos</strong>: los resultados se validan.</li>
+</ul>
+<ul>
+<li><strong>DAST</strong> (Dynamic Application Security Testing): analiza aplicaciones en ejecución.</li>
+<li><strong>SAST</strong> (Static Application Security Testing): analiza el código fuente o una representación del software.</li>
+<li><strong>SCA</strong> (Software Composition Analysis): analiza bibliotecas y dependencias.</li>
+</ul>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Las metodologías automatizadas para descubrir debilidades en aplicaciones y código: <strong>DAST</strong> (Dynamic Application Security Testing), <strong>SAST</strong> (Static Application Security Testing) y <strong>SCA</strong> (Software Composition Analysis).</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como evaluar una obra de teatro: SAST es revisar el libreto impreso buscando faltas de ortografía antes de actuar; DAST es ver el ensayo general con público para notar si a los actores se les olvida la línea; y SCA es revisar que el vestuario rentado no esté roto. La analogía deja de servir porque los escáneres de código revisan desbordamientos de búfer, inyecciones y vulnerabilidades criptográficas, incluso en binarios compilados, más allá del texto.</p></div>
+<span class="lbl">Cómo funciona</span>
+<p>DAST evalúa la aplicación en tiempo de ejecución e identifica vulnerabilidades visibles según las peticiones y respuestas activas. SAST inspecciona el código fuente sin ejecutarlo para localizar fallas de programación. SCA analiza el árbol de dependencias en busca de componentes de terceros o bibliotecas obsoletas registradas en bases de datos.</p>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Se conecta con el desarrollo seguro de software (DevSecOps): erradicar fallas desde la codificación hasta producción.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> depender solo de SAST e ignorar el comportamiento dinámico del sistema en producción.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-10.html#c10-escaneo">Ver en la clase 10 →</a></p>
+<details class="section-block sec" id="c10-cve-cvss" open><summary><span class="stitle">Fuentes de información: CVE, NVD y CVSS</span><span class="lx-fuente">Clase 10 · 1 oct</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Fuentes públicas:</strong> CVE, NVD, avisos de seguridad de fabricantes y bases de datos de vulnerabilidades. Los resultados se contrastan con versiones, configuraciones y evidencia del activo real.</li>
+<li><strong>CVE</strong> (Common Vulnerabilities and Exposures): sistema para <em>identificar y catalogar</em> vulnerabilidades divulgadas públicamente. Identificador único <code>CVE-AAAA-NNNN</code>. El registro puede traer descripción, productos afectados y referencias.</li>
+<li><strong>NVD</strong> (National Vulnerability Database): repositorio del <strong>NIST</strong> con información estructurada. CVE pone la identificación/catálogo; NVD agrega información y evaluación.</li>
+<li><strong>CVSS</strong> (Common Vulnerability Scoring System): marco para expresar la <strong>severidad</strong> con una puntuación y un vector, de <strong>0.0 a 10.0</strong>.</li>
+<li>CVSS expresa severidad; <strong>no equivale por sí solo al riesgo</strong> de una organización. Un CVSS alto no tiene la misma prioridad en todos los entornos.</li>
+</ul>
+<p class="lx-ojo">Ojo: tu .txt dice «al registro específico»; por el contexto es «riesgo».</p>
+</div><!--/lx:caja-->
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>Repositorios y métricas públicas estandarizadas a nivel mundial: <strong>CVE</strong> (Common Vulnerabilities and Exposures), <strong>NVD</strong> (National Vulnerability Database del NIST) y el sistema de puntuación <strong>CVSS</strong> (Common Vulnerability Scoring System).</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>CVE es la CURP única de cada falla informática descubierta en el mundo; NVD es el expediente público donde un instituto oficial explica esa falla; y CVSS es el termómetro del 0 al 10 que dice qué tan grave es la fiebre. La analogía deja de servir porque las bases de datos globales ligan las claves con parches específicos, versiones de firmware y rangos de puertos que requieren interpretación técnica.</p></div>
+<span class="lbl">Cómo funciona</span>
+<ul>
+<li><strong>Nomenclatura CVE:</strong> prefijo <code>CVE</code>, un guion, el año de detección y un número consecutivo o bloque asignado a la organización (por ejemplo <code>CVE-2022-10001</code>). Los rangos se reservan por bloques (por ejemplo, de los 10,000 para Microsoft o de los 50,000 para otros desarrolladores). Los registros se mantienen aunque el software o hardware sea viejo, porque hay organizaciones que siguen usando tecnología obsoleta. <em>Ejemplo de clase:</em> empresas que siguen con cable UTP categoría 5e (limitado a 100 Mbps), lo que vuelve inútil comprar switches de fibra óptica de 1000 Mbps si el medio físico no pasa de 100 Mbps.</li>
+<li><strong>NVD:</strong> repositorio del NIST (National Institute of Standards and Technology, de EE. UU.) con detalles técnicos, enlaces a parches y evaluaciones de impacto para cada registro CVE.</li>
+<li><strong>CVSS:</strong> evalúa la severidad con números reales de 0.0 a 10.0.
+ <ul>
+ <li><strong>CVSS v2:</strong> 3 niveles: Bajo (Low), Mediano (Medium) y Alto (High), con verde, amarillo y rojo.</li>
+ <li><strong>CVSS v3 y v4:</strong> 4 niveles: Bajo (0.1–3.9), Mediano (4.0–6.9), Alto (7.0–8.9) y Crítico (9.0–10.0). Se incorpora el naranja para Alto y el rojo queda para Crítico. El 0.0 se excluye de las categorías porque indica ausencia de vulnerabilidad.</li>
+ </ul></li>
+<li><strong>Explicación al cliente:</strong> el profesional nunca debe limitarse a entregar un número CVE ni a decir «es de severidad alta». La profesora insistió en justificar, en lenguaje de negocio, qué proceso o área de la empresa se verá afectada si no se corrige; de lo contrario, la organización ignorará el reporte.</li>
+</ul>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Permite contrastar la seguridad de un activo contra registros globales auditados, y no guiarse por publicaciones informales o engañosas.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> guiarse por publicaciones no verificadas en redes sociales (como Facebook); confiar a ciegas en la inteligencia artificial (la profesora advirtió que suele inventar números CVE que no existen); usar la escala obsoleta de CVSS v2; o entregar listas de códigos CVE al cliente sin explicar el impacto en sus operaciones.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-10.html#c10-cve-cvss">Ver en la clase 10 →</a></p>
+<details class="section-block sec" id="c10-ciberterrorismo" open><summary><span class="stitle">Ciberterrorismo</span><span class="lx-fuente">Clase 10 · 1 oct</span></summary>
+<div class="concepto">
+<span class="lbl">Qué es</span>
+<p>La difusión deliberada de información falsa, engañosa o alarmista por medios digitales y redes sociales para sembrar miedo y causar daño directo a la reputación, la economía o la salud de personas e instituciones.</p>
+<span class="lbl">Explicado en simple</span>
+<div class="simple"><p>Es como esparcir el rumor falso de que la comida de un restaurante local está envenenada: la gente entra en pánico y el negocio quiebra sin que haya habido una sola infección real. La analogía deja de servir porque en el ciberespacio las campañas de desinformación escalan a nivel global y pueden afectar infraestructuras críticas y políticas de salud pública.</p></div>
+<span class="lbl">Cómo funciona</span>
+<p>Se usan canales digitales para propagar mitos que generen conmoción social. Ejemplos de clase: publicar que las vacunas contra el COVID-19 traen microchips para que la gente se niegue a vacunarse, o difundir que la carne de una cadena de comida rápida (como McDonald's) contiene aditivos tóxicos para provocar pérdidas masivas a la empresa.</p>
+<span class="lbl">Por qué importa / con qué se conecta</span>
+<p>Se conecta con las amenazas lógicas que buscan manipular la conducta humana y causar impactos físicos o económicos mediante ingeniería social masiva.</p>
+<div class="errores"><p><strong>Errores comunes:</strong> creer que el ciberterrorismo son solo ataques informáticos a servidores, cuando su mecanismo principal es la manipulación psicológica del miedo.</p></div>
+</div>
+</details>
+<p class="lx-ver"><a href="clase-10.html#c10-ciberterrorismo">Ver en la clase 10 →</a></p>
+<h3 class="lx-sub">Para comprobar que lo sabes</h3><p class="lx-sin">Va por clase, así que puede traer preguntas de un tema vecino.</p><details class="section-block sec" id="t2-c6-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 06 · 17 sep</span></summary>
+<ol class="examen-lista">
+<li><strong>El riesgo se define formalmente como el producto de la ocurrencia de una amenaza por su consecuencia (Riesgo = Ocurrencia x Consecuencia)</strong><span class="evid">Evidencia: Explicado y escrito por la profesora en el pizarrón al contrastar el riesgo con la amenaza como factor latente.</span></li>
+<li><strong>Entre el 85% y el 95% de los incidentes reales en las organizaciones corresponden a amenazas internas e intencionadas</strong><span class="evid">Evidencia: Mencionado explícitamente y recalcado por la profesora al explicar la clasificación por objetivo y por ubicación.</span></li>
+<li><strong>La descripción de las amenazas debe ser precisa en sus variables (magnitud sísmica exacta o modalidad de robo) y no enunciarse de forma vaga como "robo" o "que tiemble"</strong><span class="evid">Evidencia: Explicado detalladamente con los ejemplos de sismos de 1.3 frente a 8.1 y los protocolos sismológicos en Haití.</span></li>
+<li><strong>Las categorizaciones por flujo de información dividen las amenazas en intercepción (atenta contra la confidencialidad), interrupción (atenta contra la disponibilidad), modificación (atenta contra la integridad) y suplantación</strong><span class="evid">Evidencia: Explicado en el desglose formal de emisor, canal y receptor en el pizarrón.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-06.html#c6-examen">Ver en la clase 06 →</a></p><details class="section-block sec" id="t2-c6-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 06 · 17 sep</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuál es la definición formal de amenaza y de riesgo expuesta por la profesora en la Clase 6?</summary><p>La amenaza es cualquier actividad, evento o circunstancia latente que intenta o puede causar un daño a un activo; el riesgo es el producto de la ocurrencia de la amenaza por su consecuencia (Riesgo = Ocurrencia x Consecuencia).</p></details>
+<details class="qa"><summary>2. Explica con tus palabras por qué la profesora utilizó la analogía del perro de globo y la pajarita de origami.</summary><p>Para ilustrar cómo evaluar la gravedad de un daño y justificar que las organizaciones jerarquicen sus inversiones de seguridad para prevenir pérdidas totales e irreversibles que no se pueden recuperar ni con todo el oro del mundo.</p></details>
+<details class="qa"><summary>3. ¿Cuáles son las cinco fuentes de origen de las amenazas expuestas en clase y cuál es la principal?</summary><p>Las fuentes son factor humano, fallas de hardware, fallas de software, red y desastres naturales/actos de Dios; el factor humano es la fuente principal y más frecuente.</p></details>
+<details class="qa"><summary>4. ¿Por qué la profesora señala que no debe describirse una amenaza de forma vaga como "robo" o "que tiemble"?</summary><p>Porque una adecuada descripción de amenazas exige detallar variables específicas (como la modalidad de robo o la magnitud sísmica exacta) para poder definir los controles de seguridad requeridos.</p></details>
+<details class="qa"><summary>5. Un atacante intercepta una transferencia de datos en tránsito, modifica el archivo original y se lo entrega alterado al receptor. Clasifica esta amenaza por flujo e indica qué pilar de seguridad atenta.</summary><p>Es una amenaza de modificación (que incluyó intercepción) y atenta directamente contra la integridad del bien o información.</p></details>
+<details class="qa"><summary>6. Un gerente sostiene que su empresa solo debe preocuparse por ataques de hackers extranjeros. Con base en las clasificaciones por objetivo y ubicación vistas en clase, evalúa su postura.</summary><p>La postura es errónea porque entre el 85% y el 95% de los incidentes reales en las empresas corresponden a amenazas internas e intencionadas, debido al acceso y conocimiento previo de la infraestructura.</p></details>
+<details class="qa"><summary>7. Compara el impacto de una amenaza de intercepción frente a una de interrupción según lo explicado en clase.</summary><p>La intercepción viola la confidencialidad al permitir que un agente no autorizado observe o escuche la información en tránsito sin detener el flujo, mientras que la interrupción viola la disponibilidad al destruir o bloquear el acceso al bien o servicio.</p></details>
+<details class="qa"><summary>8. Compara las amenazas intencionadas frente a las no intencionadas en cuanto a su planificación y presencia en distintos entornos.</summary><p>Las intencionadas implican planificación deliberada y representan del 85% al 95% de los incidentes organizacionales, mientras que las no intencionadas ocurren por negligencia, despiste o accidentes y son las más comunes en el entorno doméstico.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-06.html#c6-prueba">Ver en la clase 06 →</a></p><details class="section-block sec" id="t2-c7-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 07 · 22 sep</span></summary>
+<ol class="examen-lista">
+<li><strong>Si no existe una vulnerabilidad en el sistema, la amenaza nunca podrá materializarse ni causar daño real</strong><span class="evid">Evidencia: Lo dijo explícitamente la profesora como principio fundamental del análisis de seguridad.</span></li>
+<li><strong>Para identificar una vulnerabilidad se responde a la pregunta de carencia "¿de qué carezco?", "¿qué me hace falta?" o "¿qué he omitido?"</strong><span class="evid">Evidencia: Lo repitió explícitamente y lo ejemplificó en vivo con la falta de paraguas ante la lluvia y la mala digestión ante los tacos al pastor.</span></li>
+<li><strong>Las vulnerabilidades se dividen en seis clasificaciones: humanas, hardware, software, red, naturales y físicas o de edificaciones</strong><span class="evid">Evidencia: Lo explicó en el pizarrón detallando cada una y ligándolo con el ejemplo del salón A301 de la Facultad de Ingeniería.</span></li>
+<li><strong>El exceso de confianza en la fuente humana es la vulnerabilidad más crítica en las organizaciones</strong><span class="evid">Evidencia: Lo enfatizó al analizar la falta de controles de acceso en la Facultad de Ingeniería y la analogía del atacante con el cuchillo cebollero.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-07.html#c7-examen">Ver en la clase 07 →</a></p><details class="section-block sec" id="t2-c7-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 07 · 22 sep</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuáles son las dos preguntas clave de la seguridad presentadas en la clase y a qué concepto corresponde cada una?</summary><p>La primera pregunta es "¿qué quiero proteger?" y corresponde a la identificación de activos; la segunda pregunta es "¿de qué quiero proteger a estos bienes?" y corresponde a la identificación de vulnerabilidades.</p></details>
+<details class="qa"><summary>2. Explica con tus palabras la diferencia fundamental entre una amenaza y una vulnerabilidad explicada por la profesora.</summary><p>La amenaza es el evento o acción dañina latente que puede ocurrir, mientras que la vulnerabilidad es la debilidad, carencia u omisión interna del activo que permite a la amenaza causar daño.</p></details>
+<details class="qa"><summary>3. Si la amenaza planteada es sufrir un robo de información al conectarse a internet en un café, determina la vulnerabilidad aplicando la regla de la pregunta de carencia.</summary><p>Aplicando la pregunta "¿de qué carezco?", la vulnerabilidad es la carencia de una red privada virtual (VPN) cifrada o la omisión de un protocolo de conexión segura.</p></details>
+<details class="qa"><summary>4. ¿Por qué la profesora afirma que la fuente humana representa la vulnerabilidad más crítica en las organizaciones?</summary><p>Porque las personas cometen omisiones por negligencia y sufren de exceso de confianza, suponiendo falsamente seguridad en entornos no controlados o ante actitudes amables de terceros.</p></details>
+<details class="qa"><summary>5. Compara la clasificación de las vulnerabilidades físicas o de edificaciones frente a las vulnerabilidades humanas tomando el ejemplo del salón A301 de la Facultad de Ingeniería.</summary><p>La vulnerabilidad de edificación es la falla en la construcción del muro del salón A301 por donde se filtra el agua de lluvia, mientras que la vulnerabilidad humana es la omisión del personal de no revisar ni reparar la pared a tiempo.</p></details>
+<details class="qa"><summary>6. Un estudiante afirma que si la lluvia es muy fuerte, es inevitable mojarse. Con base en lo dicho en clase sobre la relación entre amenazas y vulnerabilidades, evalúa esa afirmación.</summary><p>La afirmación es incorrecta según la clase, porque la lluvia es solo la amenaza; si se elimina la vulnerabilidad (por ejemplo, teniendo un paraguas o un refugio impermeable), la amenaza no puede causar daño.</p></details>
+<details class="qa"><summary>7. Compara el método para identificar una amenaza frente al método para identificar una vulnerabilidad.</summary><p>Para identificar una amenaza se pregunta qué es lo malo que podría pasar, mientras que para identificar una vulnerabilidad se pregunta de qué se carece, qué hace falta o qué se ha omitido.</p></details>
+<details class="qa"><summary>8. Un empleado deja la puerta de la sala de servidores abierta para que se ventile porque hace calor. Identifica el tipo de vulnerabilidad y explica cómo se relaciona con la analogía del "cuchillo cebollero".</summary><p>Es una vulnerabilidad humana y física por exceso de confianza e imprudencia; se relaciona con la analogía porque el empleado asume buena fe en quienes pasan por el pasillo, dejando el paso libre a un atacante con intenciones dañinas.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-07.html#c7-prueba">Ver en la clase 07 →</a></p><details class="section-block sec" id="t2-c8-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 08 · 24 sep</span></summary>
+<ol class="examen-lista">
+<li><strong>Las vulnerabilidades no son acciones ni eventos dañinos, sino que se definen estrictamente como faltas, omisiones o carencias que responden a la pregunta "¿qué me falta?" o "de qué carezco"</strong><span class="evid">Evidencia: Lo repitió insistentemente la profesora al corregir la tarea devuelta al inicio de la clase, al analizar el celular y durante los 20 reactivos.</span></li>
+<li><strong>El ser humano es considerado el eslabón más débil de la cadena de seguridad debido al exceso de confianza, la flojera, la ingenuidad y la falta de desconfianza</strong><span class="evid">Evidencia: Lo declaró explícitamente la profesora como premisa fundamental y lo ejemplificó con el uso de contraseñas débiles, fotos regaladas a la IA y publicaciones de menores.</span></li>
+<li><strong>La relación entre amenazas y vulnerabilidades no es de uno a uno (1:1), sino de uno a muchos o muchos a muchos</strong><span class="evid">Evidencia: Lo explicó directamente en el pizarrón al desglose del activo celular, demostrando que una amenaza puede aprovechar decenas de vulnerabilidades.</span></li>
+<li><strong>En las evaluaciones se exigirá distinguir entre amenaza y vulnerabilidad y reformular un enunciado de acción a una carencia estricta</strong><span class="evid">Evidencia: Lo ligó directamente al anuncio del examen parcial y resolvió un ejercicio de 20 reactivos como entrenamiento explícito en vivo.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-08.html#c8-examen">Ver en la clase 08 →</a></p><details class="section-block sec" id="t2-c8-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 08 · 24 sep</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuáles son las preguntas clave planteadas en clase para identificar si un elemento es una vulnerabilidad?</summary><p>Se identifica preguntando "¿qué me falta?", "¿de qué carezco?", "¿qué no he implementado?" o "¿qué he omitido?".</p></details>
+<details class="qa"><summary>2. Explica con tus palabras por qué la profesora afirma que subir fotografías a filtros de inteligencia artificial constituye una vulnerabilidad humana.</summary><p>Porque la persona regala su imagen e identidad digital a la plataforma, perdiendo el control sobre ella y exponiéndose a que sea utilizada en videos falsos, suplantaciones o páginas maliciosas sin su consentimiento.</p></details>
+<details class="qa"><summary>3. Un estudiante no coloca contraseña a su computadora portátil y se la prestó a un desconocido en la biblioteca. Reformula la vulnerabilidad y determina una amenaza posible según la metodología de clase.</summary><p>Vulnerabilidad: carece de contraseña de acceso y de desconfianza al prestar su equipo. Amenaza: extracción de archivos personales o instalación de software malicioso.</p></details>
+<details class="qa"><summary>4. Compara el concepto de amenaza frente al de vulnerabilidad tomando como base los ejemplos del teléfono celular analizados en clase.</summary><p>La amenaza es el evento dañino latente (que el celular se rompa o sea robado), mientras que la vulnerabilidad es la condición de carencia interna (carecer de funda protectora o de precaución).</p></details>
+<details class="qa"><summary>5. ¿Por qué la profesora señala que el prestigio personal es un activo crítico altamente vulnerable en redes sociales?</summary><p>Porque es un bien que toma años construir y no se puede comprar ni recuperar fácilmente en el mercado si se destruye por la viralización de fotos o videos digitales.</p></details>
+<details class="qa"><summary>6. En una empresa de mensajería, un repartidor deja la camioneta encendida mientras entrega un paquete en una casa. Determina la vulnerabilidad y la amenaza correspondiente.</summary><p>Vulnerabilidad: falta de precaución y omisión del protocolo de apagado del vehículo. Amenaza: el robo de la camioneta con todos los paquetes.</p></details>
+<details class="qa"><summary>7. Explica qué fallas de gestión de vulnerabilidades ocurrieron en el caso real de la Línea 12 del Metro mencionado en clase.</summary><p>Ocurrió una omisión de tiempos adecuados de construcción por urgencia política, cambio imprevisto de ruta y distribución deficiente de materiales en las columnas.</p></details>
+<details class="qa"><summary>8. Compara el impacto de una vulnerabilidad de hardware frente a una vulnerabilidad humana dentro de una organización.</summary><p>Una vulnerabilidad de hardware afecta un componente físico reemplazable, mientras que una vulnerabilidad humana (como el exceso de confianza) puede comprometer toda la red o regalar credenciales de acceso.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-08.html#c8-prueba">Ver en la clase 08 →</a></p><details class="section-block sec" id="t2-c9-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 09 · 29 sep</span></summary>
+<ol class="examen-lista">
+<li><strong>La reducción o eliminación de vulnerabilidades junto con la mitigación de amenazas disminuye el riesgo de forma directa, existiendo una relación multifacética (muchos a muchos) entre ambas</strong><span class="evid">Evidencia: Lo repitió y validó explícitamente la profesora durante la recapitulación teórica al inicio de la clase.</span></li>
+<li><strong>Las aficiones extremas por franquicias o equipos deportivos, así como las fijaciones por marcas o colores, constituyen vulnerabilidades conductuales reales</strong><span class="evid">Evidencia: Lo explicó detalladamente la profesora al responder la duda directa de un alumno en vivo durante la explicación de la dinámica individual.</span></li>
+<li><strong>Los actores u objetos que participan únicamente como observadores pasivos dentro de un proceso no deben evaluarse bajo las mismas variables de amenaza que los actores interactivos</strong><span class="evid">Evidencia: Se discutió y resolvió en vivo entre los alumnos y la profesora durante el ejercicio en equipo con el personaje de Benjamin Button.</span></li>
+<li><strong>El reconocimiento e identificación explícita de las propias vulnerabilidades es la primera línea de defensa para no mantenerse como un blanco fácil para los atacantes</strong><span class="evid">Evidencia: Lo estableció explícitamente la profesora como el propósito de la práctica individual con calificación (el Escudo).</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-09.html#c9-examen">Ver en la clase 09 →</a></p><details class="section-block sec" id="t2-c9-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 09 · 29 sep</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuál es la relación matemática o conceptual entre amenazas, vulnerabilidades y riesgo expuesta en la recapitulación de la clase?</summary><p>Las amenazas explotan las vulnerabilidades existentes; al eliminar o mitigar las vulnerabilidades y contrarrestar las amenazas, el riesgo disminuye de manera directa.</p></details>
+<details class="qa"><summary>2. ¿Qué formato y restricción de extensión exigió la profesora para escribir las vulnerabilidades dentro del Escudo de Vulnerabilidades?</summary><p>Exigió no redactar explicaciones extensas, sino utilizar únicamente de una a tres palabras clave por elemento (por ejemplo, escribir simplemente "chocolates" o "la puntualidad").</p></details>
+<details class="qa"><summary>3. Explica con tus palabras por qué la afición intensa por un equipo deportivo como los Dodgers, América o Pumas se considera una vulnerabilidad personal según lo dicho en clase.</summary><p>Porque la afición extrema nubla la objetividad de la persona y un atacante puede explotar esa debilidad emocional mediante apuestas, discusiones violentas o manipulaciones cuando el equipo gana o pierde.</p></details>
+<details class="qa"><summary>4. ¿Por qué la profesora enfatizó que no concientizar las propias vulnerabilidades es un peligro grave para la seguridad personal?</summary><p>Porque al no reconocer de qué se carece o por dónde se es frágil, la persona no implementa salvaguardas y se mantiene como un blanco fácil para los atacantes.</p></details>
+<details class="qa"><summary>5. Un estudiante es aficionado obsesivo a los videojuegos de computadora y suele dejar conectada su laptop en redes públicas para descargar contenido. Expresa sus vulnerabilidades en el formato sintético de la clase e indica cómo se explotarían.</summary><p>Vulnerabilidades sintéticas: "videojuegos", "laptop", "redes públicas". Un atacante las explotaría usando ingeniería social con promociones de juegos falsos o interceptando el tráfico de su laptop en la red abierta.</p></details>
+<details class="qa"><summary>6. En el análisis de los procesos de un restaurante, se evalúa al chef, a los meseros y a un crítico gastronómico sentado en una mesa observando. Con base en lo discutido sobre el personaje de Benjamin Button, ¿cómo debe evaluarse al crítico?</summary><p>Debe evaluarse de forma diferenciada como un observador pasivo del proceso, sin asignarle las vulnerabilidades operativas directas de la cocina (como quemaduras o fallas de gas), reconociendo que su rol es únicamente la recolección de información.</p></details>
+<details class="qa"><summary>7. Compara la naturaleza de la vulnerabilidad en el caso del daltonismo frente al caso de la fijación extrema por el color morado.</summary><p>El daltonismo es una vulnerabilidad de tipo fisiológico/técnico que dificulta la percepción correcta del entorno, mientras que la fijación por el morado es una vulnerabilidad conductual que genera distracciones, molestias o compras compulsivas al no encontrar dicho tono.</p></details>
+<details class="qa"><summary>8. Compara el ejercicio práctico en equipo del video frente a la dinámica individual del Escudo de Vulnerabilidades en cuanto a su enfoque analítico.</summary><p>El ejercicio del video analizó amenazas y vulnerabilidades externas y operativas en un entorno de personajes ficticios, mientras que el Escudo fue un ejercicio de análisis introspectivo para catalogar debilidades y carencias personales reales.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-09.html#c9-prueba">Ver en la clase 09 →</a></p><details class="section-block sec" id="t2-c10-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span><span class="lx-fuente">Clase 10 · 1 oct</span></summary>
+<p>La profesora declaró al cerrar CVSS: «hasta aquí vendría el examen». Con esta clase termina el temario evaluable del examen parcial, de preguntas cerradas sobre todo lo visto desde la Clase 1.</p>
+<ol class="examen-lista">
+<li><strong>Definición formal de ataque.</strong><span class="evid">Evidencia: la escribió y la integró formalmente en el pizarrón al empezar el Tema 3: un ataque es la culminación de una amenaza, todo lo que ya sucedió o está sucediendo y generó o genera un daño severo al activo.</span></li>
+<li><strong>Prevención contra recuperación: recuperarse cuesta más que prevenir.</strong><span class="evid">Evidencia: lo enfatizó, rebatió posturas de alumnos y lo ejemplificó con desastres reales (sismos, ransomware).</span></li>
+<li><strong>Estructura de un identificador CVE.</strong><span class="evid">Evidencia: la desglosó en el pizarrón (CVE – año – número) y pidió a los alumnos entrar a la base pública desde sus dispositivos.</span></li>
+<li><strong>Evolución de CVSS: v2 con 3 niveles, v3/v4 con 4 niveles y sus rangos.</strong><span class="evid">Evidencia: proyectó y amplió el diagrama comparativo con los rangos y los colores (verde, amarillo, naranja, rojo).</span></li>
+<li><strong>Tipos de análisis de vulnerabilidades (estático, dinámico, SCA, red, configuración).</strong><span class="evid">Evidencia: los explicó uno por uno con ejemplos (inscripciones de la UNAM, niveles de confianza, FileZilla). Evidencia más débil para DAST/SAST, que fue una explicación breve.</span></li>
+</ol>
+</details>
+<p class="lx-ver"><a href="clase-10.html#c10-examen">Ver en la clase 10 →</a></p><details class="section-block sec" id="t2-c10-prueba"><summary><span class="stitle">🧠 Ponte a prueba</span><span class="lx-fuente">Clase 10 · 1 oct</span></summary>
+<p>Intenta contestar cada pregunta antes de abrirla. Recordar por tu cuenta es lo que fija la información; releer no la fija.</p>
+<details class="qa"><summary>1. ¿Cuál es la definición formal de «ataque» que dio la profesora al inicio del Tema 3?</summary><p>Un ataque es la culminación de una amenaza: todo lo que ya sucedió o está sucediendo y generó o está generando algún daño severo al activo (físico o lógico).</p></details>
+<details class="qa"><summary>2. Explica con tus palabras por qué recuperarse de un ataque cuesta más que prevenirlo.</summary><p>Porque la recuperación trae costos ocultos de dinero, tiempo y recursos humanos (se detienen las actividades habituales), pérdida irrecuperable de datos sin respaldo, posible quiebra y una caída drástica de la confianza de los clientes.</p></details>
+<details class="qa"><summary>3. Un cliente recibe un reporte con solo «CVE-2022-41082, severidad Alta». ¿Por qué es inadecuado y cómo se corrige?</summary><p>Porque un código y una etiqueta sin contexto no le sirven. Debe explicarse y justificarse qué procesos, aplicaciones o áreas de negocio se verían afectadas si la vulnerabilidad se explota.</p></details>
+<details class="qa"><summary>4. Compara las categorías y colores de CVSS v2 contra v3/v4.</summary><p>v2: 3 niveles (Bajo, Mediano, Alto) en verde, amarillo y rojo. v3/v4: 4 niveles: Bajo (0.1–3.9), Mediano (4.0–6.9), Alto (7.0–8.9) y Crítico (9.0–10.0), con naranja para Alto y rojo para Crítico; el 0.0 queda fuera de las etiquetas de severidad.</p></details>
+<details class="qa"><summary>5. ¿Cómo se forma un identificador CVE?</summary><p>Prefijo CVE, un guion, el año de detección y un número consecutivo o rango asignado a la organización o fabricante (por ejemplo, CVE-2022-10001).</p></details>
+<details class="qa"><summary>6. En FileZilla las credenciales son correctas pero se rechaza la conexión. ¿Qué error de configuración se explicó y cómo se resuelve?</summary><p>Ciertas versiones agregan automáticamente un espacio en blanco o un «enter» al final del texto. Se resuelve activando en la configuración la opción de eliminar automáticamente los espacios en blanco finales.</p></details>
+<details class="qa"><summary>7. Con los ejemplos de clase, explica cómo un ataque lógico puede causar un daño físico y viceversa.</summary><p>De lógico a físico: publicar fotos muy sensibles de alguien en redes le provoca tanto estrés que sufre un ataque cardíaco. De físico a lógico: una persona furiosa por un conflicto personal publica fotos privadas de otra en Facebook o Instagram para destruirla digitalmente.</p></details>
+<details class="qa"><summary>8. Compara el análisis estático y el dinámico con el sistema de inscripciones de la UNAM.</summary><p>El estático observa el sistema en su modo habitual, sin ejecutarlo, y lo compara contra datos base. El dinámico lo ejecuta bajo estrés (la primera hora de inscripciones) y le mete datos anómalos (números de cuenta de titulados, contraseñas en minúsculas) para evaluar su resistencia.</p></details>
+</details>
+<p class="lx-ver"><a href="clase-10.html#c10-prueba">Ver en la clase 10 →</a></p>
+<div class="lx-pie"><a href="tema-1.html">← Tema 1</a><button type="button" data-lx="leida" data-pagina="tema-2">Marcar como estudiada</button><a href="tema-3.html">Tema 3 →</a></div>
+</div>
+</body>
+</html>

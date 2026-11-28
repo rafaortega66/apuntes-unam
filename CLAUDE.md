@@ -333,6 +333,15 @@ correspondiente. **Lab OAC no se documenta en ningún lado** (el usuario lo usa 
 para hacer las prácticas como las pide el ing. Ricardo; corrección del 21 oct 2026).
 Sus `index/material/entregas` se mantienen.
 
+## Lector de SIB para el final del 1 dic 2026 (28 nov 2026)
+
+El usuario reprobó los dos parciales de SIB; **final: martes 1 dic 2026, 9:00, Lab. de Redes y Seguridad (Q208)**
+(correo de la Dra. Quezada, 26 nov). `python3 scripts/build_sib_lector.py` mejora las páginas de clase (barra de lectura,
+índice, `.txt` desplegable, recuadros) y genera `por-tema.html`, `tema-1…6.html` y `listas.html` — **no editar esas a mano**;
+correrlo tras tocar cualquier clase de SIB. Los recuadros «Como está en tus apuntes» viven en
+`decimo/SIB/SIB-Resumenes/fuente/SIB-precision.html`. Los `.txt` de `SIB-Apuntes/` transcriben la presentación de la
+profesora: **mandan sobre NotebookLM** (tenía 6 principios en vez de 7 y las fases de las políticas incompletas).
+
 ## Guías del examen final (17 nov 2026)
 
 `materias/<slug>/guia-final.html` (una por materia) y `guias-finales.html` (índice, enlazado en la portada) se **generan** con

@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 02</h2>
@@ -17,13 +19,16 @@
   <p class="prof">Fuente: <code>SIB-Clase2.pdf</code> (reporte escrito del 1 sep 2026 sobre normatividad; no hay audio de esta clase), verificado contra el cuaderno de NotebookLM del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase02-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase02-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#clase-2-normatividad">Clase 2 — Normatividad de la seguridad (ejercicio del Equipo 4)</a></li><li><a href="#norma-tcsec">TCSEC — &quot;Orange Book&quot;</a></li><li><a href="#norma-itsec">ITSEC (Europa)</a></li><li><a href="#norma-ctcpec">CTCPEC (Canadá)</a></li><li><a href="#norma-common-criteria">Common Criteria — ISO/IEC 15408</a></li><li><a href="#norma-bs7799">BS 7799</a></li><li><a href="#norma-17799">ISO/IEC 17799</a></li><li><a href="#norma-27000">Familia ISO/IEC 27000 (27000, 27001, 27002)</a></li><li><a href="#norma-hipaa">HIPAA (sector salud, EE. UU.)</a></li><li><a href="#norma-nist">NIST</a></li><li><a href="#norma-cobit">COBIT</a></li></ol></nav>
+<p class="lx-sin">✍️ No hay .txt tuyo de esta clase.</p><!--/lx:arriba-->
 
-<details class="section-block sec" id="clase-2-normatividad"><summary><span class="stitle">Clase 2 — Normatividad de la seguridad (ejercicio del Equipo 4)</span></summary>
+<details class="section-block sec" id="clase-2-normatividad" open><summary><span class="stitle">Clase 2 — Normatividad de la seguridad (ejercicio del Equipo 4)</span></summary>
 <p>Investigación hecha en clase (1-sep-2026) sobre los principales estándares y criterios de evaluación de seguridad. Toda la información va desglosada en las secciones siguientes; el documento original está en 📄 Normatividad — Equipo 4 (PDF) <em>(documento de equipo retirado del sitio público)</em>.</p>
 <p><strong>Hilo conductor:</strong> los criterios nacionales <strong>TCSEC</strong> (EE. UU.), <strong>ITSEC</strong> (Europa) y <strong>CTCPEC</strong> (Canadá) se fusionaron en los <strong>Common Criteria / ISO-IEC 15408</strong>. En paralelo, <strong>BS 7799</strong> → <strong>ISO/IEC 17799</strong> → <strong>ISO/IEC 27002</strong>, dentro de la <strong>familia ISO/IEC 27000</strong> (27001 es certificable, 27002 no). Además: <strong>COBIT</strong> (gobierno de TI), <strong>NIST</strong> (SP 800, CSF) y <strong>HIPAA</strong> (sector salud, EE. UU.).</p>
 </details>
 
-<details class="section-block sec" id="norma-tcsec"><summary><span class="stitle">TCSEC — "Orange Book"</span></summary>
+<details class="section-block sec" id="norma-tcsec" open><summary><span class="stitle">TCSEC — "Orange Book"</span></summary>
 <ul>
 <li><strong>Siglas:</strong> Trusted Computer System Evaluation Criteria (Criterios de Evaluación de Sistemas Informáticos de Confianza).</li>
 <li><strong>Año / lugar:</strong> EE. UU., publicado en agosto de 1983.</li>
@@ -44,7 +49,7 @@
 <li><strong>Vigencia:</strong> <strong>no vigente</strong>. Cancelado por el DoD de EE. UU. el 24 de octubre de 2002. Sustituido por Common Criteria / ISO/IEC 15408 (por su rigidez comercial y falta de enfoque en redes modernas). Sin sitio web propio.</li>
 </ul></details>
 
-<details class="section-block sec" id="norma-itsec"><summary><span class="stitle">ITSEC (Europa)</span></summary>
+<details class="section-block sec" id="norma-itsec" open><summary><span class="stitle">ITSEC (Europa)</span></summary>
 <ul>
 <li><strong>Siglas:</strong> Information Technology Security Evaluation Criteria.</li>
 <li><strong>Año / lugar:</strong> mayo de 1990 (Francia, Alemania, Países Bajos, Reino Unido); versión definitiva <strong>1.2</strong> en junio de 1991 (Comisión de las Comunidades Europeas).</li>
@@ -56,7 +61,7 @@
 <li><strong>Vigencia:</strong> <strong>no</strong>. Absorbido junto con TCSEC y CTCPEC en el proyecto que originó Common Criteria / ISO-IEC 15408 (1993–1999). Sin dominio web activo.</li>
 </ul></details>
 
-<details class="section-block sec" id="norma-ctcpec"><summary><span class="stitle">CTCPEC (Canadá)</span></summary>
+<details class="section-block sec" id="norma-ctcpec" open><summary><span class="stitle">CTCPEC (Canadá)</span></summary>
 <ul>
 <li><strong>Siglas:</strong> Canadian Trusted Computer Product Evaluation Criteria.</li>
 <li><strong>Año / lugar:</strong> ideado en 1988 (fundación del Centro Canadiense de Seguridad de Sistemas); primer borrador abril 1992; versión final y oficial en enero de 1993, Ottawa.</li>
@@ -68,7 +73,7 @@
 <li><strong>Vigencia:</strong> <strong>no</strong>. En 1996 el CSE de Canadá se unió con EE. UU. y la UE para fusionar TCSEC + ITSEC + CTCPEC → Common Criteria / ISO/IEC 15408. Estado actual de certificaciones en Canadá: <em>Cyber.gc.ca</em>.</li>
 </ul></details>
 
-<details class="section-block sec" id="norma-common-criteria"><summary><span class="chip chip-examen">examen</span><span class="stitle">Common Criteria — ISO/IEC 15408</span></summary>
+<details class="section-block sec" id="norma-common-criteria" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Common Criteria — ISO/IEC 15408</span></summary>
 <p>Estándar técnico para evaluar la seguridad de productos TIC; es la <strong>unificación</strong> de las normativas internacionales previas en un estándar único y común reconocido a nivel mundial. Proporciona requisitos estándar de funcionalidad de seguridad + medidas de aseguramiento → los productos se evalúan de forma <strong>independiente</strong> contra normas reconocidas → se obtiene una <strong>métrica</strong> de las propiedades de seguridad.</p>
 <p><strong>Proceso de certificación:</strong></p>
 <ol>
@@ -86,7 +91,7 @@
 </ul>
 </details>
 
-<details class="section-block sec" id="norma-bs7799"><summary><span class="stitle">BS 7799</span></summary>
+<details class="section-block sec" id="norma-bs7799" open><summary><span class="stitle">BS 7799</span></summary>
 <ul>
 <li>Aparece en <strong>1995</strong>, publicada por <em>The British Standards Institution</em>, para dar a las empresas buenas prácticas de gestión de la seguridad de la información.</li>
 <li>Primero fue una guía británica (<strong>PD 0003</strong>); tras revisión pública → norma oficial <strong>BS 7799-1:1995</strong>; se le sumó <strong>BS 7799-2:1998</strong> (febrero de 1998). Al inicio solo en empresas británicas; luego se extendió a otros países.</li>
@@ -94,7 +99,7 @@
 <li><strong>Aporte histórico:</strong> antes la seguridad se veía solo como un tema técnico (contraseñas, respaldos). BS 7799 introdujo el <strong>SGSI</strong> (Sistema de Gestión de Seguridad de la Información), tratándolo como un proceso de gestión de riesgos a nivel empresarial en el que participa toda la organización. Dividió: parte 1 = código de buenas prácticas; parte 2 = especificación estricta y <strong>certificable</strong> de forma independiente (confianza comercial ante clientes y socios internacionales).</li>
 </ul></details>
 
-<details class="section-block sec" id="norma-17799"><summary><span class="stitle">ISO/IEC 17799</span></summary>
+<details class="section-block sec" id="norma-17799" open><summary><span class="stitle">ISO/IEC 17799</span></summary>
 <ul>
 <li><strong>Nombre:</strong> "Tecnología de la información — Técnicas de seguridad — Código de práctica para la gestión de la seguridad de la información".</li>
 <li><strong>Objetivos:</strong> base común internacional para que las organizaciones desarrollen sus propias normas de gestión; guía práctica para responsables de iniciar, implantar o mantener la seguridad; conjunto de controles y objetivos de control de buenas prácticas aplicables a cualquier organización.</li>
@@ -104,7 +109,7 @@
 <li><strong>Vigencia:</strong> <strong>retirada</strong> bajo el nombre 17799; sustituida el 1-jul-2007 por ISO/IEC 27002:2005, a su vez sustituida por ISO/IEC 27002:2022 (activa). Ficha: <em>iso.org/standard/39612.html</em>.</li>
 </ul></details>
 
-<details class="section-block sec" id="norma-27000"><summary><span class="chip chip-examen">examen</span><span class="stitle">Familia ISO/IEC 27000 (27000, 27001, 27002)</span></summary>
+<details class="section-block sec" id="norma-27000" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Familia ISO/IEC 27000 (27000, 27001, 27002)</span></summary>
 <p>Reúne las normas internacionales de gestión de la seguridad de la información, ciberseguridad y protección de la privacidad. Propósito: un marco para que organizaciones de cualquier tamaño y sector protejan la información que manejan (datos financieros, propiedad intelectual, información de empleados, datos de terceros).</p>
 <p><strong>ISO/IEC 27000</strong> — versión más actual del 3-jul-2026; comité <strong>ISO/IEC JTC 1/SC 27</strong>. Da la visión general de los SGSI y sus conceptos y principios; ayuda a entender el conjunto de normas antes de implementar un SGSI.</p>
 <p><strong>ISO/IEC 27001</strong> — <em>Information security, cybersecurity and privacy protection — ISMS — Requirements</em>. Versión de octubre de 2022 (3.ª edición); enmienda de 2024. <strong>Requisitos</strong> para crear, implementar, mantener y mejorar continuamente un SGSI, en cualquier tamaño/sector. Enfoque <strong>basado en riesgos</strong>: analizar qué información proteger, amenazas, vulnerabilidades explotables, consecuencias, probabilidad y controles a implementar. <strong>Es certificable</strong> (auditoría de un organismo de certificación). Cláusulas:</p>
@@ -128,7 +133,7 @@
 <p><strong>27002 no es directamente certificable</strong>: es una guía de buenas prácticas y controles que sirve de <strong>apoyo</strong> para certificarse con <strong>27001</strong>.</p>
 </details>
 
-<details class="section-block sec" id="norma-hipaa"><summary><span class="stitle">HIPAA (sector salud, EE. UU.)</span></summary>
+<details class="section-block sec" id="norma-hipaa" open><summary><span class="stitle">HIPAA (sector salud, EE. UU.)</span></summary>
 <ul>
 <li><strong>Siglas:</strong> Health Insurance Portability and Accountability Act (Ley de Portabilidad y Responsabilidad del Seguro Médico).</li>
 <li><strong>Año / lugar:</strong> ley federal de EE. UU., promulgada en 1996.</li>
@@ -140,7 +145,7 @@
 <li><strong>Vigencia:</strong> <strong>sí</strong>, legislación federal vigente en EE. UU. <em>hhs.gov/hipaa</em>.</li>
 </ul></details>
 
-<details class="section-block sec" id="norma-nist"><summary><span class="stitle">NIST</span></summary>
+<details class="section-block sec" id="norma-nist" open><summary><span class="stitle">NIST</span></summary>
 <ul>
 <li><strong>Siglas:</strong> National Institute of Standards and Technology.</li>
 <li><strong>Año / lugar:</strong> 3 de marzo de 1901, Washington D. C.</li>
@@ -152,7 +157,7 @@
 <li><strong>Vigencia:</strong> <strong>sí</strong>, agencia activa del Departamento de Comercio de EE. UU. <em>nist.gov</em>.</li>
 </ul></details>
 
-<details class="section-block sec" id="norma-cobit"><summary><span class="chip chip-examen">examen</span><span class="stitle">COBIT</span></summary>
+<details class="section-block sec" id="norma-cobit" open><summary><span class="chip chip-examen">examen</span><span class="stitle">COBIT</span></summary>
 <ul>
 <li><strong>Siglas:</strong> Control Objectives for Information and Related Technologies.</li>
 <li><strong>Año / lugar:</strong> 1996, EE. UU. (ISACA).</li>
@@ -178,8 +183,8 @@
 </ul>
 </details>
 
-<p class="empty" style="margin-top:28px">Estructurado según el <a href="index.html#tema-1" style="color:var(--indigo)">Tema 1</a> del plan.</p>
-
+<p class="empty" style="margin-top:28px">Estructurado según el <a href="tema-1.html" style="color:var(--indigo)">Tema 1</a> del plan.</p>
+<!--lx:abajo--><div class="lx-pie"><a href="clase-01.html">← Clase 01</a><button type="button" data-lx="leida" data-pagina="clase-02">Marcar como estudiada</button><a href="clase-03.html">Clase 03 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

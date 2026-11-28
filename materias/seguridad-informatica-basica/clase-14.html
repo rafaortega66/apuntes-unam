@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Volver a SIB</a>
 <div class="detail-head" style="border-color:#E8735C">
@@ -19,8 +21,75 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase14.m4a</code>, 19 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase14-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase14-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c14-malware">Ataques basados en malware</a></li><li><a href="#c14-fisicos">Ataques físicos</a></li><li><a href="#c14-accion">Medidas según su acción</a></li><li><a href="#c14-mecanismos">Mecanismos de seguridad y su relación con los servicios</a></li><li><a href="#c14-clasificaciones">Las cuatro clasificaciones de los mecanismos</a></li><li><a href="#c14-ejercicio">Ejercicio en parejas: clasificar 15 mecanismos</a></li></ol></nav>
+<details class="section-block sec lx-txt" id="c14-apuntes"><summary><span class="stitle">✍️ Mis apuntes de esta clase (.txt)</span></summary>
+<pre>4. Ataques Basados en Malware
+-Troyanos	-Ransomware		-Spyware	-Rootkits
+Algunas técnicas de mitigación: antivirus y Antimalware, Lista Blanca de Aplicaciones. Control de dispositivos USB.
 
-<details class="section-block sec" id="c14-examen" open><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
+5. Ataques Físicos
+-Robo de Dispositivos	-Keyloggers Hardware	-Inyección de Hardware Malicioso
+Algunas técnincas de mitigación: Control de Acceso Físico, Cifrado de Dispositivos, Bloqueo Automático de Sesión.
+
+Para mitigar las técnicas de intrusión en seguridad informática, es esencial implementar una combinación de medidad preventivas, correctivas y de monitoreo.
+
+Mecanismos de Seguridad
+
+Un mecanismo de seguridad (también llamado herramientas de seguridad o control) es una técnica, recomendación, actividad, consideración, objeto, animal o persona que se utiliza para implementar uno o varios servicios de seguridad, resumiendo: Es todo aquello que implementa varios servicios básicos de seguridad o combinaciones de estos servicios básicos.
+
+Por lo que los mecanismos de seguridad contestan la tercera pregunta de seguridad: ¿Cómo lo voy a proteger?
+
+Es importante considerar que no existe un único mecanismo capaz de proveer todos los servicios, por lo que, la relación entre los servicios de seguridad y los mecanismos de seguridad se observan en la siguiente tabla:
+----------------------------------------------------
+Servicios de seguridad 	| Mecanismos de seguridad	|
+			1		   	|			1			 	|
+			1			|			N 			 	|
+			N 			|			1				|
+			N 			|			M 				|
+-----------------------------------------------------
+
+
+---------------
+-Clasificación-
+---------------
+1.-Por el tipo de servicio que im plementa
+a)Confidencialidad 	b)Integridad 		c)Disponibilidad 	d)No repudio
+e)Autenticación		f)Control de accedo
+
+2.-Por su grado de importancia
+a)Requeridos: necesario. 
+b)Discrecionales: complementarios.
+
+3.-Por la cobertura o especificación
+a)Generales / Generalizados		b)Específicos (Modelo OSI)
+
+4.-Por su acción/actividad
+a)Preventivos		b)Correctivos	c)Detectores/Detectives		d)Disuasivos
+
+Diagrama en cuaderno***
+
+EJERCICIO DE CLASE EN PAREJAS
+Indique de qué tipo son los siguientes (considere las clasificaciones vistas), justifique brevemente su respuesta
+1.-Firma Digital
+2.-Candado
+3.-Chip en animales
+4.-Rejas en las ventanas
+5.-Vacuna contra el sarampión
+6.-Reglamentos
+7.-Lentes obscuros
+8.-Ingerir alimentos ricos en calcio
+9.-Beber agua sin exceder el límite
+10.-Limitar la ingesta de carbohidratos
+11.-Contraseñas
+12.-Uso de firewalls
+13.-Uso de VPN
+14.-Uso de cámaras de vigilancia
+15.-Empleo de penicilina.</pre>
+<p><a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase14-2026-10-15.txt" target="_blank">Abrir el archivo .txt</a></p>
+</details><!--/lx:arriba-->
+
+<details class="section-block sec" id="c14-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
 <li><strong>Las 4 clasificaciones de los mecanismos de seguridad.</strong><span class="evid">Evidencia: son el marco de la clase y la base del ejercicio entregable.</span></li>
 <li><strong>Preventivo (vacuna) frente a correctivo (penicilina).</strong><span class="evid">Evidencia: fue el ejemplo central para distinguir las acciones.</span></li>
@@ -30,7 +99,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c14-malware"><summary><span class="stitle">1 · Ataques basados en malware</span></summary>
+<details class="section-block sec" id="c14-malware" open><summary><span class="stitle">1 · Ataques basados en malware</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Programas o código malicioso (<em>malicious software</em>) hechos para infiltrarse, alterar o comprometer equipos e infraestructura lógica.</p>
@@ -49,7 +118,7 @@
 <div class="errores"><p><strong>Errores comunes:</strong> dejar credenciales por defecto (admin/admin) o contraseñas iguales al usuario o «1234»; creer que más antivirus es más protección.</p></div>
 </details>
 
-<details class="section-block sec" id="c14-fisicos"><summary><span class="stitle">2 · Ataques físicos</span></summary>
+<details class="section-block sec" id="c14-fisicos" open><summary><span class="stitle">2 · Ataques físicos</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Amenazas a los equipos, edificios e infraestructura tangible, y sus controles.</p>
@@ -62,7 +131,7 @@
 <div class="errores"><p><strong>Error común:</strong> cuidar mucho el servidor por software y dejar abierta la puerta del site.</p></div>
 </details>
 
-<details class="section-block sec" id="c14-accion"><summary><span class="stitle">3 · Medidas según su acción</span></summary>
+<details class="section-block sec" id="c14-accion" open><summary><span class="stitle">3 · Medidas según su acción</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Clasificar las medidas según cuándo y cómo actúan frente al incidente.</p>
@@ -80,7 +149,18 @@
 <div class="errores"><p><strong>Error común:</strong> decir en el examen que el ciclo PDCA se aplica «solo cuando hay auditorías»; es mejora continua.</p></div>
 </details>
 
-<details class="section-block sec" id="c14-mecanismos"><summary><span class="stitle">4 · Mecanismos de seguridad y su relación con los servicios</span></summary>
+<details class="section-block sec" id="c14-mecanismos" open><summary><span class="stitle">4 · Mecanismos de seguridad y su relación con los servicios</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Mecanismo de seguridad</strong> (herramienta de seguridad o control): técnica, recomendación, actividad, consideración, objeto, animal o persona que se utiliza para implementar uno o varios servicios de seguridad.</li>
+<li>Contesta la 3.ª pregunta: <strong>¿cómo lo voy a proteger?</strong></li>
+<li>No existe un único mecanismo que provea todos los servicios.</li>
+</ul>
+<table>
+<tr><th>Servicios</th><th>Mecanismos</th></tr>
+<tr><td>1</td><td>1</td></tr><tr><td>1</td><td>N</td></tr><tr><td>N</td><td>1</td></tr><tr><td>N</td><td>M</td></tr>
+</table>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Un mecanismo de seguridad (herramienta o control) es cualquier aplicación, técnica, recomendación, actividad, consideración, objeto, animal o persona, o combinación de ellos, que se usa para implementar uno o varios servicios de seguridad. Responde a la tercera pregunta del esquema: <strong>¿cómo lo voy a proteger?</strong></p>
@@ -98,7 +178,16 @@
 <div class="errores"><p><strong>Error común:</strong> comprar herramientas caras sin analizar antes qué necesidad cubren.</p></div>
 </details>
 
-<details class="section-block sec" id="c14-clasificaciones"><summary><span class="stitle">5 · Las cuatro clasificaciones de los mecanismos</span></summary>
+<details class="section-block sec" id="c14-clasificaciones" open><summary><span class="stitle">5 · Las cuatro clasificaciones de los mecanismos</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ol>
+<li><strong>Por el servicio que implementa:</strong> confidencialidad, integridad, disponibilidad, no repudio, autenticación, control de acceso.</li>
+<li><strong>Por su grado de importancia:</strong> requeridos (necesarios) · discrecionales (complementarios).</li>
+<li><strong>Por la cobertura o especificación:</strong> generales/generalizados · específicos (modelo OSI).</li>
+<li><strong>Por su acción:</strong> preventivos · correctivos · detectores (detectivos) · disuasivos.</li>
+</ol>
+<p>En tu .txt anotaste «diagrama en cuaderno»: repásalo ahí.</p>
+</div><!--/lx:caja-->
 <ol>
 <li><strong>Por el servicio que implementa:</strong> confidencialidad, integridad, disponibilidad, no repudio, autenticación, control de acceso.</li>
 <li><strong>Por su importancia:</strong> <strong>requeridos</strong> (mínimo indispensable: la puerta y su chapa) y <strong>discrecionales</strong> (complementarios: dos chapas extra).</li>
@@ -107,7 +196,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c14-ejercicio"><summary><span class="stitle">6 · Ejercicio en parejas: clasificar 15 mecanismos</span></summary>
+<details class="section-block sec" id="c14-ejercicio" open><summary><span class="stitle">6 · Ejercicio en parejas: clasificar 15 mecanismos</span></summary>
 <p>Respuestas que dieron las parejas en clase, según NotebookLM; no son una clave oficial, y en varias se aceptó más de una opción con su justificación (<a href="tareas.html#SIB-EC04">SIB-EC04</a>).</p>
 <table><thead><tr><th>Mecanismo</th><th>Servicio</th><th>Importancia</th><th>Cobertura</th><th>Acción</th></tr></thead><tbody>
 <tr><td>Firma digital</td><td>Autenticación / no repudio</td><td>Requerido</td><td>Específico</td><td>Preventivo</td></tr>
@@ -160,7 +249,7 @@
 <li>Mecanismo = lo que implementa uno o varios servicios; responde «¿cómo lo voy a proteger?».</li>
 <li>Clasificaciones: servicio · requerido/discrecional · general/específico (OSI) · preventivo/correctivo/detector/disuasivo.</li>
 </ul></div>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-13.html">← Clase 13</a><button type="button" data-lx="leida" data-pagina="clase-14">Marcar como estudiada</button><a href="actividad-01.html">Actividad 1 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 20</h2>
@@ -18,8 +20,86 @@
   <p class="prof">📝 <a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase20-2026-11-12.txt" target="_blank">Apuntes de la clase: texto original (TXT)</a></p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase20-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase20-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#c20-repaso">Repaso y la regla de evidencias</a></li><li><a href="#c20-costos">La desigualdad de costos en seguridad</a></li><li><a href="#c20-criticos">Gestión de riesgos: infraestructuras y procesos críticos y escenarios</a></li><li><a href="#c20-tecnicas">Cinco técnicas rápidas para analizar riesgos</a></li><li><a href="#c20-matriz">La matriz de riesgos (enfoque NIST)</a></li><li><a href="#c20-ejercicio">Ejercicio individual: análisis de riesgos del salón</a></li></ol></nav>
+<details class="section-block sec lx-txt" id="c20-apuntes"><summary><span class="stitle">✍️ Mis apuntes de esta clase (.txt)</span></summary>
+<pre>En cualquier análisis del riesgo deben tomarse en cuenta tres costos o valores fundamentales;
 
-<details class="section-block sec" id="c20-examen" open><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
+1.-Costo del sistema informático o recursos (Cr)
+2.-Costo de los medios necesarios para atacat (Ca)
+3.-Costo de las medidas de seguridad necesarias (Cs)
+
+Para que la política de seguridad del sistema sea lógica, debe cumplirse la siguiente relación:
+
+Ca&gt;Cr&gt;Cs
+
+Gestión de Riesgos
+Enfoque estructurado para manejar las amenazas y vulnerabilidades relacionadas con los bienes a través de una serie de actividades que incluyen la identificación, y el análisis y la evaluación de riesgo, para luego establecer las estrategias de su tratamiento utilizando recursos de la organización.
+
+Proceso Crítico
+Se trata de aquellas actividades que una organización no puede dejar de llevar a cabo bajo ningún escenario de emergencia mayor. Es de suma importancia determinar el impacto al momento de que se presente alguna eventualidad en los procesos críticos.
+
+
+Escenarios de riesgo(s)
+-Descripción, análisis del entorno, describiendo detalladamente lo que puede suceder.
+-Identificar amenazas y vulnerabilidades. Decidir cambios, herramientas, etc. para sobrellevar o salir de la eventualidad.
+
+Técnicas rápidas que se emplean para evaluar los riesgos de un proyecto o un proceso
+1.-What if (¿Qué pasaría si...?)
+	Se forumlan preguntas que ayuden a visibilizar posibles problemas.
+2.-Análisis preliminar de riesgos (APR)
+	-Se utiliza para identificar posibles riesgos cuando el proyecto apenas está comenzando.
+	-Asentarlos en algún documento para que existan precedentes.
+3.-Cinco porqués
+	Se indica el problema y se plantean 5 preguntas relacionadas con él y se buscan las respuestas.
+4.-FMEA (Failure Mode and Effective Analysis - Análisis de Modo de Fallas y Efectos)
+	Consiste en identificar, clasificar y eliminar las fallas de los proyectos o de los procesos antes de que estas ocurran. La puntuación de los riesgog se determina teniendo en cuenta tres criterios: Frecuencia, gravedad y detección.
+5.-Lista de chequeo (checklist)(Listas de verificación)
+	Verifica que las medidas preventivas de los procesos de análisis y riesgo están siendo adoptadas. Se crea una lista con todos los riesgos que se han identificado y sus recomendaciones de prevención correspondientes. Frente a cada ítem se debe llenar una casilla con las tareas que ya fueron hechas y las que no.
+
+-------------------
+-Matriz De Riesgos-
+-------------------
+Los riesgos altos deben ir en rojo, los moderados en amarillo (ámbar) y los bajos en verde, también se pueden usar colores estrechamente ligados a ellos.
+
+El nivel de riesgo está dado por la fórmula:
+	
+	Probabilidad X Impactos = Nivel de Riesgo
+
+IMPACTO: ¿Que tan severos serían los resultados si ocurrieran los riesgos?
+PROBABILIDAD: ¿Cuál es la probabilidad de que ocurra el riesgo?
+
+											IMPACTO
+PROBABILIDAD	|---------------------------------------------------------------------------------------|
+				|				 | 1)Insignificante  2)Menor  3)Moderado  4)Importante   5)Catastrófico |
+				|5)Muy Probable  |        5			    10		  15		    20			    25      |
+				|4)Probable      |        4              8        12            16              20      |
+				|3)Posible       |        3              6         9            12              15      |
+				|2)No es posible |		  2              4         6             8              10      |
+				|1)Improbable    |        1              2         3             4               5      |
+				-------------------------------------------------------------------------------------------
+
+Rangos:
+Bajo (1-5): es probable que los eventos de bajo riesgo no sucedan y, si suceden, no tendrán consecuencias negativas.
+Medio (6-12): son una molestia y pueden causar contratiempos.
+Alto (15-25): tiene consecuencias graves.
+
+-----------
+-EJERCICIO-
+-----------
+Aplicar los conceptos de análisis de riesgo para evaluar y proponer estrategias de mitigación en el salón de clases
+
+1) Realizar el análisis de riesgos contemplando las fases generales
+	a) Definir 2 procesos críticos dentro del salón de clases
+	b) Identificar al menos 5 activos
+	c) Identificar al menos 2 amenazas y 2 vulnerabilidades de cada activo
+	d) Identificar al menos 2 escenarios de riesgo
+
+Realizar la evaluación y tratamiento del riesgo de solo 1 escenario de riesgo, indique de las 5 técnicas vistas cuál empleó y desarróllela, incluya su matriz de riesgo.</pre>
+<p><a href="../../decimo/SIB/SIB-Apuntes/SIB-Apuntes-Clase20-2026-11-12.txt" target="_blank">Abrir el archivo .txt</a></p>
+</details><!--/lx:arriba-->
+
+<details class="section-block sec" id="c20-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
 <li><strong>La desigualdad de costos: ataque, valor del bien y protección.</strong><span class="evid">Evidencia: la proyectó, la ligó con el tiempo, dinero y esfuerzo de la clase anterior y la ilustró con números.</span></li>
 <li><strong>Construir una matriz de riesgos (probabilidad × impacto, rangos excluyentes) y detectar sus errores.</strong><span class="evid">Evidencia: fue el bloque central, entró en el ejercicio y anunció otro ejercicio de esto.</span></li>
@@ -29,7 +109,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="c20-repaso"><summary><span class="stitle">1 · Repaso y la regla de evidencias</span></summary>
+<details class="section-block sec" id="c20-repaso" open><summary><span class="stitle">1 · Repaso y la regla de evidencias</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Los alumnos recordaron lo de la Clase 19: cuantitativo contra cualitativo, activo, riesgo, aceptación y análisis, cada cuándo se hace, las tres preguntas, tablas de frecuencia, entrevistas, cuestionarios y checklists con apoyo de la dirección.</p>
@@ -38,7 +118,11 @@
 </div>
 </details>
 
-<details class="section-block sec" id="c20-costos"><summary><span class="stitle">2 · La desigualdad de costos en seguridad</span></summary>
+<details class="section-block sec" id="c20-costos" open><summary><span class="stitle">2 · La desigualdad de costos en seguridad</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul><li><strong>Cr</strong>: costo del sistema informático o recursos.</li><li><strong>Ca</strong>: costo de los medios para atacar.</li><li><strong>Cs</strong>: costo de las medidas de seguridad.</li></ul>
+<p class="lx-formula">Ca &gt; Cr &gt; Cs</p>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p><strong>Costo del ataque &gt; valor del bien &gt; costo de la protección.</strong> Al atacante le debe costar más (en dinero, tiempo y esfuerzo) que lo que obtendría, y la protección no debe costar más que el bien.</p>
@@ -55,7 +139,14 @@
 <div class="errores"><p><strong>Errores comunes:</strong> pensar solo en el dinero y olvidar el tiempo, el esfuerzo y el personal clave.</p></div>
 </details>
 
-<details class="section-block sec" id="c20-criticos"><summary><span class="stitle">3 · Gestión de riesgos: infraestructuras y procesos críticos y escenarios</span></summary>
+<details class="section-block sec" id="c20-criticos" open><summary><span class="stitle">3 · Gestión de riesgos: infraestructuras y procesos críticos y escenarios</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ul>
+<li><strong>Gestión de riesgos:</strong> enfoque estructurado para manejar amenazas y vulnerabilidades de los bienes mediante identificación, análisis y evaluación del riesgo, para establecer estrategias de tratamiento con recursos de la organización.</li>
+<li><strong>Proceso crítico:</strong> actividad que la organización no puede dejar de hacer bajo ningún escenario de emergencia mayor.</li>
+<li><strong>Escenario de riesgo:</strong> descripción y análisis del entorno detallando lo que puede suceder; identificar amenazas y vulnerabilidades y decidir cambios o herramientas.</li>
+</ul>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p><strong>Gestión de riesgos:</strong> administrar los riesgos detectados (quién los maneja y cómo se recupera la organización). <strong>Infraestructuras críticas:</strong> lo vital para que operen los procesos. <strong>Procesos críticos:</strong> actividades que no pueden dejar de hacerse. <strong>Escenarios de riesgo:</strong> descripción detallada de qué pasaría si se materializa un riesgo.</p>
@@ -69,7 +160,16 @@
 <div class="errores"><p><strong>Errores comunes:</strong> escribir un escenario de una sola frase («se va el gas»).</p></div>
 </details>
 
-<details class="section-block sec" id="c20-tecnicas"><summary><span class="stitle">4 · Cinco técnicas rápidas para analizar riesgos</span></summary>
+<details class="section-block sec" id="c20-tecnicas" open><summary><span class="stitle">4 · Cinco técnicas rápidas para analizar riesgos</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<ol>
+<li><strong>What if:</strong> preguntas «¿qué pasaría si…?» para visibilizar problemas.</li>
+<li><strong>APR (análisis preliminar):</strong> identificar riesgos cuando el proyecto apenas comienza y asentarlos en un documento.</li>
+<li><strong>Cinco porqués:</strong> se indica el problema, se plantean 5 preguntas y se buscan respuestas.</li>
+<li><strong>FMEA</strong> (análisis de modo de fallas y efectos): identificar, clasificar y eliminar fallas antes de que ocurran; se puntúa por <strong>frecuencia, gravedad y detección</strong>.</li>
+<li><strong>Checklist:</strong> verifica que las medidas preventivas se adopten; lista de riesgos y recomendaciones con casilla de hecho / no hecho.</li>
+</ol>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>What if, Análisis Preliminar de Riesgos (APR), los cinco porqués, FMEA y listas de verificación.</p>
@@ -90,7 +190,20 @@
 <div class="errores"><p><strong>Errores comunes:</strong> usar más o menos de cinco preguntas y llamarlo cinco porqués; checklists ambiguos sin incisos; comunicar riesgos de palabra; analizar en solitario.</p></div>
 </details>
 
-<details class="section-block sec" id="c20-matriz"><summary><span class="stitle">5 · La matriz de riesgos (enfoque NIST)</span></summary>
+<details class="section-block sec" id="c20-matriz" open><summary><span class="stitle">5 · La matriz de riesgos (enfoque NIST)</span></summary>
+<!--lx:caja--><div class="lx-caja"><div class="lx-caja-t">📌 Como está en tus apuntes (lo que presentó en clase)</div>
+<p class="lx-formula">Nivel de riesgo = Probabilidad × Impacto</p>
+<table>
+<tr><th>Prob. \ Impacto</th><th>1 Insignificante</th><th>2 Menor</th><th>3 Moderado</th><th>4 Importante</th><th>5 Catastrófico</th></tr>
+<tr><td>5 Muy probable</td><td class="b">5</td><td class="m">10</td><td class="a">15</td><td class="a">20</td><td class="a">25</td></tr>
+<tr><td>4 Probable</td><td class="b">4</td><td class="m">8</td><td class="m">12</td><td class="a">16</td><td class="a">20</td></tr>
+<tr><td>3 Posible</td><td class="b">3</td><td class="m">6</td><td class="m">9</td><td class="m">12</td><td class="a">15</td></tr>
+<tr><td>2 No es posible</td><td class="b">2</td><td class="b">4</td><td class="m">6</td><td class="m">8</td><td class="m">10</td></tr>
+<tr><td>1 Improbable</td><td class="b">1</td><td class="b">2</td><td class="b">3</td><td class="b">4</td><td class="b">5</td></tr>
+</table>
+<ul><li><strong>Bajo (1–5), verde:</strong> probablemente no sucedan y, si suceden, sin consecuencias negativas.</li><li><strong>Medio (6–12), amarillo:</strong> molestia, contratiempos.</li><li><strong>Alto (15–25), rojo:</strong> consecuencias graves.</li></ul>
+<p><strong>«¿Qué tan severo?»</strong> = impacto. <strong>«¿Qué tan probable?»</strong> = probabilidad.</p>
+</div><!--/lx:caja-->
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Tabla donde el nivel de riesgo = <strong>probabilidad × impacto</strong>, con rangos numéricos asociados a colores.</p>
@@ -113,7 +226,7 @@
 <div class="errores"><p><strong>Errores comunes:</strong> los tres anteriores.</p></div>
 </details>
 
-<details class="section-block sec" id="c20-ejercicio"><summary><span class="stitle">6 · Ejercicio individual: análisis de riesgos del salón</span></summary>
+<details class="section-block sec" id="c20-ejercicio" open><summary><span class="stitle">6 · Ejercicio individual: análisis de riesgos del salón</span></summary>
 <div class="concepto">
 <span class="lbl">Qué es</span>
 <p>Actividad de una hora en hoja blanca («Ejercicio de clase», fecha 12, nombre y número de cuenta) sobre el propio salón.</p>
@@ -153,7 +266,7 @@
 <li>What if, APR (antes y después), cinco porqués (exactamente 5), FMEA (frecuencia, gravedad, detección), checklist (Sí/No con incisos).</li>
 <li>Matriz: probabilidad × impacto; colores NIST; rangos sin traslape (1–5 verde, 6–12 amarillo, 15–25 rojo); siempre con números.</li>
 </ul></div>
-
+<!--lx:abajo--><div class="lx-pie"><a href="clase-19.html">← Clase 19</a><button type="button" data-lx="leida" data-pagina="clase-20">Marcar como estudiada</button><a href="clase-21.html">Clase 21 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>

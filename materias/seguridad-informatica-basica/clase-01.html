@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="../../assets/style.css?v=20261110a">
 <script>try{document.documentElement.dataset.view=localStorage.getItem('apuntes-view-v2')||'clase'}catch(e){document.documentElement.dataset.view='clase'}</script>
 <script src="../../assets/app.js?v=20261103a" defer></script>
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128a">
+<script src="../../assets/lector.js?v=20261128a" defer></script>
 </head>
-<body>
+<body class="lector">
 <div class="wrap">
 <a class="back" href="index.html">← Seguridad Informática Básica</a>
 <div class="detail-head" style="border-color:#E8735C"><h2>Clase 01</h2>
@@ -17,7 +19,9 @@
   <p class="prof">Fuente: NotebookLM, audio <code>SIB-Clase1.m4a</code>, verificado contra el cuaderno del 26 oct 2026.</p>
 </div>
 <div class="files" id="guia-estudio-pdf"><a class="btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase01-resumen.pdf" target="_blank">📄 Guía de estudio (PDF): apuntes completos + resumen para estudiar</a> <a class="btn mapa-btn" href="../../decimo/SIB/SIB-Resumenes/SIB-Clase01-mapa.pdf" target="_blank">🗺️ Mapa conceptual (PDF)</a></div>
-
+<!--lx:arriba--><div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase" class="on">Por clase</a><a href="por-tema.html">Por tema</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<nav class="lx-indice"><strong>En esta clase</strong><ol><li><a href="#repaso-perdidas-riesgo-esquema">Repaso: pérdidas, riesgo y esquema de seguridad</a></li><li><a href="#ciclo-ptca-pdca">Ciclo de vida de la seguridad — PTCA / PDCA</a></li><li><a href="#auditorias">Auditorías</a></li><li><a href="#hallazgos">Tipos de hallazgo de una auditoría</a></li><li><a href="#principios">Principios y reflexiones de seguridad</a></li></ol></nav>
+<p class="lx-sin">✍️ No hay .txt tuyo de esta clase.</p><!--/lx:arriba-->
 
 <details class="section-block sec" id="c1-examen"><summary><span class="stitle">🎯 Lo que probablemente viene en el examen</span></summary>
 <ol class="examen-lista">
@@ -29,7 +33,7 @@
 </ol>
 </details>
 
-<details class="section-block sec" id="repaso-perdidas-riesgo-esquema"><summary><span class="stitle">Repaso: pérdidas, riesgo y esquema de seguridad</span></summary>
+<details class="section-block sec" id="repaso-perdidas-riesgo-esquema" open><summary><span class="stitle">Repaso: pérdidas, riesgo y esquema de seguridad</span></summary>
 <ul>
 <li><strong>Tipos de pérdida:</strong> <em>parcial</em> <em>[inaudible: no se profundiza]</em>; <strong>nula</strong> = sí hay pérdida pero es insignificante para la empresa ("sí me dolió, pero no me va a impactar tanto").</li>
 <li><strong>Riesgo</strong> = <em>"la posibilidad de cualquier daño o pérdida"</em>.</li>
@@ -47,7 +51,7 @@ Si no se responden conscientemente, las acciones de seguridad no sirven.</li>
 </div>
 </details>
 
-<details class="section-block sec" id="ciclo-ptca-pdca"><summary><span class="stitle">Ciclo de vida de la seguridad — PTCA / PDCA</span></summary>
+<details class="section-block sec" id="ciclo-ptca-pdca" open><summary><span class="stitle">Ciclo de vida de la seguridad — PTCA / PDCA</span></summary>
 <p>Viene de la gestión de calidad ("el padre de la calidad" <em>[inaudible: Deming]</em>): toda calidad tiene oportunidades de mejora → la seguridad no es estática, es un <strong>proceso dinámico</strong>. En español se enuncia como <strong>ciclo PTCA</strong>.</p>
 <table><thead><tr><th>Fase</th><th>Qué se hace</th></tr></thead><tbody>
 <tr><td><strong>P — Planear</strong></td><td>Jerarquizar los bienes, analizar qué les puede pasar y decidir cómo protegerlos. Se diseña el plan / esquema: recursos humanos, presupuesto, metodologías. <em>(Ej.: un sismo sin plan → reacción desordenada; la alerta sísmica que un extranjero no entiende.)</em></td></tr>
@@ -63,7 +67,7 @@ Si no se responden conscientemente, las acciones de seguridad no sirven.</li>
 </div>
 </details>
 
-<details class="section-block sec" id="auditorias"><summary><span class="chip chip-examen">examen</span><span class="stitle">Auditorías</span></summary>
+<details class="section-block sec" id="auditorias" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Auditorías</span></summary>
 <p>Herramienta para verificar que los ciclos y esquemas se ejecutan según los estándares. <strong>Frecuencia:</strong> mínimo 2 al año (ideal cada 6 meses; en la práctica 4–5).</p>
 <p><strong>Interna (1.er nivel):</strong> la hace la propia organización, sin pagar a externos. La ejecuta alguien de la empresa que conozca los estándares pero que <strong>no trabaje a diario con el auditado</strong>. Herramientas: <em>checklist</em>, charlas guiadas sobre el flujo de trabajo, preguntas directas a un empleado específico para comprobar su conocimiento. <em>(Ej.: en la UNAM, que personal de FES Aragón audite una dependencia de CU sigue siendo interna — misma legislación universitaria.)</em></p>
 <p><strong>Externa (2.º y 3.er nivel):</strong> la hace una autoridad certificadora externa que domina los estándares pero no pertenece a la organización.</p>
@@ -76,7 +80,7 @@ Si no se responden conscientemente, las acciones de seguridad no sirven.</li>
 <p><strong>Estándar del curso:</strong> ISO/IEC 27002 <em>[inaudible: "27,2", probablemente 27001/27002]</em>.</p>
 </details>
 
-<details class="section-block sec" id="hallazgos"><summary><span class="chip chip-examen">examen</span><span class="stitle">Tipos de hallazgo de una auditoría</span></summary>
+<details class="section-block sec" id="hallazgos" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Tipos de hallazgo de una auditoría</span></summary>
 <ol>
 <li><strong>Oportunidad de mejora</strong> — el más favorable. El proceso funciona; el auditor solo recomienda optimizarlo. La empresa decide si lo aplica según su contexto técnico y financiero. <em>(Ej.: sugerir digitalizar formatos en papel; la empresa puede justificar no hacerlo si las PC se sobrecalientan o no hay espacio, y eso no la perjudica.)</em></li>
 <li><strong>Observación</strong> — algo se hace mal pero no afecta la viabilidad del proceso. Es una <strong>inconsistencia entre lo que la organización documentó que hace y lo que realmente ejecuta</strong>. <em>(Ej.: el manual exige 1 capacitación anual; en la carpeta de evidencias están las de 2025 pero faltan las de 2026 → observación por falta de evidencia; se resuelve justificando que ya están programadas.)</em></li>
@@ -119,7 +123,7 @@ Si no se responden conscientemente, las acciones de seguridad no sirven.</li>
 <p><strong>Ejemplo — las 50 cerraduras y el principio de profundidad:</strong> poner 50 chapas en la puerta y barrotes en las ventanas reduce la vulnerabilidad ante robo, pero <strong>maximiza</strong> la vulnerabilidad de <em>evacuación</em> ante un sismo o incendio (no puedes salir a tiempo). Un control mal balanceado crea nuevas vulnerabilidades.</p>
 </details>
 
-<details class="section-block sec" id="principios"><summary><span class="chip chip-examen">examen</span><span class="stitle">Principios y reflexiones de seguridad</span></summary>
+<details class="section-block sec" id="principios" open><summary><span class="chip chip-examen">examen</span><span class="stitle">Principios y reflexiones de seguridad</span></summary>
 <ul>
 <li><strong>No hay seguridad al 100 %.</strong> Siempre queda un riesgo remanente porque todos los bienes —incluidas las personas— tienen vulnerabilidades intrínsecas.</li>
 <li><strong>La seguridad es una inversión, no un gasto.</strong> Diseñar con redundancia (p. ej. 2 administradores en vez de 1) previene incidentes críticos y ahorra costos correctivos. Bien diseñada, las fallas de infraestructura son <strong>transparentes</strong> para el usuario final.</li>
@@ -158,8 +162,8 @@ Si no se responden conscientemente, las acciones de seguridad no sirven.</li>
 </ul>
 </details>
 
-<p class="empty" style="margin-top:28px">Estructurado seg&uacute;n el <a href="index.html#tema-1" style="color:var(--indigo)">Tema 1</a> del plan.</p>
-
+<p class="empty" style="margin-top:28px">Estructurado seg&uacute;n el <a href="tema-1.html" style="color:var(--indigo)">Tema 1</a> del plan.</p>
+<!--lx:abajo--><div class="lx-pie"><span></span><button type="button" data-lx="leida" data-pagina="clase-01">Marcar como estudiada</button><a href="clase-02.html">Clase 02 →</a></div><!--/lx:abajo-->
 </div>
 </body>
 </html>
