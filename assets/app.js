@@ -129,37 +129,15 @@
   };
 
   // ================= Barra superior fija =================
+  // La portada no lleva barra: solo el título y las materias.
   function initTopBar() {
+    if (document.body.classList.contains('portada')) return;
     var bar = document.createElement('div');
     bar.className = 'topbar';
     bar.innerHTML =
-      '<a class="tb-brand" href="' + SITE_ROOT + 'index.html">Apuntes<span class="dot">.</span></a>' +
-      '<div class="tb-right"><a class="tb-link tb-pendientes" href="' + SITE_ROOT + 'pendientes.html">📌 Pendientes<span class="tb-badge" style="display:none"></span></a></div>';
+      '<a class="tb-brand" href="' + SITE_ROOT + 'index.html">Apuntes<span class="dot">.</span></a>';
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('has-topbar');
-    var badge = bar.querySelector('.tb-badge');
-    Pend.onChange(function () {
-      var n = Pend.vigentes().filter(function (it) {
-        return it.vence && (new Date(it.vence).getTime() - Pend.now()) < 48 * 3600000;
-      }).length;
-      badge.textContent = n;
-      badge.style.display = n ? 'inline-block' : 'none';
-    });
-  }
-
-  // ================= Panel de pendientes (portada) =================
-  function initHomePendientes() {
-    var mount = document.getElementById('pend-carousel');
-    if (!mount) return;
-    Pend.onChange(function () {
-      var hoy = Pend.dayKey(Pend.now());
-      var v = Pend.vigentes().filter(function (it) { return it.vence && Pend.dayKey(new Date(it.vence).getTime()) === hoy; });
-      var otros = Pend.vigentes().filter(function (it) { return v.indexOf(it) < 0; }).length;
-      var ver = '<a class="pend-ver-mas" href="' + SITE_ROOT + 'pendientes.html">' + (otros ? 'Ver más (' + otros + ') →' : 'Ver todo →') + '</a>';
-      mount.innerHTML =
-        '<div class="pend-carousel-head"><h2>📌 Vencen hoy</h2>' + ver + '</div>' +
-        (v.length ? v.map(function (it) { return Pend.cardHtml(it, true); }).join('') : '<p class="pend-empty">Nada vence hoy. 🎉</p>');
-    });
   }
 
   // ================= Página de pendientes =================
@@ -376,7 +354,6 @@
 
   function init() {
     initTopBar();
-    initHomePendientes();
     initPendientesPage();
     Pend.load();
     setInterval(Pend.tick, 30000);

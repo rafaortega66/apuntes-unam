@@ -357,22 +357,13 @@ ASI además tiene `examen-final.html`, hecha a mano (repaso del examen del 18 no
 A petición del usuario (ya solo queda el final de SIB) se quitó el tablero de la portada: su código en
 `assets/app.js` y `assets/style.css` y los datos `assets/trabajo.json`. Está en el historial de git.
 
-## Sección global "Pendientes" — oculta (29 sep 2026)
+## Portada mínima y «Pendientes» sin enlazar (28 nov 2026)
 
-A petición del usuario se quitó de la interfaz el enlace 📌 Pendientes de la
-barra superior y el carrusel de la portada (`assets/app.js`, `index.html`).
-`pendientes.html` y `assets/pendientes.json` **se conservaron sin enlazar** para
-restaurarlos cuando el usuario lo pida (`git log` tiene la versión anterior).
-Las secciones "Pendiente / próxima clase" dentro de cada `clase-NN.html` siguen
-siendo parte de la plantilla de apuntes y no se tocaron.
-
-## Memoria persistente (fuera de este repo)
-
-Hay memoria de proyecto en
-`/Users/rafa/.claude/projects/-Users-rafa-Desktop-site/memory/` que
-complementa esto con contexto de sesión a sesión (quién es el usuario, su
-equipo/proveedor asignado en cada proyecto, etc.) — revisarla al inicio pero
-tratar este `CLAUDE.md` como la referencia estructural definitiva del repo.
+A petición del usuario la portada **solo tiene el título «Apuntes» y las materias** (`body.portada`: sin barra
+superior, subtítulo, enlaces, «Vencen hoy» ni botón de búsqueda). No agregarle nada sin que lo pida. El enlace
+📌 Pendientes se quitó también de la barra de las demás páginas. `pendientes.html`, `assets/pendientes.json`,
+`progreso.html` y `guias-finales.html` **se conservan sin enlazar desde la portada** (`git log` tiene la versión anterior).
+Las secciones "Pendiente / próxima clase" dentro de cada `clase-NN.html` siguen siendo parte de la plantilla.
 
 ## Estado de las tareas: dónde nos quedamos (leer al empezar, actualizar al terminar)
 
