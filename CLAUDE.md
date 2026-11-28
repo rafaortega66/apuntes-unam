@@ -337,7 +337,7 @@ Sus `index/material/entregas` se mantienen.
 
 El usuario reprobó los dos parciales de SIB; **final: martes 1 dic 2026, 9:00, Lab. de Redes y Seguridad (Q208)**
 (correo de la Dra. Quezada, 26 nov). `python3 scripts/build_sib_lector.py` mejora las páginas de clase (barra de lectura,
-índice, `.txt` desplegable, recuadros) y genera `por-tema.html`, `tema-1…6.html` y `listas.html` — **no editar esas a mano**;
+índice, `.txt` desplegable, recuadros) y genera `por-tema.html`, `tema-1…6.html`, `listas.html` y `repaso.html` (fuente: `SIB-Resumenes/fuente/SIB-repaso.html`) — **no editar esas a mano**;
 correrlo tras tocar cualquier clase de SIB. Los recuadros «Como está en tus apuntes» viven en
 `decimo/SIB/SIB-Resumenes/fuente/SIB-precision.html`. Los `.txt` de `SIB-Apuntes/` transcriben la presentación de la
 profesora: **mandan sobre NotebookLM** (tenía 6 principios en vez de 7 y las fases de las políticas incompletas).

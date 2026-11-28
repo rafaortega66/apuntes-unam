@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="formato" content="no-aplica">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIB · Repaso</title>
+<link rel="stylesheet" href="../../assets/style.css?v=20261110a">
+<link rel="stylesheet" href="../../assets/lector.css?v=20261128b">
+<script src="../../assets/app.js?v=20261103a" defer></script>
+<script src="../../assets/lector.js?v=20261128b" defer></script>
+</head>
+<body class="lector">
+<div class="wrap">
+<a class="back" href="index.html">← Seguridad Informática Básica</a>
+<div class="detail-head" style="border-color:#E8735C"><h2>Repaso para el final</h2>
+  <p class="prof">Todo el curso comprimido, para contestar de memoria.</p>
+</div>
+<div class="lx-barra"><div class="lx-vistas"><a href="index.html#por-clase">Por clase</a><a href="por-tema.html">Por tema</a><a href="repaso.html" class="on">Repaso</a><a href="listas.html">Solo listas</a></div><div class="lx-tools"><button type="button" data-lx="abrir">Abrir todo</button><button type="button" data-lx="cerrar">Cerrar todo</button><button type="button" data-lx="menos" aria-label="Letra más chica">A−</button><button type="button" data-lx="mas" aria-label="Letra más grande">A+</button></div></div>
+<p class="lx-aviso">El curso comprimido, partido como los dos parciales. <strong>Cómo usarlo:</strong> lee el título, di la respuesta en voz alta sin ver, ábrelo y compara. Lo que no te salga, léelo completo en <a href="por-tema.html">Por tema</a>.<br>
+El orden y los cortes salen del repaso de un compañero; el contenido se contrastó con las páginas de clase y tus .txt.</p>
+
+<details class="section-block sec"><summary><span class="stitle">Qué dijo la profesora sobre los exámenes</span></summary>
+<ul>
+<li><strong>Clase 10:</strong> el primer parcial llegaba hasta CVSS.</li>
+<li><strong>Clase 14:</strong> corrigió que muchos pusieron en el examen que el ciclo PDCA solo se usa en las auditorías. <strong>Es continuo</strong>; las auditorías verifican que se cumpla.</li>
+<li><strong>Clase 19:</strong> para el siguiente examen iba a evaluar <strong>todo</strong> el curso.</li>
+<li>Sobre el formato del final del 1 de diciembre no hay nada en las clases ni en su correo.</li>
+</ul>
+</details>
+
+<h3 class="lx-sub" id="p1">Primer parcial · fundamentos a CVSS</h3>
+
+<details class="section-block sec"><summary><span class="stitle">Las 3 preguntas del esquema de seguridad</span></summary>
+<ol>
+<li><strong>¿Qué se quiere proteger?</strong> Identificar los bienes y jerarquizarlos.</li>
+<li><strong>¿De qué se quiere proteger?</strong> Identificar amenazas y vulnerabilidades.</li>
+<li><strong>¿Cómo se quiere proteger?</strong> Identificar mecanismos de seguridad.</li>
+</ol>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Ciclo PDCA / PTCA (Deming): 4 fases</span></summary>
+<table>
+<tr><th>Fase</th><th>Seguridad</th><th>Qué se hace</th></tr>
+<tr><td><strong>Plan</strong> (planear)</td><td>Planeación</td><td>Tener un plan: jerarquizar bienes, definir la política y cómo proteger</td></tr>
+<tr><td><strong>Do</strong> (hacer)</td><td>Protección</td><td>Llevar a cabo el plan para reforzar la seguridad</td></tr>
+<tr><td><strong>Check</strong> (verificar)</td><td>Detección</td><td>Monitorear y reportar</td></tr>
+<tr><td><strong>Act</strong> (actuar)</td><td>Reacción</td><td>Analizar, decidir y cambiar; el ciclo vuelve a empezar</td></tr>
+</table>
+<p class="lx-ojo">Ojo: es un ciclo continuo, no algo que se hace solo para auditorías.</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Auditorías: frecuencia, tipos, niveles y 3 hallazgos</span></summary>
+<p><strong>Mínimo 2 al año.</strong></p>
+<table>
+<tr><th>Tipo</th><th>Nivel</th><th>Quién y para qué</th></tr>
+<tr><td>Interna</td><td>1.º</td><td>La propia organización</td></tr>
+<tr><td>Externa</td><td>2.º</td><td>Externo que evalúa pero no certifica (ensayo)</td></tr>
+<tr><td>Externa</td><td>3.º</td><td>Certificadora autorizada: sí emite el certificado</td></tr>
+</table>
+<p><strong>Hallazgos:</strong></p>
+<ul>
+<li><strong>Oportunidad de mejora:</strong> el proceso funciona; es una sugerencia que la organización decide si aplica.</li>
+<li><strong>Observación:</strong> algo se hace mal pero no afecta la viabilidad del proceso.</li>
+<li><strong>No conformidad:</strong> incumplimiento; una parte del proceso se hace mal y exige plan correctivo. Sin resolver puede costar la certificación.</li>
+</ul>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Contexto de la seguridad: 7 elementos y cómo se relacionan</span></summary>
+<p>Propietarios (dueños, responsables) · bienes o activos · mecanismos de seguridad · vulnerabilidades · agentes amenazantes · amenazas · riesgos.</p>
+<ul>
+<li>Los <strong>agentes amenazantes</strong> provocan <strong>amenazas</strong>.</li>
+<li>Las <strong>amenazas</strong> explotan (o crean) <strong>vulnerabilidades</strong> y dañan <strong>bienes</strong>.</li>
+<li>Las <strong>vulnerabilidades</strong> ocasionan <strong>riesgos</strong>, que recaen sobre los bienes.</li>
+<li>Los <strong>propietarios</strong> protegen los bienes, implementan mecanismos e identifican vulnerabilidades y riesgos.</li>
+<li>Los <strong>mecanismos</strong> previenen, disminuyen o detectan vulnerabilidades y controlan riesgos (mal puestos, crean otras).</li>
+</ul>
+<p class="lx-ojo">Este diagrama salió en el primer parcial. Dibújalo sin ver.</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Las 4 conclusiones y principios</span></summary>
+<ul>
+<li>Nunca hay seguridad al 100 %.</li>
+<li>La seguridad es una inversión, no un gasto.</li>
+<li>El eslabón más débil es el ser humano.</li>
+<li>La seguridad es dinámica: un ciclo continuo.</li>
+</ul>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Normatividad: definición y 10 normas</span></summary>
+<p><strong>Normatividad:</strong> conjunto de leyes o reglamentos que rigen conductas y procedimientos según los criterios y lineamientos de una organización.</p>
+<table>
+<tr><th>Norma</th><th>Para recordarla</th></tr>
+<tr><td><strong>TCSEC</strong></td><td>Trusted Computer System Evaluation Criteria. EE. UU., 1983, <strong>Libro Naranja</strong>. Divisiones D, C, B, A</td></tr>
+<tr><td><strong>ITSEC</strong></td><td>Europa, 1990–91. Funcionalidad f1–f10 y garantía E0–E6</td></tr>
+<tr><td><strong>CTCPEC</strong></td><td>Canadian Trusted Computer Product Evaluation Criteria. Canadá, 1988. En la Clase 3: T0 a T7 (el reporte de la Clase 2 dice T-0 a T-6)</td></tr>
+<tr><td><strong>Criterios Comunes (CCITSE) · ISO/IEC 15408</strong></td><td>Unificación internacional. EAL1–EAL7. TOE, PP y ST</td></tr>
+<tr><td><strong>BS 7799</strong></td><td>Británica, 1995, dos partes</td></tr>
+<tr><td><strong>ISO/IEC 17799</strong></td><td>Adopción internacional de BS 7799: 10 dominios (2000), 11 (2005)</td></tr>
+<tr><td><strong>ISO/IEC 27000</strong></td><td><strong>27001</strong>: requisitos del SGSI (qué hacer). <strong>27002</strong>: buenas prácticas (cómo hacerlo)</td></tr>
+<tr><td><strong>HIPAA</strong></td><td>EE. UU., 1996: datos médicos</td></tr>
+<tr><td><strong>NIST</strong></td><td>Instituto de estándares y tecnología de EE. UU.</td></tr>
+<tr><td><strong>COBIT</strong></td><td>Marco transversal; se usa para matrices de riesgo</td></tr>
+</table>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Esquema de seguridad: del entorno a la implementación</span></summary>
+<ol>
+<li><strong>Entorno de seguridad:</strong> sistemas físicos y lógicos, hardware, software, tipos de usuario.</li>
+<li>De ahí salen las <strong>hipótesis</strong> (cómo debería operar), las <strong>amenazas, riesgos y vulnerabilidades</strong> y las <strong>políticas de seguridad</strong>.</li>
+<li><strong>Objetivos de seguridad</strong> (se redactan con verbo).</li>
+<li><strong>Requerimientos</strong>: funcionales y de garantía; del objeto y del entorno; se toman del catálogo de Criterios Comunes (ISO 15408).</li>
+<li><strong>Implementación.</strong></li>
+</ol>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Perfiles de protección: las 11 partes</span></summary>
+<ol>
+<li><strong>Introducción:</strong> resumen ejecutivo, explicación del problema y síntesis de información.</li>
+<li>Descripción del objeto de la evaluación (TOE).</li>
+<li>Entorno de seguridad.</li>
+<li>Hipótesis.</li>
+<li>Amenazas.</li>
+<li>Políticas de seguridad de la organización.</li>
+<li>Objetivos.</li>
+<li>Requerimientos.</li>
+<li>Justificación.</li>
+<li>Definición de la arquitectura (se eligen mecanismos y herramientas).</li>
+<li>Implementación (instalación).</li>
+</ol>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los 6 servicios de seguridad</span></summary>
+<p>Contestan cómo proteger el bien; buscan evitar ataques y usan uno o más mecanismos.</p>
+<table>
+<tr><th>Servicio</th><th>Qué asegura</th></tr>
+<tr><td><strong>Control de acceso</strong></td><td>Solo pasa el usuario, proceso o bien permitido (requiere autenticar antes)</td></tr>
+<tr><td><strong>Autenticación</strong></td><td>Que es quien dice ser: algo que se sabe, algo que se tiene, algo que se es</td></tr>
+<tr><td><strong>Confidencialidad</strong></td><td>El bien se mantiene en secreto, solo para autorizados</td></tr>
+<tr><td><strong>Integridad</strong></td><td>El contenido no se modifica sin autorización</td></tr>
+<tr><td><strong>No repudio</strong></td><td>No se puede negar lo realizado</td></tr>
+<tr><td><strong>Disponibilidad</strong></td><td>Los autorizados entran al recurso cuando lo necesitan</td></tr>
+</table>
+<p class="lx-ojo">El modelo OSI 7498 considera 5 (da por hecha la disponibilidad); los estándares de seguridad, 6.</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Amenazas: definición, 5 orígenes y 3 clasificaciones</span></summary>
+<p><strong>Amenaza:</strong> actividad, evento, circunstancia o fenómeno que intenta provocar algún daño. ¿Qué malo puede pasar?</p>
+<p><strong>Orígenes:</strong> factor humano, hardware, red, software y desastres naturales.</p>
+<table>
+<tr><th>Clasificación</th><th>Tipos</th></tr>
+<tr><td>Por el flujo del bien</td><td>Intercepción (confidencialidad) · interrupción o destrucción (disponibilidad) · modificación (integridad) · suplantación o falsificación</td></tr>
+<tr><td>Por el objetivo</td><td><strong>Intencionadas</strong> (85–95 %) · no intencionadas</td></tr>
+<tr><td>Por el lugar</td><td><strong>Internas</strong> (85–95 %) · externas</td></tr>
+</table>
+<p class="lx-ojo">El 85–95 % es de las intencionadas y de las internas, no de las no intencionadas.</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Riesgo: definición y fórmula</span></summary>
+<p>Daño potencial que puede surgir por un proceso presente o futuro; posibilidad de que un peligro se materialice.</p>
+<p class="lx-formula">Riesgo = Ocurrencia × Consecuencia</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Vulnerabilidad: definición</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Vulnerabilidad:</strong> debilidad en los procedimientos de seguridad, diseño, implementación o control interno que podría ser explotada (accidental o intencionalmente) y que resulta en una brecha de seguridad o una violación de la política de seguridad de sistemas.</li>
+<li>Punto débil de cualquier bien · «talón de Aquiles».</li>
+<li>El nivel de riesgo se determina analizando la relación entre las amenazas y las vulnerabilidades. Hay riesgo cuando una amenaza tiene una vulnerabilidad correspondiente; puede haber áreas de alta vulnerabilidad sin consecuencia si no presentan amenazas.</li>
+</ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los 6 tipos de vulnerabilidad y las 4 preguntas</span></summary>
+<div class="lx-caja"><p><strong>6 tipos:</strong> humana, red, natural, hardware, software, física.</p>
+<p><strong>Para identificarlas (4 preguntas):</strong></p>
+<ol><li>¿Qué hizo / hace falta?</li><li>¿Qué no se ha hecho, implementado o considerado?</li><li>¿Qué es lo que no se tiene?</li><li>¿Qué es lo que se ha omitido / se omitió?</li></ol></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los 5 tipos de análisis de vulnerabilidades y 3 niveles de confianza</span></summary>
+<div class="lx-caja"><ol>
+<li><strong>Estático:</strong> examinar <em>sin ejecutar</em> el sistema bajo análisis.</li>
+<li><strong>Dinámico:</strong> observar el comportamiento <em>durante su ejecución</em>.</li>
+<li><strong>De composición de software (SCA):</strong> identifica componentes y sus vulnerabilidades conocidas.</li>
+<li><strong>Basado en red:</strong> examina hosts, puertos, servicios y versiones.</li>
+<li><strong>Revisión de configuración:</strong> busca parámetros inseguros frente a una línea base o estándar.</li>
+</ol>
+<p>Los enfoques pueden combinarse para tener una visión más completa.</p></div>
+<p><strong>Niveles de confianza:</strong> alto, medio y bajo.</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Escaneo de vulnerabilidades</span></summary>
+<div class="lx-caja"><p><strong>Escaneo de vulnerabilidades:</strong></p>
+<ul>
+<li>Proceso <em>automatizado o semiautomatizado</em> para identificar vulnerabilidades y condiciones inseguras.</li>
+<li>Sobre hosts, redes, sistemas operativos, servicios, aplicaciones o configuraciones.</li>
+<li>Dos tipos: <strong>autenticado</strong> y <strong>no autenticado</strong>.</li>
+<li>Puede dar <strong>falsos positivos y falsos negativos</strong>: los resultados se validan.</li>
+</ul>
+<ul>
+<li><strong>DAST</strong> (Dynamic Application Security Testing): analiza aplicaciones en ejecución.</li>
+<li><strong>SAST</strong> (Static Application Security Testing): analiza el código fuente o una representación del software.</li>
+<li><strong>SCA</strong> (Software Composition Analysis): analiza bibliotecas y dependencias.</li>
+</ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">CVE, NVD y CVSS</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Fuentes públicas:</strong> CVE, NVD, avisos de seguridad de fabricantes y bases de datos de vulnerabilidades. Los resultados se contrastan con versiones, configuraciones y evidencia del activo real.</li>
+<li><strong>CVE</strong> (Common Vulnerabilities and Exposures): sistema para <em>identificar y catalogar</em> vulnerabilidades divulgadas públicamente. Identificador único <code>CVE-AAAA-NNNN</code>. El registro puede traer descripción, productos afectados y referencias.</li>
+<li><strong>NVD</strong> (National Vulnerability Database): repositorio del <strong>NIST</strong> con información estructurada. CVE pone la identificación/catálogo; NVD agrega información y evaluación.</li>
+<li><strong>CVSS</strong> (Common Vulnerability Scoring System): marco para expresar la <strong>severidad</strong> con una puntuación y un vector, de <strong>0.0 a 10.0</strong>.</li>
+<li>CVSS expresa severidad; <strong>no equivale por sí solo al riesgo</strong> de una organización. Un CVSS alto no tiene la misma prioridad en todos los entornos.</li>
+</ul>
+<p class="lx-ojo">Ojo: tu .txt dice «al registro específico»; por el contexto es «riesgo».</p></div>
+</details>
+
+<h3 class="lx-sub" id="p2">Segundo parcial · ataques a planes de contingencia</h3>
+
+<details class="section-block sec"><summary><span class="stitle">Ataque: definición</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Ataque:</strong> la culminación de una amenaza; todo aquello que <em>ya sucedió o está sucediendo</em> y generó o genera algún daño o pérdida.</li>
+<li>Ataques lógicos = ciberataques, ataques informáticos. Ataque lógico ↔ ataque físico.</li>
+<li>Nunca minimizar un ataque: hace que se repita.</li>
+<li><strong>Prevenir</strong> ataques y en menor medida corregirlos. ¿Qué cuesta más? <strong>Recuperarse.</strong></li>
+</ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Las 4 clasificaciones de los ataques</span></summary>
+<div class="lx-caja"><p><strong>Clasificación completa de los ataques (4 criterios):</strong></p>
+<table>
+<tr><th>Criterio</th><th>Tipos</th></tr>
+<tr><td>a) Objetivo o intención</td><td>Intencionado · No intencionado</td></tr>
+<tr><td>b) Lugar donde se presentan</td><td>Internos · Externos</td></tr>
+<tr><td>c) Lo evidentes que son</td><td>Pasivos (observación, lectura, escucha) · Activos</td></tr>
+<tr><td>d) Flujo del bien</td><td>Modificación · Interrupción · Intercepción · Suplantación/Falsificación</td></tr>
+</table>
+<p><strong>El inciso d)</strong> (definiciones de la <a href="clase-06.html#c6-clasificaciones">Clase 06</a>):</p>
+<ul>
+<li><strong>Intercepción:</strong> alguien no autorizado observa, lee o escucha el bien en su traslado → confidencialidad.</li>
+<li><strong>Interrupción:</strong> el bien deja de estar disponible o no llega → disponibilidad.</li>
+<li><strong>Modificación:</strong> un tercero altera el bien en tránsito y lo entrega modificado → integridad.</li>
+<li><strong>Suplantación / falsificación:</strong> alguien se hace pasar por el emisor legítimo.</li>
+</ul>
+<p class="lx-ojo">Ojo: tu .txt dice «Interacción» en el punto 3; es «Intercepción».</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Las 3 etapas de un ataque (y cuántas tiene uno no intencionado)</span></summary>
+<div class="lx-caja"><p>Un ataque <strong>intencionado</strong> tiene 3 etapas:</p>
+<ol>
+<li><strong>Preparación o planteamiento — ANTES.</strong> a) identificar objetivos; b) recursos humanos que participan; c) hora, fecha y lugar; d) planes alternativos; e) recursos monetarios; f) otros recursos (tiempo, transporte, comunicación, equipo, credenciales, vestuario…); g) qué se gana, o se pierde si falla.</li>
+<li><strong>Activación — DURANTE.</strong> Actividades que disparan el ataque y causan pérdida; aunque parezcan insignificantes pueden encadenar daños.</li>
+<li><strong>Ejecución — DESPUÉS.</strong> Se observan los resultados.</li>
+</ol>
+<p>Un ataque <strong>no intencionado</strong> solo tiene 2: activación y ejecución.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Atacantes: definición, sinónimos y tipos</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Perpetrador o atacante:</strong> toda entidad maliciosa o sujeto que causa o ha causado algún daño. Otros términos: ciberdelincuente, tercera entidad maliciosa, atacante informático, agente atacante, delincuente informático.</li>
+<li>Tipos: internos (insiders) y externos (outsiders).</li>
+</ul>
+<table>
+<tr><th>Atacante (sujeto) ≠</th><th>Ataque (acción)</th></tr>
+<tr><td>Spammer</td><td>Spam</td></tr><tr><td>Spoofer</td><td>Spoofing</td></tr><tr><td>Ingeniero social</td><td>Ingeniería social</td></tr><tr><td>Phisher</td><td>Phishing</td></tr><tr><td>Hacker</td><td>Hacking</td></tr><tr><td>Cracker</td><td>—</td></tr><tr><td>Hacktivista</td><td>Hacktivismo</td></tr>
+</table></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los 5 grupos de técnicas de intrusión y su mitigación</span></summary>
+<div class="lx-caja"><p><strong>Técnicas de intrusión:</strong> métodos usados por atacantes para acceder, modificar o dañar sistemas informáticos sin autorización. Se mitigan combinando medidas <strong>preventivas, correctivas y de monitoreo</strong>.</p>
+<table>
+<tr><th>Tipo</th><th>Técnicas</th><th>Mitigación</th></tr>
+<tr><td>1. Basados en redes</td><td>Escaneo de puertos, Man-in-the-Middle, sniffing, DoS/DDoS</td><td>Firewalls, IDS/IPS, segmentación de red</td></tr>
+<tr><td>2. Software y sistemas</td><td>Exploits de vulnerabilidades, desbordamiento de búfer, inyección SQL</td><td>Actualizaciones y parches, sandboxing</td></tr>
+<tr><td>3. Ingeniería social</td><td>Phishing, spear phishing, pretexting</td><td>Concienciación y capacitación, MFA</td></tr>
+<tr><td>4. Malware</td><td>Troyanos, ransomware, spyware, rootkits</td><td>Antivirus/antimalware, lista blanca de aplicaciones, control de USB</td></tr>
+<tr><td>5. Físicos</td><td>Robo de dispositivos, keyloggers de hardware, inyección de hardware malicioso</td><td>Control de acceso físico, cifrado de dispositivos, bloqueo automático de sesión</td></tr>
+</table>
+<p class="lx-ojo">La presentación asigna las mitigaciones por <em>grupo</em>, no una por técnica.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Mecanismo de seguridad: definición y relación con los servicios</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Mecanismo de seguridad</strong> (herramienta de seguridad o control): técnica, recomendación, actividad, consideración, objeto, animal o persona que se utiliza para implementar uno o varios servicios de seguridad.</li>
+<li>Contesta la 3.ª pregunta: <strong>¿cómo lo voy a proteger?</strong></li>
+<li>No existe un único mecanismo que provea todos los servicios.</li>
+</ul>
+<table>
+<tr><th>Servicios</th><th>Mecanismos</th></tr>
+<tr><td>1</td><td>1</td></tr><tr><td>1</td><td>N</td></tr><tr><td>N</td><td>1</td></tr><tr><td>N</td><td>M</td></tr>
+</table></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Las 4 clasificaciones de los mecanismos</span></summary>
+<div class="lx-caja"><ol>
+<li><strong>Por el servicio que implementa:</strong> confidencialidad, integridad, disponibilidad, no repudio, autenticación, control de acceso.</li>
+<li><strong>Por su grado de importancia:</strong> requeridos (necesarios) · discrecionales (complementarios).</li>
+<li><strong>Por la cobertura o especificación:</strong> generales/generalizados · específicos (modelo OSI).</li>
+<li><strong>Por su acción:</strong> preventivos · correctivos · detectores (detectivos) · disuasivos.</li>
+</ol>
+<p>En tu .txt anotaste «diagrama en cuaderno»: cómo actúa cada control está en <a href="repaso.html#controles">Repaso</a>.</p></div>
+</details>
+
+<details class="section-block sec" id="controles"><summary><span class="stitle">Cómo actúa cada control (diagrama)</span></summary>
+<p>La <strong>amenaza</strong> explota una <strong>vulnerabilidad</strong>; el <strong>ataque</strong> causa un <strong>impacto</strong>.</p>
+<table>
+<tr><th>Control</th><th>Qué hace</th></tr>
+<tr><td><strong>Disuasivo</strong></td><td>Convence de no hacerlo: reduce la <strong>probabilidad</strong> del ataque («si tomas, no manejes»)</td></tr>
+<tr><td><strong>Preventivo</strong></td><td>Protege la vulnerabilidad y reduce el impacto; puede evitarlo</td></tr>
+<tr><td><strong>Detector</strong></td><td>Descubre el ataque y dispara el control preventivo</td></tr>
+<tr><td><strong>Correctivo</strong></td><td>Disminuye el <strong>impacto</strong>, ya ocurrido</td></tr>
+</table>
+<p class="lx-ojo">No los cruces: disuasivo → probabilidad; correctivo → impacto.</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Políticas de seguridad: definición y características</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Política de seguridad (mundo real):</strong> conjunto de leyes, reglas y prácticas que regulan la manera de dirigir, proteger y distribuir recursos en una organización para cumplir sus objetivos de seguridad.</li>
+<li><strong>Políticas de seguridad:</strong> reglas y procedimientos que regulan cómo una organización previene, protege y maneja los riesgos. Permiten identificar qué recursos son valiosos y qué medidas tomar.</li>
+<li><strong>PSI / PSC:</strong> declaración general de principios, acuerdos, reglas y recomendaciones que permiten resguardar o proteger un recurso informático.</li>
+</ul>
+<p><strong>Características:</strong></p>
+<ul>
+<li>Documento de vigencia permanente, que se actualiza.</li><li>Referencia para otros esquemas de seguridad.</li><li>Enfocadas a la problemática particular de cada institución.</li><li>Con estructura bien definida.</li><li>Documento oficial ante autoridades y comunidad.</li><li>Claras, exactas, precisas y concisas.</li><li>Establecen condiciones aceptables y no aceptables.</li><li>Accesibles para toda la comunidad.</li><li>Aprobadas por la alta dirección y aplicables a todas las personas que laboran.</li>
+</ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Cuándo se actualizan las políticas</span></summary>
+<div class="lx-caja"><p>Se actualizan <strong>cuando hay cambios significativos</strong>: a) cambio de giro; b) adopción de nueva tecnología; c) fusión de áreas; d) separación de áreas; e) cambios de puestos; f) cambios en actividades; g) etc.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Objetivos, ventajas y sanciones de las políticas</span></summary>
+<div class="lx-caja"><p><strong>8 objetivos:</strong></p>
+<ol><li>Definir controles en la organización.</li><li>Estandarizar la seguridad humana y tecnológica.</li><li>Establecer relaciones de responsabilidad para el cumplimiento de tareas, y sanciones o premios.</li><li>Aclarar qué se protege y por qué.</li><li>Indicar qué se permite y qué se deniega.</li><li>Poner las bases para resolver conflictos.</li><li>Prevenir la pérdida de información y bienes.</li><li>Uso adecuado y eficiente de los bienes.</li></ol>
+<p><strong>Ventajas:</strong></p>
+<ul><li>Regular la adquisición de bienes.</li><li>Manejo de la excusa llamada ignorancia.</li><li>Manejo adecuado durante una auditoría.</li><li>Saber qué hacer ante eventualidades.</li><li>Saber qué hacer y qué no.</li><li>Las autoridades saben cómo reaccionar.</li></ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los 7 principios que deben reflejar</span></summary>
+<div class="lx-caja"><p>Las políticas deben <strong>reflejar los principios fundamentales (7)</strong>:</p>
+<ol><li>Autorización</li><li>Mínimo privilegio</li><li>Separación de funciones <em>(en tu .txt: «separación de bienes»)</em></li><li><strong>Auditoría</strong></li><li>Redundancia</li><li>Reducción del riesgo</li><li>Responsabilidad individual</li></ol>
+<p class="lx-ojo">Ojo: la versión sacada del audio hablaba de seis y omitía <strong>Auditoría</strong>. Tu .txt (la presentación) lista siete.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Cómo se redactan (incluye las 2 filosofías)</span></summary>
+<div class="lx-caja"><ol>
+<li>Reflejar los principios fundamentales.</li>
+<li><strong>Seleccionar una filosofía:</strong><br>a) <strong>Prohibitiva o restrictiva:</strong> «Todo está prohibido a excepción de lo que expresamente se permite».<br>b) <strong>Permisiva:</strong> «Todo está permitido a excepción de lo que expresamente se prohíbe».</li>
+<li>Indicar fecha de entrada en vigor.</li>
+<li>Evitar verbos en futuro.</li>
+<li>Evitar la palabra «NO» → redactar en positivo.</li>
+<li>Toda regla debe tener asignado un dueño.</li>
+<li>Actualización.</li>
+<li>Redacción sin ambigüedades y con terminología conocida por todos.</li>
+<li>Concentrarse en la capacitación.</li>
+</ol></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Grupo de trabajo</span></summary>
+<div class="lx-caja"><p><strong>Grupo que diseña las políticas (6):</strong></p>
+<ol><li>Persona con autoridad</li><li>Representante jurídico</li><li>Editor / redactor</li><li>Psicólogos</li><li>Administradores de sistemas</li><li>Usuario típico</li></ol></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Rubros y contenido de las políticas</span></summary>
+<div class="lx-caja"><p>En las políticas se acostumbra: a) dividir en <strong>rubros</strong> y agrupar las políticas de cada uno; b) considerar reglas con base en la <strong>jerarquía de puestos</strong>.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Metodología para desarrollarlas: 9 pasos</span></summary>
+<div class="lx-caja"><p><strong>Metodología para crear políticas: 9 pasos</strong></p>
+<ol><li>Planteamiento de objetivos</li><li>Preparación</li><li>Redacción</li><li>Edición</li><li>Aprobación (por una comisión)</li><li>Difusión</li><li>Revisión</li><li>Aplicación (aplicar la reglamentación)</li><li>Actualización</li></ol>
+<p><strong>Contenido de las políticas (8):</strong></p>
+<ol><li>Ámbito de aplicación</li><li>Análisis de riesgo</li><li>Enunciados de políticas</li><li>Sanciones</li><li>Usos éticos de los recursos</li><li>Procedimientos para el manejo de incidentes</li><li>Glosario de términos</li><li>Anexos</li></ol>
+<p class="lx-ojo">Ojo: la versión del audio juntaba 7 fases y ponía aplicación antes de revisión. Usa esta: <strong>revisión → aplicación → actualización</strong>.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Modelos de seguridad: concreto y abstracto</span></summary>
+<div class="lx-caja"><p><strong>Modelo concreto:</strong> nombres puntuales. <strong>Modelo abstracto:</strong> sujetos, actividades, permisos, restricciones, etc.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los 4 modelos de control de acceso</span></summary>
+<div class="lx-caja"><p><strong>Modelos de control de acceso (4):</strong></p>
+<ol><li><strong>Matriz de acceso:</strong> sujetos, derechos/obligaciones, objetos.</li><li><strong>HRU:</strong> condiciones.</li><li><strong>Take-Grant:</strong> reglas {take, grant}.</li><li><strong>Bell-LaPadula:</strong> política multinivel.</li></ol></div>
+<p><strong>Dicho en clase:</strong></p>
+<ul>
+<li><strong>Take (tomar):</strong> alguien de nivel superior toma derechos u obligaciones de alguien de abajo (la jefatura asienta las calificaciones si la profesora no puede).</li>
+<li><strong>Grant (conceder):</strong> el de arriba delega o da permisos a uno inferior (el jefe pide a la secretaria mandar un correo en su nombre).</li>
+<li><strong>Bell-LaPadula:</strong> multinivel, de confidencialidad: un nivel inferior no ve la información de uno superior.</li>
+<li><strong>HRU</strong> (Harrison, Ruzzo y Ullman): la matriz, pero con condiciones.</li>
+</ul>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Flujo de información y entropía</span></summary>
+<div class="lx-caja"><p><strong>Modelo de flujo de información:</strong> teoría de la información. <strong>Entropía:</strong> grado de incertidumbre.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Modelos de integridad: Biba y Clark-Wilson</span></summary>
+<div class="lx-caja"><ul><li><strong>Biba:</strong> sujeto → activo; mismo nivel para manipular.</li><li><strong>Clark-Wilson:</strong> integridad y confidencialidad al manejar bienes.</li></ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Plan de contingencia: definición, 4 fases y procedimientos</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Otros nombres:</strong> plan de contingencia(s), protocolos de emergencia, de eventualidades o de recuperación, recuperación de desastres.</li>
+<li><strong>Definición:</strong> contiene los pasos a seguir, luego de un desastre, para recuperar, aunque sea en parte, la capacidad funcional de la organización.</li>
+<li><strong>4 fases:</strong> evaluación → planeación → ejecución → pruebas de viabilidad.</li>
+<li><strong>2 tipos de procedimientos:</strong> preventivos · correctivos (planificados y no planificados).</li>
+</ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Ventajas y desventajas del plan de contingencia</span></summary>
+<p><strong>Ventajas:</strong> quita el caos, fomenta la cultura de reporte, da resiliencia.</p>
+<p><strong>Desventajas:</strong> menos flexibilidad, cuesta tiempo y recursos, sesgo de experiencia, falsa sensación de seguridad, desactualización, responsabilidades mal asignadas.</p>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">DRP: los 3 subplanes</span></summary>
+<div class="lx-caja"><p><strong>DRP (Disaster Recovery Plan):</strong> procedimientos preventivos y correctivos, en 3 subplanes:</p>
+<table>
+<tr><th>Subplan</th><th>Cuándo</th><th>Finalidad</th></tr>
+<tr><td>Respaldo</td><td>Contramedidas preventivas <em>antes</em> de que se materialice la amenaza</td><td><strong>Evitar</strong> la materialización</td></tr>
+<tr><td>Emergencia</td><td><em>Durante</em> la materialización o inmediatamente después</td><td><strong>Minimizar</strong> los efectos adversos</td></tr>
+<tr><td>Recuperación</td><td><em>Después</em> de materializada y controlada</td><td><strong>Restaurar</strong> todo como estaba antes</td></tr>
+</table></div>
+</details>
+
+<h3 class="lx-sub" id="p3">Lo último del curso · riesgos, auditoría y ética</h3>
+<p class="lx-aviso">El repaso del compañero no llegaba hasta aquí; sale de tus .txt (Clases 19–21). De la Clase 22 (ley de protección de datos) no hay material.</p>
+
+<details class="section-block sec"><summary><span class="stitle">Análisis de riesgos: las 3 preguntas</span></summary>
+<div class="lx-caja"><p><strong>Las 3 preguntas (en orden):</strong> ¿Qué quiero proteger? → ¿De qué? → ¿Cómo?</p>
+<p><strong>Terminología (12):</strong> activo, riesgo, aceptación del riesgo, análisis, manejo, evaluación, impacto, pérdida esperada, vulnerabilidad, amenaza, riesgo residual, control.</p>
+<ul>
+<li><strong>Análisis del riesgo:</strong> uso sistemático de información disponible para identificar las fuentes y estimar qué tan seguido pueden ocurrir eventos no deseados y la magnitud de sus consecuencias.</li>
+<li><strong>Manejo del riesgo:</strong> proceso de identificar, controlar y minimizar o eliminar riesgos que pueden afectar sistemas de información, por un costo aceptable.</li>
+<li><strong>Evaluación del riesgo:</strong> comparar los resultados de un análisis con criterios estándar u otros criterios de decisión.</li>
+<li><strong>Impacto:</strong> pérdida como resultado de la actividad de una amenaza.</li>
+<li><strong>Pérdida esperada:</strong> impacto anticipado y negativo a los activos por la manifestación de la amenaza.</li>
+<li><strong>Riesgo residual:</strong> nivel de riesgo que queda después de considerar todas las medidas necesarias, los niveles de vulnerabilidad y las amenazas relacionadas.</li>
+</ul>
+<p><strong>Tabla 1.1 — ejemplo de clasificación del riesgo</strong> (usa estos rangos; el texto del audio menciona otros):</p>
+<table><tr><th>Incidencias por año</th><th>Clasificación</th></tr><tr><td>0</td><td>Ninguna</td></tr><tr><td>1–3</td><td>Baja</td></tr><tr><td>4–7</td><td>Media</td></tr><tr><td>8–14</td><td>Alta</td></tr><tr><td>15–19</td><td>Crítica</td></tr><tr><td>20–30</td><td>Extrema</td></tr></table></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Cómo recopilar información</span></summary>
+<div class="lx-caja"><ul><li>Apoyo de la <strong>alta dirección</strong>: informa al personal qué actividades habrá, quiénes interactuarán y la disposición que debe existir.</li><li>Requiere <strong>tiempo</strong> para que la información sea veraz; si no, las 3 preguntas se contestan parcial o erróneamente.</li><li>Técnicas: <strong>entrevistas, cuestionarios, checklist</strong>. Siempre debe quedar <strong>evidencia</strong>.</li></ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Métodos cuantitativo y cualitativo</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Cuantitativo:</strong> <em>Expectativa de Pérdida Anual</em> (ALE) o <em>Costo Anual Estimado</em> (EAC) = <strong>frecuencia de ocurrencia de la amenaza × valor del activo</strong> (o clasificación del daño). Estadísticas, proyecciones, fórmulas, porcentajes, costo ($).</li>
+<li><strong>Cualitativo:</strong> cualidades: colores, figuras, palabras.</li>
+<li>Ambos usan: <strong>amenazas, vulnerabilidades y controles</strong> (disuasivos, preventivos, correctivos y detectores).</li>
+</ul>
+<table><tr><th>Continuidad de actividades</th><th>Color</th><th>Nivel</th></tr><tr><td>No hay evento</td><td>Verde</td><td>Nada</td></tr><tr><td>Eventualidades en 1 o 2 áreas</td><td>Amarillo</td><td>Medio</td></tr><tr><td>Eventualidades en más de 3</td><td>Rojo</td><td>Mucho</td></tr></table>
+<p><strong>Figura 1 — relaciones:</strong> las <strong>amenazas</strong> actúan sobre la <strong>vulnerabilidad</strong> → los <strong>controles</strong> se interponen → <strong>activo</strong> → <strong>impacto</strong> (destrucción, denegación de servicios, revelación, modificación).</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los pasos del análisis de riesgos</span></summary>
+<div class="lx-caja"><p>Todo análisis debe indicar: <strong>nivel actual de riesgo</strong>, <strong>consecuencias probables</strong> y <strong>qué hacer con el riesgo residual</strong> si es muy alto.</p>
+<table><tr><th>Pregunta</th><th>Paso</th></tr>
+<tr><td>¿Qué?</td><td>1. Identificar y evaluar los activos</td></tr>
+<tr><td>¿De qué?</td><td>2. Identificar amenazas · 3. Identificar/describir vulnerabilidades · 4. Determinar el impacto</td></tr>
+<tr><td>¿Cómo?</td><td>5. Controles en el lugar · 6. Riesgos residuales (conclusiones) · 7. Controles adicionales (recomendaciones)</td></tr>
+<tr><td>Cierre</td><td>8. Informe del análisis de riesgos</td></tr></table></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Periodicidad</span></summary>
+<div class="lx-caja"><p>¿Cada cuánto? <strong>Cada que haya cambios significativos.</strong> Algunos departamentos usan matriz FODA.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Costos</span></summary>
+<div class="lx-caja"><ul><li><strong>Cr</strong>: costo del sistema informático o recursos.</li><li><strong>Ca</strong>: costo de los medios para atacar.</li><li><strong>Cs</strong>: costo de las medidas de seguridad.</li></ul>
+<p class="lx-formula">Ca &gt; Cr &gt; Cs</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Elementos críticos</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Gestión de riesgos:</strong> enfoque estructurado para manejar amenazas y vulnerabilidades de los bienes mediante identificación, análisis y evaluación del riesgo, para establecer estrategias de tratamiento con recursos de la organización.</li>
+<li><strong>Proceso crítico:</strong> actividad que la organización no puede dejar de hacer bajo ningún escenario de emergencia mayor.</li>
+<li><strong>Escenario de riesgo:</strong> descripción y análisis del entorno detallando lo que puede suceder; identificar amenazas y vulnerabilidades y decidir cambios o herramientas.</li>
+</ul></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Técnicas de gestión de riesgos</span></summary>
+<div class="lx-caja"><ol>
+<li><strong>What if:</strong> preguntas «¿qué pasaría si…?» para visibilizar problemas.</li>
+<li><strong>APR (análisis preliminar):</strong> identificar riesgos cuando el proyecto apenas comienza y asentarlos en un documento.</li>
+<li><strong>Cinco porqués:</strong> se indica el problema, se plantean 5 preguntas y se buscan respuestas.</li>
+<li><strong>FMEA</strong> (análisis de modo de fallas y efectos): identificar, clasificar y eliminar fallas antes de que ocurran; se puntúa por <strong>frecuencia, gravedad y detección</strong>.</li>
+<li><strong>Checklist:</strong> verifica que las medidas preventivas se adopten; lista de riesgos y recomendaciones con casilla de hecho / no hecho.</li>
+</ol></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Matriz de riesgos</span></summary>
+<div class="lx-caja"><p class="lx-formula">Nivel de riesgo = Probabilidad × Impacto</p>
+<table>
+<tr><th>Prob. \ Impacto</th><th>1 Insignificante</th><th>2 Menor</th><th>3 Moderado</th><th>4 Importante</th><th>5 Catastrófico</th></tr>
+<tr><td>5 Muy probable</td><td class="b">5</td><td class="m">10</td><td class="a">15</td><td class="a">20</td><td class="a">25</td></tr>
+<tr><td>4 Probable</td><td class="b">4</td><td class="m">8</td><td class="m">12</td><td class="a">16</td><td class="a">20</td></tr>
+<tr><td>3 Posible</td><td class="b">3</td><td class="m">6</td><td class="m">9</td><td class="m">12</td><td class="a">15</td></tr>
+<tr><td>2 No es posible</td><td class="b">2</td><td class="b">4</td><td class="m">6</td><td class="m">8</td><td class="m">10</td></tr>
+<tr><td>1 Improbable</td><td class="b">1</td><td class="b">2</td><td class="b">3</td><td class="b">4</td><td class="b">5</td></tr>
+</table>
+<ul><li><strong>Bajo (1–5), verde:</strong> probablemente no sucedan y, si suceden, sin consecuencias negativas.</li><li><strong>Medio (6–12), amarillo:</strong> molestia, contratiempos.</li><li><strong>Alto (15–25), rojo:</strong> consecuencias graves.</li></ul>
+<p><strong>«¿Qué tan severo?»</strong> = impacto. <strong>«¿Qué tan probable?»</strong> = probabilidad.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Auditoría informática: definición, características y objetivos</span></summary>
+<div class="lx-caja"><p><strong>Auditoría:</strong> proceso de recoger, agrupar y evaluar evidencias para determinar si un sistema de información <strong>salvaguarda</strong> el activo empresarial, mantiene la <strong>integridad</strong> de los datos, lleva a cabo <strong>eficazmente</strong> los fines de la organización y utiliza <strong>eficientemente</strong> los recursos.</p>
+<p><strong>4 objetivos:</strong></p>
+<ol><li>Control de la función informática.</li><li>Análisis de la eficiencia de los sistemas informáticos.</li><li>Verificación del cumplimiento de la normativa.</li><li>Revisión de la eficaz gestión de los recursos informáticos.</li></ol>
+<p class="lx-ojo">Ojo: en el audio (y en el test) el 2.º objetivo suena como «cumplimiento de los objetivos de la organización»; la presentación dice «análisis de la eficiencia de los sistemas informáticos». Reconoce los dos.</p>
+<p><strong>4 características:</strong> a) eficiencia (usar bien los recursos); b) eficacia (lograr los objetivos); c) rentabilidad (utilidad o beneficio, ROI); d) seguridad (preservar la CIA).</p>
+<p>Además: cumplir las estandarizaciones, entender por qué se siguen y saber cuáles son.</p></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los 8 pasos de la auditoría</span></summary>
+<div class="lx-caja"><ol>
+<li><strong>Planeación:</strong> elaboración de programas de trabajo.</li>
+<li><strong>Trabajos preliminares:</strong> entrevistas con el cliente.</li>
+<li><strong>Diagnóstico administrativo:</strong> panorámica de la empresa.</li>
+<li><strong>Investigación previa:</strong> la problemática que expuso el cliente.</li>
+<li><strong>Elaboración del programa de la auditoría:</strong> plan y tiempos (auditores, objetivos, días, horarios).</li>
+<li><strong>Obtención de la información</strong> del caso estudiado.</li>
+<li><strong>Análisis, clasificación y evaluación</strong> de la información.</li>
+<li><strong>Informe:</strong> elaboración y presentación del informe final.</li>
+</ol></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Ética informática</span></summary>
+<div class="lx-caja"><ul>
+<li><strong>Ética:</strong> teoría o ciencia del comportamiento moral de los hombres en sociedad.</li>
+<li><strong>Moral:</strong> del latín <em>mos, mores</em> (costumbre): conjunto de normas o reglas adquiridas por hábito.</li>
+<li><strong>Ética informática (1):</strong> disciplina que analiza problemas éticos creados por la tecnología y por quienes usan las tecnologías de la información.</li>
+<li><strong>Ética informática (2):</strong> análisis de la naturaleza y el impacto social de la tecnología informática, y la formulación y justificación de políticas para un uso ético de ella.</li>
+<li><strong>Contenido:</strong> ética profesional general; utilización de la información; software como bien o propiedad; bienes informáticos como instrumento de actos potencialmente dañinos; medios y amenazas de la informática; dimensiones sociales de la información.</li>
+</ul>
+<table><tr><th>Etapa</th><th>Equipos</th><th>Redes</th><th>Aplicaciones</th><th>Viral</th></tr><tr><td>a</td><td>Sí</td><td>No</td><td>—</td><td>—</td></tr><tr><td>b</td><td>Sí</td><td>Sí</td><td>No</td><td>—</td></tr><tr><td>c</td><td>Sí</td><td>Sí</td><td>Sí</td><td>No</td></tr><tr><td>d</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr></table></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Códigos deontológicos y leyes</span></summary>
+<div class="lx-caja"><p><strong>Código deontológico:</strong> códigos de conducta profesional que desarrollan asociaciones de profesionales de informática y algunas empresas.</p>
+<p><strong>Funciones (6):</strong></p>
+<ol><li>Existencia de normas éticas para una profesión.</li><li>Suplemento a la ley y ayuda a los cuerpos legislativos, administrativos y judiciales.</li><li>Concienciación pública.</li><li>Función sociológica: identidad de grupo.</li><li>Fuente de evaluación pública de una profesión.</li><li>Armonizar legislaciones o criterios divergentes (o ausentes) entre países.</li></ol></div>
+</details>
+
+<details class="section-block sec"><summary><span class="stitle">Los principios de ética</span></summary>
+<div class="lx-caja"><p><strong>Principios de la ética informática (14):</strong></p>
+<ol><li>Secreto profesional y confidencialidad.</li><li>Responsabilidad profesional.</li><li>Lealtad a la empresa y al público usuario.</li><li>Dignidad, honestidad y honradez.</li><li>Preferencia del servicio al bien común y público.</li><li>Preparación académica y continua.</li><li>Solidaridad profesional.</li><li>Integridad profesional.</li><li>Apoyar y practicar el derecho a proveer y recibir información.</li><li>Transmitir datos con exactitud.</li><li>Evitar invasiones a la intimidad.</li><li>Usar solo medios justos u honestos.</li><li>Saber mostrar su competencia.</li><li>Respeto a la propiedad intelectual y derechos de autor.</li></ol></div>
+</details>
+</div>
+</body>
+</html>

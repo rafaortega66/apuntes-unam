@@ -14,7 +14,7 @@ body.lector details.sec { scroll-margin-top: 100px; }
 .lx-barra { position: sticky; top: 38px; z-index: 205; background: var(--paper); display: flex; flex-wrap: wrap; gap: 8px 14px;
   justify-content: space-between; align-items: center; padding: 10px 0; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .lx-vistas { display: flex; gap: 4px; background: var(--white); border-radius: 999px; padding: 3px; }
-.lx-vistas a { color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; }
+.lx-vistas a { white-space: nowrap; color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; }
 .lx-vistas a.on { background: #E8735C; color: #14161C; }
 .lx-tools { display: flex; gap: 6px; }
 .lx-tools button, .lx-pie button { font: 600 13px 'Inter', sans-serif; color: var(--ink); background: var(--white);
@@ -22,7 +22,7 @@ body.lector details.sec { scroll-margin-top: 100px; }
 
 .lx-indice { background: var(--white); border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; font-size: 14.5px; }
 .lx-indice ol { margin: 6px 0 0; padding-left: 22px; line-height: 1.8; }
-.lx-indice a, .lx-ver a, .lx-txt a, .lx-caja a, .lx-tema li a { color: var(--indigo); }
+.lx-indice a, .lx-ver a, .lx-txt a, .lx-caja a, .lx-aviso a, .lx-tema li a { color: var(--indigo); }
 
 .lx-txt { background: rgba(124,156,214,.08); border-radius: 12px; padding: 0 14px; }
 .lx-txt pre { white-space: pre-wrap; overflow-wrap: anywhere; font: calc(var(--lx) - 3px)/1.6 'IBM Plex Mono', monospace; tab-size: 4;
@@ -50,5 +50,5 @@ body.lector .lx-caja p { margin: 8px 0; white-space: normal; }
 .lx-pie button.hecha { background: #45B8A8; color: #10201D; }
 a.clase-link.lx-hecha .cl-n::after, .lx-tema.lx-hecha .cl-n::after { content: ' ✓'; color: #45B8A8; }
 
-@media (max-width: 640px) { .lx-barra { position: static; } .lx-tools button { padding: 6px 9px; } .lx-fuente { display: none; } }
+@media (max-width: 640px) { .lx-barra { position: static; } .lx-vistas a { font-size: 12.5px; padding: 6px 9px; } .lx-tools button { padding: 6px 9px; } .lx-fuente { display: none; } }
 @media print { .lx-barra, .lx-pie, .lx-indice { display: none; } }

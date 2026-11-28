@@ -5,6 +5,7 @@
   recuadros «Como está en tus apuntes», teoría abierta). Es idempotente.
 - Por tema: genera por-tema.html + tema-1.html … tema-6.html reutilizando las secciones.
 - Solo listas: genera listas.html con todos los recuadros.
+- Repaso: genera repaso.html (por parcial) desde fuente/SIB-repaso.html.
 
 Fuentes: las páginas de clase, decimo/SIB/SIB-Apuntes/*.txt y
 decimo/SIB/SIB-Resumenes/fuente/SIB-precision.html.  Uso: python3 scripts/build_sib_lector.py
@@ -18,7 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "materias", "seguridad-informatica-basica")
 APUNTES = os.path.join(ROOT, "decimo", "SIB", "SIB-Apuntes")
 PRECISION = os.path.join(ROOT, "decimo", "SIB", "SIB-Resumenes", "fuente", "SIB-precision.html")
-V = "20261128a"
+REPASO = os.path.join(ROOT, "decimo", "SIB", "SIB-Resumenes", "fuente", "SIB-repaso.html")
+V = "20261128b"
 
 FECHAS = {1: "27 ago", 2: "1 sep", 3: "3 sep", 4: "8 sep", 5: "10 sep", 6: "17 sep", 7: "22 sep",
           8: "24 sep", 9: "29 sep", 10: "1 oct", 11: "6 oct", 12: "8 oct", 13: "13 oct",
@@ -170,7 +172,7 @@ def nombre(pagina):
 
 def vistas(activa):
     items = [("clase", "index.html#por-clase", "Por clase"), ("tema", "por-tema.html", "Por tema"),
-             ("listas", "listas.html", "Solo listas")]
+             ("repaso", "repaso.html", "Repaso"), ("listas", "listas.html", "Solo listas")]
     enlaces = ""
     for k, h, t in items:
         on = ' class="on"' if k == activa else ""
@@ -393,12 +395,20 @@ def construir_indices(precision):
     ini = s.index('<div class="v-tema">')
     fin = s.index('<div class="v-clase">')
     s = (s[:ini] + '<div class="v-tema">\n<p class="empty" style="padding:8px 0 16px">Los 6 temas, con todo lo visto. '
-         'Para las puras definiciones y pasos: <a href="listas.html">Solo listas</a>.</p>\n'
+         'Comprimido por parcial: <a href="repaso.html">Repaso</a>. Puras definiciones y pasos: <a href="listas.html">Solo listas</a>.</p>\n'
          + tarjetas_tema() + "\n</div>\n\n" + s[fin:])
     if "assets/lector.css" not in s:
         s = s.replace("</head>", f'<link rel="stylesheet" href="../../assets/lector.css?v={V}">\n'
                                  f'<script src="../../assets/lector.js?v={V}" defer></script>\n</head>', 1)
     escribir(path, s)
+
+
+def construir_repaso(precision):
+    cuerpo = re.sub(r"\{\{caja:([\w-]+)\}\}",
+                    lambda m: f'<div class="lx-caja">{precision[m.group(1)]}</div>', leer(REPASO).strip())
+    escribir(os.path.join(DIR, "repaso.html"), plantilla(
+        "SIB · Repaso", "Repaso para el final", "Todo el curso comprimido, para contestar de memoria.",
+        barra("repaso") + "\n" + cuerpo))
 
 
 def main():
@@ -412,6 +422,7 @@ def main():
         raise SystemExit(f"Recuadros sin sección: {sorted(huerfanos)}")
     construir_temas()
     construir_indices(precision)
+    construir_repaso(precision)
     print(f"OK: {len(ORDEN)} clases, {len(TEMAS)} temas, {len(precision)} recuadros")
 
 
