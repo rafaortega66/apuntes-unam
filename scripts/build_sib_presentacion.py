@@ -20,7 +20,7 @@ section { width: 1280px; height: 720px; padding: 46px 64px 40px; position: relat
 section:last-child { page-break-after: auto; }
 .tema { font-size: 19px; letter-spacing: .06em; text-transform: uppercase; color: #555; }
 h1 { font-size: 44px; line-height: 1.15; margin: 8px 0 26px; }
-.cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.cuerpo { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
 ul, ol { padding-left: 40px; }
 li { font-size: 33px; line-height: 1.35; margin-bottom: 16px; }
 p { font-size: 31px; line-height: 1.4; }
@@ -37,7 +37,9 @@ th { background: #eee; }
 svg { width: 100%; height: auto; display: block; }
 svg text { font-family: Helvetica, Arial, sans-serif; fill: #000; }
 .chico li { font-size: 32px; margin-bottom: 12px; } .chico p { font-size: 29px; margin-top: 8px; }
-.cuerpo > svg { max-height: 540px; }
+.ajuste { display: flex; flex-direction: column; gap: 22px; }
+.ajuste > svg { max-height: 540px; }
+.denso li { font-size: 29px; margin-bottom: 12px; } .denso p { font-size: 29px; }
 .col2 ul, .col2 ol { columns: 2; column-gap: 56px; } .col2 li { font-size: 29px; break-inside: avoid; }
 .matriz td, .matriz th { text-align: center; font-size: 25px; padding: 16px 8px; }
 .compacta td, .compacta th { font-size: 24px; padding: 9px 14px; }
@@ -859,17 +861,47 @@ def indices():
     return out
 
 
+# si algo no cabe en la diapositiva, se reduce hasta que quepa
+AJUSTAR = """
+document.querySelectorAll('section').forEach(function (s) {
+  var c = s.querySelector('.cuerpo'), a = s.querySelector('.ajuste'); if (!a) return;
+  var z = 1;
+  while (a.getBoundingClientRect().height > c.clientHeight + 1 && z > 0.4) { z -= 0.02; a.style.zoom = z; }
+  if (z < 1) s.setAttribute('data-zoom', z.toFixed(2));
+  if (a.getBoundingClientRect().height > c.clientHeight + 1) s.setAttribute('data-corta', '1');
+});
+"""
+
+
 def main():
+    import sib_presentacion_clases as clases
+    clases.agregar(globals())
+    diapos[1:1] = clases.prioridad()
     diapos[1:1] = indices()
     total = len(diapos)
-    cuerpo = "".join(f'<section id="p{i}">{x}<div class="num">{i} / {total}</div></section>' for i, x in enumerate(diapos, 1))
+    def envolver(x):
+        """Mete el contenido de .cuerpo en .ajuste para poder reducirlo si no cabe."""
+        marca = '<div class="cuerpo">'
+        if marca not in x:
+            return x
+        antes, dentro = x.split(marca, 1)
+        return f'{antes}{marca}<div class="ajuste">{dentro[:-len("</div>")]}</div></div>'
+
+    cuerpo = "".join(f'<section id="p{i}">{envolver(x)}<div class="num">{i} / {total}</div></section>'
+                     for i, x in enumerate(diapos, 1))
     doc = (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SIB · Todo el curso</title>'
-           f'<style>{CSS}</style></head><body>{cuerpo}</body></html>')
+           f'<style>{CSS}</style></head><body>{cuerpo}<script>{AJUSTAR}</script></body></html>')
     with tempfile.TemporaryDirectory() as td:
         h = Path(td) / "p.html"
         h.write_text(doc, encoding="utf-8")
         subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                         f"--print-to-pdf={SALIDA}", h.as_uri()], check=True, capture_output=True)
+        dom = subprocess.run([CHROME, "--headless", "--disable-gpu", "--dump-dom", "--window-size=1280,720", h.as_uri()],
+                             check=True, capture_output=True, text=True).stdout
+    chicas = [(n, z) for n, z in re.findall(r'<section id="p(\d+)" data-zoom="([\d.]+)"', dom) if float(z) < 0.85]
+    print("reducidas a menos de 0.85:", chicas)
+    print("ajustadas:", re.findall(r'<section id="p(\d+)" data-zoom="([\d.]+)"', dom))
+    print("cortadas:", re.findall(r'<section id="p(\d+)"[^>]*data-corta', dom))
     print(f"{total} diapositivas -> {SALIDA}")
 
 
