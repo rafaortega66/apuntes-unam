@@ -343,7 +343,8 @@ correrlo tras tocar cualquier clase de SIB. Los recuadros «Como está en tus ap
 profesora: **mandan sobre NotebookLM** (tenía 6 principios en vez de 7 y las fases de las políticas incompletas).
 
 **Presentación en PDF** (fondo blanco, diagramas, preguntas y respuestas): `python3 scripts/build_sib_presentacion.py` →
-`decimo/SIB/SIB-Resumenes/SIB-presentacion-parcial-1.pdf` (secciones 1–16 del Repaso; el contenido vive en el script).
+`decimo/SIB/SIB-Resumenes/SIB-presentacion-curso.pdf` (un solo PDF con las 53 secciones del Repaso: el usuario lo quiere
+completo, no por parciales; el contenido vive en el script).
 
 ## Guías del examen final (17 nov 2026)
 

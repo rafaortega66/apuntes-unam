@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Presentación de estudio de SIB (fondo blanco, texto negro): una idea por diapositiva,
+"""Presentación de estudio de SIB, todo el curso (fondo blanco, texto negro): una idea por diapositiva,
 diagramas y, tras cada tema, preguntas y respuestas. Contenido: vista Repaso del sitio
 (SIB-repaso.html + SIB-precision.html). Genera el PDF con Chrome sin ventana."""
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-SALIDA = RAIZ / "decimo/SIB/SIB-Resumenes/SIB-presentacion-parcial-1.pdf"
+SALIDA = RAIZ / "decimo/SIB/SIB-Resumenes/SIB-presentacion-curso.pdf"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 CSS = """
@@ -37,6 +38,12 @@ svg { width: 100%; height: auto; display: block; }
 svg text { font-family: Helvetica, Arial, sans-serif; fill: #000; }
 .chico li { font-size: 32px; margin-bottom: 12px; } .chico p { font-size: 29px; margin-top: 8px; }
 .cuerpo > svg { max-height: 540px; }
+.col2 ul, .col2 ol { columns: 2; column-gap: 56px; } .col2 li { font-size: 29px; break-inside: avoid; }
+.matriz td, .matriz th { text-align: center; font-size: 25px; padding: 16px 8px; }
+.compacta td, .compacta th { font-size: 24px; padding: 9px 14px; }
+.indice { columns: 2; column-gap: 70px; }
+.indice a { display: flex; justify-content: space-between; gap: 16px; color: #000; text-decoration: none;
+  font-size: 25px; line-height: 1.3; padding: 5px 0; border-bottom: 1px solid #ccc; break-inside: avoid; }
 .num { position: absolute; right: 28px; bottom: 18px; font-size: 16px; color: #777; }
 """
 
@@ -181,15 +188,17 @@ def cvss():
 # ---------- contenido ----------
 diapos.append(
     '<div class="cuerpo" style="text-align:center"><p class="grande" style="font-size:64px">Seguridad Informática Básica</p>'
-    '<p>Primer parcial · de los fundamentos a CVSS</p><p>Secciones 1 a 16, las mismas del Repaso del sitio</p>'
-    '<p style="margin-top:30px">Lee, tapa y contesta. Las páginas con fondo negro en el título son para ponerte a prueba.</p></div>')
+    '<p>Todo el curso para el final · 53 secciones, las mismas del Repaso del sitio</p>'
+    '<p style="margin-top:30px">Lee, tapa y contesta. Las páginas con fondo negro en el título son para ponerte a prueba.</p>'
+    '<p style="font-size:24px">De la Clase 22 (ley de protección de datos) no hay material.</p></div>')
 
-d("Mapa", "Lo que vas a ver",
-  '<div style="columns:2;column-gap:60px">' + ol(
-      "Las 3 preguntas", "Ciclo PDCA", "Auditorías", "Contexto de la seguridad", "4 conclusiones",
-      "Normatividad", "Esquema de seguridad", "Perfiles de protección", "6 servicios", "Amenazas",
-      "Riesgo", "Vulnerabilidad", "Tipos de vulnerabilidad", "Análisis y confianza", "Escaneo",
-      "CVE, NVD y CVSS") + "</div>")
+
+def parte(titulo, rango):
+    diapos.append(f'<div class="cuerpo" style="text-align:center"><p class="grande" style="font-size:60px">{titulo}</p>'
+                  f'<p>{rango}</p></div>')
+
+
+parte("Parte 1 · Fundamentos a CVSS", "Secciones 1 a 16 (primer parcial)")
 
 T = "1 · Las 3 preguntas"
 d(T, "El esquema de seguridad empieza con 3 preguntas",
@@ -428,10 +437,433 @@ repaso(T, [("¿Qué hace CVE y qué hace CVSS?", "CVE identifica; CVSS puntúa l
            ("Rango de crítico", "9.0 a 10.0")])
 
 
+def cols(x, clase="col2"):
+    return f'<div class="{clase}">{x}</div>'
+
+
+def escenario(pasos, alto=70):
+    return escalera(pasos, alto=alto)
+
+
+def controles():
+    s = flecha(210, 250, 328, 250, "explota")
+    s += flecha(530, 250, 658, 250, grosor=4)
+    s += flecha(860, 250, 968, 250, "causa")
+    s += flecha(760, 112, 760, 208, "baja la probabilidad", 760, 160)
+    s += flecha(430, 388, 430, 292, "protege", 430, 340)
+    s += flecha(760, 388, 760, 292, "descubre", 760, 340)
+    s += flecha(658, 440, 534, 440, "activa")
+    s += flecha(1070, 388, 1070, 292, "disminuye", 1070, 340)
+    for x, t in [(10, "Amenaza"), (330, "Vulnerabilidad"), (660, "Ataque"), (970, "Impacto")]:
+        s += caja_svg(x, 215, 200, 72, t, tam=23)
+    s += caja_svg(630, 20, 260, 90, "Disuasivo", "convence de no hacerlo")
+    s += caja_svg(330, 392, 200, 96, "Preventivo", "y reduce impacto")
+    s += caja_svg(660, 392, 200, 96, "Detector")
+    s += caja_svg(970, 392, 200, 96, "Correctivo", "ya ocurrido")
+    return svg(1180, 500, s)
+
+
+def matriz():
+    filas = [("5 Muy probable", 5), ("4 Probable", 4), ("3 Posible", 3), ("2 No es posible", 2), ("1 Improbable", 1)]
+    s = ('<table class="matriz"><tr><th>Probabilidad \\ Impacto</th><th>1 Insignificante</th><th>2 Menor</th>'
+         '<th>3 Moderado</th><th>4 Importante</th><th>5 Catastrófico</th></tr>')
+    for nombre, prob in filas:
+        s += f"<tr><th>{nombre}</th>"
+        for imp in range(1, 6):
+            v = prob * imp
+            color = "#b9e4b0" if v <= 5 else "#ffe96b" if v <= 12 else "#ff9a90"
+            s += f'<td style="background:{color}">{v}</td>'
+        s += "</tr>"
+    return s + "</table>"
+
+
+parte("Parte 2 · Ataques a planes de contingencia", "Secciones 17 a 39 (segundo parcial)")
+
+T = "17 · Ataque"
+d(T, "De la amenaza al ataque",
+  escalera([("Amenaza", "intenta dañar:", "puede pasar"), ("Ataque", "ya sucedió o", "está sucediendo")], alto=80),
+  ul("<b>Ataque:</b> la culminación de una amenaza; generó o genera daño o pérdida.",
+     "Ataques lógicos = ciberataques. Lógico ↔ físico.",
+     "Nunca minimizarlo (hace que se repita). Recuperarse cuesta más que prevenir."))
+repaso(T, [("¿Qué es un ataque?", "La culminación de una amenaza: daño que ya ocurrió o está ocurriendo"),
+           ("¿Qué cuesta más?", "Recuperarse")])
+
+T = "18 · Clasificación de los ataques"
+d(T, "4 criterios",
+  tabla(["Criterio", "Tipos"],
+        ("a) Objetivo o intención", "Intencionado · no intencionado"),
+        ("b) Lugar", "Internos · externos"),
+        ("c) Lo evidentes que son", "Pasivos (observación, lectura, escucha) · activos"),
+        ("d) Flujo del bien", "Modificación · interrupción · intercepción · suplantación o falsificación")))
+d(T, "d) Por el flujo del bien",
+  tabla(["Ataque", "Qué pasa", "Afecta"],
+        ("<b>Intercepción</b>", "Alguien no autorizado observa, lee o escucha el bien en su traslado", "Confidencialidad"),
+        ("<b>Interrupción</b>", "El bien deja de estar disponible o no llega", "Disponibilidad"),
+        ("<b>Modificación</b>", "Un tercero lo altera en tránsito y lo entrega modificado", "Integridad"),
+        ("<b>Suplantación</b>", "Alguien se hace pasar por el emisor legítimo", "—")))
+repaso(T, [("Los 4 criterios", "Intención, lugar, evidencia, flujo del bien"),
+           ("Un ataque de solo escucha es…", "Pasivo"),
+           ("La interrupción afecta a…", "Disponibilidad")])
+
+T = "19 · Etapas de un ataque"
+d(T, "Intencionado: 3 etapas",
+  escalera([("Preparación", "ANTES"), ("Activación", "DURANTE"), ("Ejecución", "DESPUÉS")], alto=70),
+  ul("<b>Preparación:</b> objetivos, personas, hora y lugar, planes alternativos, dinero y otros recursos, qué se gana o pierde.",
+     "<b>Activación:</b> actividades que disparan el ataque y causan pérdida.",
+     "<b>Ejecución:</b> se observan los resultados."))
+d(T, "No intencionado: solo 2", escalera([("Activación",), ("Ejecución",)], alto=70),
+  p("No hay preparación, porque no se planeó."))
+repaso(T, [("Las 3 etapas", "Preparación, activación, ejecución"),
+           ("¿En cuál se observan los resultados?", "Ejecución (después)"),
+           ("¿Cuál falta si no es intencionado?", "Preparación")])
+
+T = "20 · Atacantes"
+d(T, "Quién ataca",
+  p("<b>Atacante o perpetrador:</b> entidad maliciosa o sujeto que causa o ha causado algún daño."),
+  p("También: ciberdelincuente, tercera entidad maliciosa, atacante informático, agente atacante, delincuente informático."),
+  cajas(2, ("Internos (insiders)", "Desde dentro de la organización."), ("Externos (outsiders)", "Desde fuera.")))
+d(T, "Sujeto contra acción",
+  tabla(["Atacante (sujeto)", "Ataque (acción)"], ("Spammer", "Spam"), ("Spoofer", "Spoofing"),
+        ("Ingeniero social", "Ingeniería social"), ("Phisher", "Phishing"), ("Hacker", "Hacking"),
+        ("Cracker", "—"), ("Hacktivista", "Hacktivismo")))
+repaso(T, [("Los 2 tipos de atacante", "Internos y externos"),
+           ("¿Phisher es el sujeto o la acción?", "El sujeto; la acción es phishing")])
+
+T = "21 · Técnicas de intrusión"
+d(T, "5 grupos y cómo se mitigan",
+  p("Métodos para acceder, modificar o dañar sistemas sin autorización."),
+  cols(tabla(["Grupo", "Técnicas", "Mitigación"],
+        ("<b>Redes</b>", "Escaneo de puertos, Man-in-the-Middle, sniffing, DoS/DDoS", "Firewalls, IDS/IPS, segmentación"),
+        ("<b>Software y sistemas</b>", "Exploits, desbordamiento de búfer, inyección SQL", "Parches, sandboxing"),
+        ("<b>Ingeniería social</b>", "Phishing, spear phishing, pretexting", "Capacitación, MFA"),
+        ("<b>Malware</b>", "Troyanos, ransomware, spyware, rootkits", "Antimalware, lista blanca, control de USB"),
+        ("<b>Físicos</b>", "Robo de equipos, keyloggers y hardware malicioso", "Acceso físico, cifrado, bloqueo de sesión")), "compacta"))
+repaso(T, [("Los 5 grupos", "Redes, software, ingeniería social, malware, físicos"),
+           ("Inyección SQL es de…", "Software y sistemas"),
+           ("Mitigación de la ingeniería social", "Capacitación y MFA")])
+
+T = "22 · Mecanismo de seguridad"
+d(T, "Definición",
+  p("Técnica, recomendación, actividad, consideración, objeto, animal o persona que implementa uno o varios <b>servicios</b> de seguridad."),
+  p("También: herramienta o control. Contesta <b>¿cómo lo voy a proteger?</b>", "grande"))
+d(T, "Relación entre servicios y mecanismos",
+  cajas(2, ("1 a 1", "Un servicio, un mecanismo."), ("1 a N", "Un servicio, varios mecanismos."),
+        ("N a 1", "Varios servicios, un mecanismo."), ("N a M", "Varios servicios, varios mecanismos.")),
+  p("No hay un solo mecanismo que dé <b>todos</b> los servicios."))
+repaso(T, [("¿Qué pregunta contesta un mecanismo?", "¿Cómo lo voy a proteger?"),
+           ("¿Existe uno que dé todos los servicios?", "No"),
+           ("Las relaciones posibles", "1:1, 1:N, N:1, N:M")])
+
+T = "23 · Clasificación de los mecanismos"
+d(T, "4 clasificaciones",
+  tabla(["Por…", "Tipos"],
+        ("el <b>servicio</b>", "Confidencialidad, integridad, disponibilidad, no repudio, autenticación, control de acceso"),
+        ("su <b>importancia</b>", "Requeridos (necesarios) · discrecionales (complementarios)"),
+        ("su <b>cobertura</b>", "Generales · específicos (modelo OSI)"),
+        ("su <b>acción</b>", "Preventivos · correctivos · detectores · disuasivos")),
+  truco("<b>Servicio, importancia, cobertura, acción</b>."))
+repaso(T, [("Las 4 clasificaciones", "Servicio, importancia, cobertura, acción"),
+           ("Tipos por acción", "Preventivos, correctivos, detectores, disuasivos"),
+           ("Tipos por importancia", "Requeridos y discrecionales")])
+
+T = "24 · Cómo actúa cada control"
+d(T, "Dónde pega cada uno", controles())
+d(T, "En palabras",
+  tabla(["Control", "Qué hace"],
+        ("<b>Disuasivo</b>", "Convence de no hacerlo: reduce la <u>probabilidad</u> («si tomas, no manejes»)"),
+        ("<b>Preventivo</b>", "Protege la vulnerabilidad y reduce el impacto; puede evitarlo"),
+        ("<b>Detector</b>", "Descubre el ataque y dispara el preventivo"),
+        ("<b>Correctivo</b>", "Disminuye el <u>impacto</u>, ya ocurrido")),
+  truco("No los cruces: disuasivo → probabilidad; correctivo → impacto."))
+repaso(T, [("¿Cuál reduce la probabilidad?", "Disuasivo"), ("¿Cuál actúa sobre el impacto ya ocurrido?", "Correctivo"),
+           ("¿Qué hace el detector?", "Descubre el ataque y dispara el preventivo")])
+
+T = "25 · Políticas de seguridad"
+d(T, "Definiciones",
+  ul("<b>Política de seguridad:</b> leyes, reglas y prácticas que regulan cómo dirigir, proteger y distribuir recursos para cumplir objetivos de seguridad.",
+     "<b>Políticas:</b> reglas y procedimientos sobre cómo prevenir, proteger y manejar riesgos.",
+     "<b>PSI / PSC:</b> declaración general de principios, acuerdos, reglas y recomendaciones para proteger un recurso informático."))
+d(T, "9 características", cols(ul("Vigencia permanente, se actualiza", "Referencia para otros esquemas",
+  "Enfocadas a cada institución", "Estructura bien definida", "Documento oficial", "Claras, exactas, precisas y concisas",
+  "Dicen lo aceptable y lo no aceptable", "Accesibles a toda la comunidad", "Aprobadas por la alta dirección, para todo el personal")))
+repaso(T, [("¿Quién las aprueba?", "La alta dirección"), ("¿A quién aplican?", "A todas las personas que laboran"),
+           ("¿Caducan?", "Son de vigencia permanente y se actualizan")])
+
+T = "26 · Actualización"
+d(T, "Cuándo se actualizan: con cambios significativos",
+  cajas(3, ("Giro", "Cambio de giro."), ("Tecnología", "Adopción de nueva."), ("Fusión", "De áreas."),
+        ("Separación", "De áreas."), ("Puestos", "Cambios de puestos."), ("Actividades", "Cambios en ellas.")))
+repaso(T, [("¿Cuándo se actualizan?", "Cuando hay cambios significativos"),
+           ("Tres ejemplos", "Giro, tecnología, fusión o separación de áreas, puestos, actividades")])
+
+T = "27 · Objetivos y ventajas"
+d(T, "8 objetivos", cols(ol("Definir controles", "Estandarizar la seguridad humana y tecnológica",
+  "Responsabilidades, sanciones o premios", "Aclarar qué se protege y por qué", "Indicar qué se permite y qué se deniega",
+  "Bases para resolver conflictos", "Prevenir pérdida de información y bienes", "Uso adecuado y eficiente de los bienes")))
+d(T, "6 ventajas", ul("Regular la adquisición de bienes", "Manejo de la excusa llamada ignorancia",
+  "Manejo adecuado durante una auditoría", "Saber qué hacer ante eventualidades", "Saber qué hacer y qué no",
+  "Las autoridades saben cómo reaccionar"))
+repaso(T, [("3 objetivos", "Definir controles, aclarar qué se protege, indicar qué se permite y deniega"),
+           ("3 ventajas", "Contra la excusa de ignorancia, útiles en auditoría, saber qué hacer ante eventualidades")])
+
+T = "28 · Principios"
+d(T, "Los 7 principios que deben reflejar",
+  cajas(3, ("Autorización", ""), ("Mínimo privilegio", ""), ("Separación de funciones", ""), ("Auditoría", ""),
+        ("Redundancia", ""), ("Reducción del riesgo", ""), ("Responsabilidad individual", "")),
+  p("<b>Ojo:</b> son 7 (el audio hablaba de 6 y omitía Auditoría)."))
+repaso(T, [("Los 7 principios", "Autorización, mínimo privilegio, separación de funciones, auditoría, redundancia, reducción del riesgo, responsabilidad individual")])
+
+T = "29 · Redacción"
+d(T, "Primero se elige una filosofía",
+  cajas(2, ("Prohibitiva o restrictiva", "«Todo está <u>prohibido</u> excepto lo que expresamente se permite»."),
+        ("Permisiva", "«Todo está <u>permitido</u> excepto lo que expresamente se prohíbe».")))
+d(T, "Reglas de redacción", cols(ul("Reflejar los principios", "Indicar fecha de entrada en vigor", "Evitar verbos en futuro",
+  "Evitar el «NO»: redactar en positivo", "Cada regla tiene un dueño", "Actualización",
+  "Sin ambigüedades y con términos conocidos", "Concentrarse en la capacitación")))
+repaso(T, [("Las 2 filosofías", "Prohibitiva (todo prohibido salvo…) y permisiva (todo permitido salvo…)"),
+           ("¿Qué tiempo verbal se evita?", "El futuro"), ("¿Y qué palabra?", "«NO»")])
+
+T = "30 · Grupo de trabajo"
+d(T, "6 perfiles diseñan las políticas",
+  cajas(3, ("Persona con autoridad", ""), ("Representante jurídico", ""), ("Editor / redactor", ""),
+        ("Psicólogos", ""), ("Administradores de sistemas", ""), ("Usuario típico", "")))
+repaso(T, [("Los 6 integrantes", "Autoridad, jurídico, redactor, psicólogos, administradores, usuario típico")])
+
+T = "31 · Rubros"
+d(T, "Cómo se organiza el contenido",
+  ul("Dividir en <b>rubros</b> y agrupar las políticas de cada uno.",
+     "Considerar reglas según la <b>jerarquía de puestos</b>."))
+
+T = "32 · Metodología"
+d(T, "9 pasos para desarrollarlas",
+  escalera([("1 Objetivos",), ("2 Preparación",), ("3 Redacción",), ("4 Edición",), ("5 Aprobación", "por comisión")], alto=60),
+  escalera([("6 Difusión",), ("7 Revisión",), ("8 Aplicación",), ("9 Actualización",)], alto=60),
+  p("<b>Ojo:</b> el orden final es revisión → aplicación → actualización."))
+d(T, "8 partes del contenido", cols(ul("Ámbito de aplicación", "Análisis de riesgo", "Enunciados de políticas", "Sanciones",
+  "Usos éticos de los recursos", "Procedimientos para incidentes", "Glosario de términos", "Anexos")))
+repaso(T, [("Rubros de las políticas (31)", "Se agrupan por rubro y según jerarquía de puestos"),
+           ("Los 9 pasos", "Objetivos, preparación, redacción, edición, aprobación, difusión, revisión, aplicación, actualización"),
+           ("¿Quién aprueba?", "Una comisión")])
+
+T = "33 · Modelos de seguridad"
+d(T, "Dos clases",
+  cajas(2, ("Concreto", "Usa <u>nombres puntuales</u>."), ("Abstracto", "Habla de sujetos, actividades, permisos, restricciones…")))
+
+T = "34 · Control de acceso"
+d(T, "4 modelos",
+  tabla(["Modelo", "Idea", "Ejemplo de clase"],
+        ("<b>Matriz de acceso</b>", "Sujetos, derechos u obligaciones, objetos", "—"),
+        ("<b>HRU</b> (Harrison, Ruzzo, Ullman)", "La matriz, con condiciones", "—"),
+        ("<b>Take-Grant</b>", "Take: el de arriba toma del de abajo. Grant: el de arriba delega", "La jefatura asienta calificaciones; el jefe pide a la secretaria un correo"),
+        ("<b>Bell-LaPadula</b>", "Multinivel, de confidencialidad", "Un nivel inferior no ve lo del superior")))
+repaso(T, [("Concreto o abstracto: ¿cuál usa nombres?", "Concreto"), ("Los 4 modelos", "Matriz, HRU, Take-Grant, Bell-LaPadula"),
+           ("¿Cuál es la matriz con condiciones?", "HRU"), ("¿Cuál es multinivel?", "Bell-LaPadula")])
+
+T = "35 · Flujo y entropía"
+d(T, "Modelo de flujo de información",
+  p("Se basa en la <b>teoría de la información</b>."), p("Entropía = grado de incertidumbre", "grande"))
+
+T = "36 · Integridad"
+d(T, "2 modelos",
+  cajas(2, ("Biba", "Sujeto → activo; se necesita el <u>mismo nivel</u> para manipular."),
+        ("Clark-Wilson", "<u>Integridad y confidencialidad</u> al manejar bienes.")))
+repaso(T, [("¿Qué es la entropía?", "Grado de incertidumbre"), ("Los 2 modelos de integridad", "Biba y Clark-Wilson"),
+           ("¿Cuál pide el mismo nivel?", "Biba")])
+
+T = "37 · Plan de contingencia"
+d(T, "Qué es",
+  p("Pasos a seguir, <b>luego de un desastre</b>, para recuperar, aunque sea en parte, la capacidad funcional de la organización."),
+  p("Otros nombres: protocolos de emergencia, de eventualidades o de recuperación; recuperación de desastres."))
+d(T, "4 fases",
+  escalera([("Evaluación",), ("Planeación",), ("Ejecución",), ("Pruebas de", "viabilidad")], alto=70),
+  p("2 tipos de procedimientos: <b>preventivos</b> y <b>correctivos</b> (planificados y no planificados)."))
+repaso(T, [("¿Para qué sirve?", "Recuperar la capacidad funcional tras un desastre"),
+           ("Las 4 fases", "Evaluación, planeación, ejecución, pruebas de viabilidad"),
+           ("Los 2 procedimientos", "Preventivos y correctivos")])
+
+T = "38 · Ventajas y desventajas"
+d(T, "Del plan de contingencia",
+  cajas(2, ("Ventajas", "Quita el caos<br>Fomenta la cultura de reporte<br>Da resiliencia"),
+        ("Desventajas", "Menos flexibilidad<br>Cuesta tiempo y recursos<br>Sesgo de experiencia<br>Falsa sensación de seguridad<br>Desactualización<br>Responsabilidades mal asignadas")))
+repaso(T, [("3 ventajas", "Quita el caos, cultura de reporte, resiliencia"),
+           ("3 desventajas", "Cuesta recursos, falsa seguridad, desactualización")])
+
+T = "39 · DRP"
+d(T, "Disaster Recovery Plan: 3 subplanes",
+  escalera([("Respaldo", "ANTES"), ("Emergencia", "DURANTE o", "justo después"), ("Recuperación", "DESPUÉS, ya", "controlada")], alto=80),
+  tabla(["Subplan", "Finalidad"], ("Respaldo", "Evitar que la amenaza se materialice"),
+        ("Emergencia", "Minimizar los efectos adversos"), ("Recuperación", "Restaurar todo como estaba")))
+repaso(T, [("Los 3 subplanes", "Respaldo, emergencia, recuperación"), ("¿Cuál minimiza efectos?", "Emergencia"),
+           ("¿Cuál restaura?", "Recuperación")])
+
+parte("Parte 3 · Riesgos, auditoría y ética", "Secciones 40 a 53 (de tus apuntes, Clases 19 a 21)")
+
+T = "40 · Análisis de riesgos"
+d(T, "Las 3 preguntas, en orden",
+  escalera([("¿Qué quiero", "proteger?"), ("¿De qué?",), ("¿Cómo?",)], alto=70),
+  p("12 términos: activo, riesgo, aceptación, análisis, manejo, evaluación, impacto, pérdida esperada, vulnerabilidad, amenaza, riesgo residual, control."))
+d(T, "Definiciones que hay que distinguir",
+  cols(tabla(["Término", "Qué es"],
+        ("<b>Análisis</b>", "Usar información para identificar fuentes y estimar frecuencia y magnitud"),
+        ("<b>Manejo</b>", "Identificar, controlar y minimizar o eliminar riesgos a un costo aceptable"),
+        ("<b>Evaluación</b>", "Comparar los resultados del análisis con criterios"),
+        ("<b>Impacto</b>", "Pérdida por la actividad de una amenaza"),
+        ("<b>Pérdida esperada</b>", "Impacto anticipado y negativo a los activos"),
+        ("<b>Riesgo residual</b>", "El que queda después de todas las medidas necesarias")), "compacta"))
+d(T, "Ejemplo de clasificación (Tabla 1.1)",
+  tabla(["Incidencias por año", "Clasificación"], ("0", "Ninguna"), ("1–3", "Baja"), ("4–7", "Media"),
+        ("8–14", "Alta"), ("15–19", "Crítica"), ("20–30", "Extrema")),
+  p("Usa estos rangos; el texto del audio menciona otros."))
+repaso(T, [("Riesgo que queda tras las medidas", "Residual"), ("¿Quién compara con criterios?", "La evaluación"),
+           ("10 incidencias al año es…", "Alta")])
+
+T = "41 · Recopilar información"
+d(T, "Cómo se recopila",
+  ul("<b>Apoyo de la alta dirección:</b> avisa al personal qué habrá y qué disposición debe tener.",
+     "<b>Tiempo</b>, para que la información sea veraz.",
+     "<b>Técnicas:</b> entrevistas, cuestionarios, checklist.",
+     "Siempre debe quedar <b>evidencia</b>."))
+repaso(T, [("Las 3 técnicas", "Entrevistas, cuestionarios, checklist"), ("¿Qué apoyo se necesita?", "El de la alta dirección")])
+
+T = "42 · Métodos"
+d(T, "Cuantitativo y cualitativo",
+  cajas(2, ("Cuantitativo", "Números, fórmulas, costo ($).<br>ALE o EAC = <u>frecuencia × valor del activo</u> (o clasificación del daño)."),
+        ("Cualitativo", "Cualidades: colores, figuras, palabras.")),
+  p("Ambos usan amenazas, vulnerabilidades y controles."))
+d(T, "Semáforo de continuidad",
+  tabla(["Continuidad de actividades", "Color", "Nivel"], ("No hay evento", "Verde", "Nada"),
+        ("Eventualidades en 1 o 2 áreas", "Amarillo", "Medio"), ("Eventualidades en más de 3", "Rojo", "Mucho")))
+d(T, "Figura 1: cómo se relacionan",
+  escalera([("Amenazas",), ("Vulnera-", "bilidad"), ("Controles", "se interponen"), ("Activo",), ("Impacto",)], alto=70),
+  p("Impacto: destrucción, denegación de servicios, revelación o modificación."))
+repaso(T, [("Fórmula de ALE", "Frecuencia × valor del activo"), ("¿Cuál usa colores y palabras?", "Cualitativo"),
+           ("4 impactos", "Destrucción, denegación, revelación, modificación")])
+
+T = "43 · Pasos del análisis"
+d(T, "8 pasos, según las 3 preguntas",
+  tabla(["Pregunta", "Pasos"], ("<b>¿Qué?</b>", "1 Identificar y evaluar activos"),
+        ("<b>¿De qué?</b>", "2 Amenazas · 3 Vulnerabilidades · 4 Impacto"),
+        ("<b>¿Cómo?</b>", "5 Controles en el lugar · 6 Riesgos residuales (conclusiones) · 7 Controles adicionales (recomendaciones)"),
+        ("<b>Cierre</b>", "8 Informe del análisis")),
+  p("Debe indicar: nivel actual de riesgo, consecuencias probables y qué hacer si el residual es muy alto."))
+repaso(T, [("Paso 1", "Identificar y evaluar activos"), ("Pasos 2 a 4", "Amenazas, vulnerabilidades, impacto"),
+           ("Pasos 5 a 8", "Controles actuales, residuales, controles adicionales, informe")])
+
+T = "44 · Periodicidad"
+d(T, "¿Cada cuánto?",
+  p("Cada que haya <b>cambios significativos</b>.", "grande"), p("Algunos departamentos usan matriz FODA."))
+T = "45 · Costos"
+d(T, "La desigualdad",
+  p("Ca &gt; Cr &gt; Cs", "grande"),
+  tabla(["Sigla", "Costo de…"], ("<b>Ca</b>", "los medios para atacar"), ("<b>Cr</b>", "el sistema o los recursos"),
+        ("<b>Cs</b>", "las medidas de seguridad")),
+  truco("Atacar debe costar más que lo atacado, y protegerlo menos de lo que vale."))
+repaso(T, [("¿Cada cuánto se analiza?", "Cuando hay cambios significativos"), ("La desigualdad", "Ca > Cr > Cs"),
+           ("¿Qué es Cs?", "Costo de las medidas de seguridad")])
+
+T = "46 · Elementos críticos"
+d(T, "3 definiciones",
+  ul("<b>Gestión de riesgos:</b> enfoque estructurado para manejar amenazas y vulnerabilidades: identificar, analizar, evaluar y definir tratamiento.",
+     "<b>Proceso crítico:</b> actividad que no se puede dejar de hacer ni en una emergencia mayor.",
+     "<b>Escenario de riesgo:</b> descripción del entorno con lo que puede suceder; se decide qué cambiar."))
+repaso(T, [("¿Qué es un proceso crítico?", "Lo que no se puede dejar de hacer en ninguna emergencia")])
+
+T = "47 · Técnicas"
+d(T, "5 técnicas de gestión de riesgos",
+  tabla(["Técnica", "Clave"], ("<b>What if</b>", "«¿Qué pasaría si…?»"),
+        ("<b>APR</b> (análisis preliminar)", "Cuando el proyecto apenas comienza; queda en documento"),
+        ("<b>Cinco porqués</b>", "Problema, 5 preguntas y sus respuestas"),
+        ("<b>FMEA</b> (modos de fallo)", "Eliminar fallas antes de que ocurran: frecuencia, gravedad, detección"),
+        ("<b>Checklist</b>", "Medidas con casilla hecho / no hecho")))
+repaso(T, [("Las 5 técnicas", "What if, APR, cinco porqués, FMEA, checklist"), ("¿Cuál va al inicio del proyecto?", "APR"),
+           ("FMEA puntúa…", "Frecuencia, gravedad y detección")])
+
+T = "48 · Matriz de riesgos"
+d(T, "Nivel de riesgo = Probabilidad × Impacto", matriz())
+d(T, "Los 3 niveles",
+  tabla(["Nivel", "Rango", "Significa"], ("Bajo (verde)", "1–5", "Probablemente no suceda; sin consecuencias negativas"),
+        ("Medio (amarillo)", "6–12", "Molestia, contratiempos"), ("Alto (rojo)", "15–25", "Consecuencias graves")),
+  p("«¿Qué tan severo?» es impacto. «¿Qué tan probable?» es probabilidad."))
+repaso(T, [("Fórmula", "Probabilidad × impacto"), ("Probable (4) e importante (4)", "16: alto"),
+           ("Posible (3) y menor (2)", "6: medio")])
+
+T = "49 · Auditoría informática"
+d(T, "Definición",
+  p("Recoger, agrupar y evaluar <b>evidencias</b> para saber si un sistema salvaguarda el activo, mantiene la integridad de los datos, cumple los fines de la organización y usa eficientemente los recursos."))
+d(T, "4 objetivos",
+  ol("Control de la función informática.", "Análisis de la eficiencia de los sistemas informáticos.",
+     "Verificación del cumplimiento de la normativa.", "Revisión de la eficaz gestión de los recursos."),
+  p("<b>Ojo:</b> en el audio el 2.º suena como «cumplimiento de los objetivos de la organización». Reconoce los dos."))
+d(T, "4 características",
+  cajas(2, ("Eficiencia", "Usar bien los recursos."), ("Eficacia", "Lograr los objetivos."),
+        ("Rentabilidad", "Utilidad o beneficio (ROI)."), ("Seguridad", "Preservar la CIA.")))
+repaso(T, [("¿Qué se recoge y evalúa?", "Evidencias"), ("Los 4 objetivos", "Control, eficiencia, cumplimiento de normativa, gestión de recursos"),
+           ("Las 4 características", "Eficiencia, eficacia, rentabilidad, seguridad")])
+
+T = "50 · Pasos de la auditoría"
+d(T, "8 pasos",
+  escalera([("1 Planeación", "programas"), ("2 Preliminares", "entrevistas"), ("3 Diagnóstico", "administrativo"), ("4 Investigación", "previa")], alto=70),
+  escalera([("5 Programa", "plan y tiempos"), ("6 Obtener", "información"), ("7 Analizar", "y evaluar"), ("8 Informe", "final")], alto=70))
+repaso(T, [("Pasos 1 a 4", "Planeación, trabajos preliminares, diagnóstico, investigación previa"),
+           ("Pasos 5 a 8", "Programa, obtener información, analizar, informe")])
+
+T = "51 · Ética informática"
+d(T, "Ética y moral",
+  ul("<b>Ética:</b> ciencia del comportamiento moral de los hombres en sociedad.",
+     "<b>Moral:</b> del latín <i>mos, mores</i> (costumbre): normas adquiridas por hábito.",
+     "<b>Ética informática:</b> analiza los problemas éticos que crea la tecnología y su impacto social, y formula políticas para usarla éticamente."))
+d(T, "De las problemáticas de la tecnología surge",
+  tabla(["Etapa", "Equipos", "Redes", "Aplicaciones", "Viral"], ("a", "Sí", "No", "—", "—"), ("b", "Sí", "Sí", "No", "—"),
+        ("c", "Sí", "Sí", "Sí", "No"), ("d", "Sí", "Sí", "Sí", "Sí")),
+  p("Cada etapa agrega algo: equipos → redes → aplicaciones → viral."))
+d(T, "Qué abarca", ul("Ética profesional general", "Utilización de la información", "Software como bien o propiedad",
+  "Bienes informáticos como instrumento de actos dañinos", "Medios y amenazas de la informática", "Dimensiones sociales de la información"))
+repaso(T, [("¿De dónde viene «moral»?", "Del latín mos, mores: costumbre"),
+           ("Las 4 etapas agregan…", "Equipos, redes, aplicaciones, viral")])
+
+T = "52 · Códigos deontológicos"
+d(T, "Códigos de conducta profesional",
+  p("Los desarrollan asociaciones de profesionales de informática y algunas empresas. <b>6 funciones:</b>"),
+  ol("Dar normas éticas a una profesión.", "Suplementar la ley y ayudar a legisladores y jueces.", "Concienciación pública.",
+     "Función sociológica: identidad de grupo.", "Fuente de evaluación pública de la profesión.",
+     "Armonizar legislaciones divergentes o ausentes entre países."))
+repaso(T, [("¿Quién los desarrolla?", "Asociaciones profesionales y algunas empresas"),
+           ("3 funciones", "Normas éticas, suplemento a la ley, identidad de grupo")])
+
+T = "53 · Principios de ética"
+d(T, "14 principios", cols(ol("Secreto profesional y confidencialidad", "Responsabilidad profesional",
+  "Lealtad a la empresa y al público", "Dignidad, honestidad, honradez", "Servicio al bien común",
+  "Preparación académica continua", "Solidaridad profesional", "Integridad profesional",
+  "Derecho a proveer y recibir información", "Transmitir datos con exactitud", "Evitar invasiones a la intimidad",
+  "Usar solo medios justos u honestos", "Saber mostrar su competencia", "Propiedad intelectual y derechos de autor")))
+repaso(T, [("Menciona 7 principios", "Cualquiera de los 14 de la diapositiva anterior")])
+
+
+def indices():
+    """Tres diapositivas de índice, con enlace y número de página de cada sección."""
+    cortes = [("Parte 1 · primer parcial", 1, 16), ("Parte 2 · segundo parcial", 17, 39),
+              ("Parte 3 · riesgos, auditoría y ética", 40, 53)]
+    inicio = {}
+    for pos, x in enumerate(diapos):
+        m = re.match(r'<div class="tema">(\d+) · ([^<]*)</div>', x)
+        if m:
+            inicio.setdefault(int(m.group(1)), (pos, m.group(2)))
+    out = []
+    for titulo, a, b in cortes:
+        items = ""
+        for n in range(a, b + 1):
+            pos, nombre = inicio[n]
+            pag = pos + 1 + len(cortes)  # las diapositivas de índice van después de la portada
+            items += f'<a href="#p{pag}"><span>{n}. {nombre}</span><span>{pag}</span></a>'
+        out.append(f'<div class="tema">Índice</div><h1>{titulo}</h1><div class="cuerpo"><div class="indice">{items}</div></div>')
+    return out
+
+
 def main():
+    diapos[1:1] = indices()
     total = len(diapos)
-    cuerpo = "".join(f'<section>{x}<div class="num">{i} / {total}</div></section>' for i, x in enumerate(diapos, 1))
-    doc = (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SIB · Primer parcial</title>'
+    cuerpo = "".join(f'<section id="p{i}">{x}<div class="num">{i} / {total}</div></section>' for i, x in enumerate(diapos, 1))
+    doc = (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SIB · Todo el curso</title>'
            f'<style>{CSS}</style></head><body>{cuerpo}</body></html>')
     with tempfile.TemporaryDirectory() as td:
         h = Path(td) / "p.html"
