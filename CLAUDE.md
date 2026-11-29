@@ -345,7 +345,9 @@ profesora: **mandan sobre NotebookLM** (tenía 6 principios en vez de 7 y las fa
 **Presentación en PDF** (fondo blanco, diagramas, preguntas y respuestas): `python3 scripts/build_sib_presentacion.py` →
 `decimo/SIB/SIB-Resumenes/SIB-presentacion-curso.pdf` (un solo PDF con las 53 secciones del Repaso: el usuario lo quiere
 completo, no por parciales). El contenido base vive en el script y lo que solo está en las clases en
-`scripts/sib_presentacion_clases.py`; reduce solo las diapositivas que no caben (la salida debe decir `cortadas: []`).
+`scripts/sib_presentacion_clases.py`; reduce solo las diapositivas que no caben (la salida debe decir `cortadas: []`). Colores de la pluma del usuario
+(29 nov): azul definiciones, verde listas y pasos, rojo ojo/fórmulas, negro lo demás (`COLOREAR` en el script). No mover
+los números de página: sus prompts de podcast y apuntes los usan.
 
 ## Guías del examen final (17 nov 2026)
 

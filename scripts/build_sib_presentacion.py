@@ -46,6 +46,13 @@ svg text { font-family: Helvetica, Arial, sans-serif; fill: #000; }
 .indice { columns: 2; column-gap: 70px; }
 .indice a { display: flex; justify-content: space-between; gap: 16px; color: #000; text-decoration: none;
   font-size: 25px; line-height: 1.3; padding: 5px 0; border-bottom: 1px solid #ccc; break-inside: avoid; }
+/* tintas: azul = definiciones, verde = listas y pasos, rojo = ojo */
+.az, .az b, .az td, .az li { color: #0b46c4; }
+.ve { color: #0a7a2f; } li.ve::marker { color: #0a7a2f; } .ve b { color: #0a7a2f; }
+.ro, .ro b, .ro td, .ro li { color: #c40000; } li.ro::marker { color: #c40000; }
+li.az::marker { color: #0b46c4; }
+svg.pasos rect[rx] { stroke: #0a7a2f; } svg.pasos text.t { fill: #0a7a2f; }
+.leyenda { display: flex; justify-content: center; gap: 16px 34px; flex-wrap: wrap; font-size: 27px; font-weight: bold; }
 .num { position: absolute; right: 28px; bottom: 18px; font-size: 16px; color: #777; }
 """
 
@@ -100,7 +107,7 @@ def caja_svg(x, y, w, h, *lineas, tam=25):
     s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff" stroke="#000" stroke-width="3"/>'
     for i, t in enumerate(lineas):
         peso = "bold" if i == 0 else "normal"
-        s += (f'<text x="{cx}" y="{cy + i * tam * 1.24 + tam * .35}" text-anchor="middle" '
+        s += (f'<text class="{"t" if i == 0 else ""}" x="{cx}" y="{cy + i * tam * 1.24 + tam * .35}" text-anchor="middle" '
               f'font-size="{tam if i == 0 else tam - 5}" font-weight="{peso}">{t}</text>')
     return s
 
@@ -192,7 +199,10 @@ diapos.append(
     '<div class="cuerpo" style="text-align:center"><p class="grande" style="font-size:64px">Seguridad Informática Básica</p>'
     '<p>Todo el curso para el final · 53 secciones, las mismas del Repaso del sitio</p>'
     '<p style="margin-top:30px">Lee, tapa y contesta. Las páginas con fondo negro en el título son para ponerte a prueba.</p>'
-    '<p style="font-size:24px">De la Clase 22 (ley de protección de datos) no hay material.</p></div>')
+    '<div class="leyenda" style="margin-top:34px"><span style="color:#0b46c4">AZUL: definiciones</span>'
+    '<span style="color:#0a7a2f">VERDE: listas, clasificaciones y pasos</span>'
+    '<span style="color:#c40000">ROJO: ojo, no confundir, fórmulas</span><span>NEGRO: lo demás</span></div>'
+    '<p style="font-size:24px;margin-top:24px">De la Clase 22 (ley de protección de datos) no hay material.</p></div>')
 
 
 def parte(titulo, rango):
@@ -861,6 +871,49 @@ def indices():
     return out
 
 
+# colorea cada diapositiva según lo que es; las preguntas, el índice y los trucos quedan en negro
+COLOREAR = r"""
+document.querySelectorAll('section').forEach(function (s) {
+  var h = s.querySelector('h1'), c = s.querySelector('.cuerpo'), tema = s.querySelector('.tema');
+  if (!h || !c || !tema || /^(Índice|Prioridad)/.test(tema.textContent)) return;
+  var titulo = h.textContent.trim();
+  if (/^(Sin mirar atrás|Respuestas)$/.test(titulo)) return;
+  function pinta(q, k) { c.querySelectorAll(q).forEach(function (e) { e.classList.add(k); }); }
+  var esOjo = /No confundir|Errores|recalcó|reglas que preguntan|Reglas del manejo|Si te auditan|desigualdad|preguntó en clase|Sanciones|No es por calendario|conclusión/i.test(titulo);
+  var esDef = /^(Definición|Definiciones|Qué es|Quién ataca)|Definición/i.test(titulo);
+  c.querySelectorAll('li, p, .caja, table, .truco').forEach(function (e) {
+    if (e.classList.contains('truco') || e.closest('.truco') || (e.parentElement && e.parentElement.closest('.caja'))) return;
+    var t = e.textContent.trim();
+    if (/^(Ojo|Error|Nunca)/.test(t) || /Error común|≠/.test(t)) { e.classList.add('ro'); return; }
+    if (e.tagName === 'P' && e.classList.contains('grande') && /[=×>]/.test(t)) { e.classList.add('ro'); return; }
+    if (esOjo) { if (e.tagName !== 'TABLE') e.classList.add('ro'); else e.querySelectorAll('td').forEach(function (x) { x.classList.add('ro'); }); return; }
+    if (e.tagName === 'TABLE') {
+      var cab = Array.prototype.map.call(e.querySelectorAll('th'), function (x) { return x.textContent; }).join('|');
+      if (e.classList.contains('matriz')) return;
+      var def = /Qué es|Qué significa|Qué hace|Definición/.test(cab);
+      e.querySelectorAll('tr').forEach(function (f) {
+        Array.prototype.forEach.call(f.querySelectorAll('td'), function (x, j) {
+          if (j === 0) x.classList.add('ve'); else if (def) x.classList.add('az');
+        });
+      });
+      return;
+    }
+    if (e.classList.contains('caja')) {
+      var b = e.querySelector('b'), resto = b ? t.slice(b.textContent.length).trim() : t;
+      if (!resto) { e.classList.add('ve'); return; }
+      if (b) b.classList.add('ve');
+      e.classList.add('az'); return;
+    }
+    var primero = e.firstElementChild;
+    var termino = primero && primero.tagName === 'B' && t.indexOf(primero.textContent) === 0 && /:$/.test(primero.textContent.trim());
+    if (e.tagName === 'LI') { e.classList.add(termino || esDef ? 'az' : 've'); return; }
+    if (termino || esDef || /Síndrome|Modelo de flujo/.test(titulo)) e.classList.add('az');
+  });
+  c.querySelectorAll('b').forEach(function (b) { if (/%/.test(b.textContent)) b.classList.add('ro'); });
+  c.querySelectorAll('svg').forEach(function (g) { g.classList.add('pasos'); });
+});
+"""
+
 # si algo no cabe en la diapositiva, se reduce hasta que quepa
 AJUSTAR = """
 document.querySelectorAll('section').forEach(function (s) {
@@ -890,7 +943,7 @@ def main():
     cuerpo = "".join(f'<section id="p{i}">{envolver(x)}<div class="num">{i} / {total}</div></section>'
                      for i, x in enumerate(diapos, 1))
     doc = (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>SIB · Todo el curso</title>'
-           f'<style>{CSS}</style></head><body>{cuerpo}<script>{AJUSTAR}</script></body></html>')
+           f'<style>{CSS}</style></head><body>{cuerpo}<script>{COLOREAR}</script><script>{AJUSTAR}</script></body></html>')
     with tempfile.TemporaryDirectory() as td:
         h = Path(td) / "p.html"
         h.write_text(doc, encoding="utf-8")
