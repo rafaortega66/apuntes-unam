@@ -114,7 +114,7 @@
     '<div class="rr-abajo">' +
     '<div class="rr-fila"><button data-rr="menos">− más lento</button><span class="rr-ppm"></span><button data-rr="mas">más rápido +</button></div>' +
     '<div class="rr-fila"><button data-rr="atras">◀ frase</button><button class="rr-principal" data-rr="play">▶ Play</button><button data-rr="adelante">frase ▶</button></div>' +
-    '<div class="rr-fila"><button data-rr="repetir">↺ Repetir</button><button data-rr="siguiente">Siguiente sección</button><button data-rr="pantalla">⛶</button><button data-rr="salir">✕ Salir</button></div>' +
+    '<div class="rr-fila"><button data-rr="repetir">↺ Repetir</button><button data-rr="anterior">Sección anterior</button><button data-rr="siguiente">Siguiente sección</button><button data-rr="pantalla">⛶</button><button data-rr="salir">✕ Salir</button></div>' +
     '</div>';
   document.body.appendChild(capa);
   var elPal = capa.querySelector('.rr-palabra'), elArriba = capa.querySelector('.rr-arriba'),
@@ -231,6 +231,7 @@
     atras: function () { saltar(-1); },
     adelante: function () { saltar(1); },
     repetir: function () { pausa(); i = 0; pintar(); },
+    anterior: function () { abrir((sec - 1 + secciones.length) % secciones.length); },
     siguiente: function () { abrir((sec + 1) % secciones.length); },
     pantalla: function () {
       if (document.fullscreenElement) document.exitFullscreen();

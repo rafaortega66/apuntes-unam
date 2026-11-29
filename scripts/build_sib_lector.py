@@ -20,7 +20,7 @@ DIR = os.path.join(ROOT, "materias", "seguridad-informatica-basica")
 APUNTES = os.path.join(ROOT, "decimo", "SIB", "SIB-Apuntes")
 PRECISION = os.path.join(ROOT, "decimo", "SIB", "SIB-Resumenes", "fuente", "SIB-precision.html")
 REPASO = os.path.join(ROOT, "decimo", "SIB", "SIB-Resumenes", "fuente", "SIB-repaso.html")
-V = "20261128e"
+V = "20261128f"
 
 FECHAS = {1: "27 ago", 2: "1 sep", 3: "3 sep", 4: "8 sep", 5: "10 sep", 6: "17 sep", 7: "22 sep",
           8: "24 sep", 9: "29 sep", 10: "1 oct", 11: "6 oct", 12: "8 oct", 13: "13 oct",
