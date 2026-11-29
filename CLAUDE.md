@@ -342,6 +342,9 @@ correrlo tras tocar cualquier clase de SIB. Los recuadros «Como está en tus ap
 `decimo/SIB/SIB-Resumenes/fuente/SIB-precision.html`. Los `.txt` de `SIB-Apuntes/` transcriben la presentación de la
 profesora: **mandan sobre NotebookLM** (tenía 6 principios en vez de 7 y las fases de las políticas incompletas).
 
+**Presentación en PDF** (fondo blanco, diagramas, preguntas y respuestas): `python3 scripts/build_sib_presentacion.py` →
+`decimo/SIB/SIB-Resumenes/SIB-presentacion-parcial-1.pdf` (secciones 1–16 del Repaso; el contenido vive en el script).
+
 ## Guías del examen final (17 nov 2026)
 
 `materias/<slug>/guia-final.html` (una por materia) y `guias-finales.html` (índice, enlazado en la portada) se **generan** con
