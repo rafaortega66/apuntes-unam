@@ -350,6 +350,9 @@ completo, no por parciales). El contenido base vive en el script y lo que solo e
 los números de página: sus prompts de podcast y apuntes los usan. **Resumen tipo libro** (A4, sin preguntas, mismo
 contenido y colores): `python3 scripts/build_sib_libro.py` → `SIB-resumen-libro.pdf`; correrlo si cambia la presentación.
 
+**Examen de práctica del final** (3 dic 2026): `materias/seguridad-informatica-basica/practica-final.html`, se genera con
+`python3 scripts/build_sib_practica.py` (bancos de preguntas dentro del script) — no editar a mano.
+
 ## Guías del examen final (17 nov 2026)
 
 `materias/<slug>/guia-final.html` (una por materia) y `guias-finales.html` (índice, enlazado en la portada) se **generan** con
