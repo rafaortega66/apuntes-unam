@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIB · Arma todo el curso</title>
+<style>
+  :root { --c:#E8735C; --ok:#0a7a2f; --mal:#c40000; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; padding:14px; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; background:#f6f4f1; color:#161616; }
+  main { max-width:900px; margin:0 auto; }
+  a { color:var(--c); }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  h2 { font-size:15px; margin:18px 0 8px; text-transform:uppercase; color:#555; }
+  p { margin:4px 0 10px; font-size:14px; }
+  button, .boton { font:inherit; font-size:14px; padding:9px 14px; border-radius:8px; border:1.5px solid #bbb; background:#fff; cursor:pointer; color:#161616; text-decoration:none; display:inline-block; }
+  .principal { background:var(--c); border-color:var(--c); color:#fff; font-weight:600; }
+  .lista { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
+  .lista .boton { text-align:left; display:flex; justify-content:space-between; gap:8px; border-radius:10px; }
+  .lista .hecho { border-color:var(--ok); background:#e8f6e6; }
+  .avance { height:10px; background:#e4e0da; border-radius:6px; overflow:hidden; margin:8px 0 4px; }
+  .avance i { display:block; height:100%; background:var(--ok); }
+  .bandeja { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:6px; min-height:52px; max-height:42vh; overflow-y:auto; padding:8px; border:1.5px dashed #bbb; border-radius:10px; background:#f6f4f1; margin-bottom:10px; }
+  .ficha { touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; border:2px solid #0b46c4; color:#0b46c4; background:#fff; border-radius:9px; padding:6px 10px; font-size:14px; font-weight:600; line-height:1.2; }
+  .ficha.elegida { background:#ffe96b; }
+  .ficha.fantasma { position:fixed; pointer-events:none; z-index:20; max-width:280px; transform:translate(-50%,-50%) rotate(-2deg); box-shadow:0 6px 18px rgba(0,0,0,.25); }
+  .fila { display:grid; grid-template-columns:1fr 1.1fr; gap:8px; align-items:stretch; margin-bottom:6px; }
+  .fila > span { display:flex; align-items:center; background:#fff; border:1px solid #ddd; border-radius:9px; padding:8px 10px; font-size:14px; }
+  .hueco { min-height:44px; border:2px dashed #999; border-radius:9px; background:#fff; display:flex; flex-direction:column; justify-content:center; cursor:pointer; }
+  .hueco .ficha { flex:1; display:flex; align-items:center; }
+  .grupos { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; }
+  .grupo { border:2px dashed #999; border-radius:10px; background:#fff; padding:8px; min-height:150px; display:flex; flex-direction:column; gap:6px; cursor:pointer; }
+  .grupo h3 { margin:0; font-size:15px; text-align:center; }
+  .encima { background:#fff6c2 !important; border-color:#161616 !important; }
+  .ficha.bien { border-color:var(--ok); background:#d9f2d6; color:var(--ok); cursor:default; }
+  .ficha.mal { border-color:var(--mal); background:#ffe0dc; color:var(--mal); }
+  .acciones { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 30px; align-items:center; }
+  #marcador { font-weight:600; }
+  .truco { background:#ececec; border-radius:9px; padding:9px 12px; font-size:14px; margin-top:8px; }
+  @media (max-width:520px) { .fila { grid-template-columns:1fr 1fr; } .ficha, .fila > span { font-size:13px; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// tipos: p = pares [pista, respuesta] · o = ordenar · g = grupos [nombre, [fichas]] (n = cuántas salen por ronda)
+var PARTES = ['★ Lo que vino en el primer final', 'Parte 1 · Fundamentos a CVSS', 'Parte 2 · Ataques a contingencia', 'Parte 3 · Riesgos, auditoría y ética'];
+var R = [
+ // ★
+ {id:'contexto', s:0, t:'Diagrama de contexto', url:'diagrama-contexto.html'},
+ {id:'pasos', s:0, t:'Ordena los 8 pasos de la auditoría', k:'o', d:['Planeación (programas de trabajo)','Trabajo de preliminares (entrevistas)','Diagnóstico administrativo (panorámica)','Investigación previa (problemática)','Elaboración del programa de la AI','Obtención de la información','Análisis, clasificación y evaluación','Informe final'], h:'1–4 conocer al cliente · 5 planear la auditoría · 6–8 hacerla y reportar.'},
+ {id:'pym', s:0, t:'¿Principio o mandamiento?', k:'g', n:12, d:[['Principio (de 14)',['Secreto profesional y confidencialidad','Responsabilidad profesional','Lealtad a la empresa y al público','Dignidad, honestidad, honradez','Servicio al bien común','Preparación académica continua','Solidaridad profesional','Integridad profesional','Derecho a proveer y recibir información','Transmitir datos con exactitud','Evitar invasiones a la intimidad','Usar solo medios justos u honestos','Saber mostrar su competencia','Propiedad intelectual y derechos de autor']],['Mandamiento (de 10)',['No dañar a otros con la computadora','No interferir con el trabajo de otros','No husmear en archivos ajenos','No usar la computadora para robar','No levantar falso testimonio','No copiar software sin pagarlo','No usar recursos ajenos sin autorización','No apropiarse de producción intelectual ajena','Pensar en las consecuencias sociales','Usar la computadora con consideración y respeto']]], h:'Principios = valores en positivo. Mandamientos = casi todos empiezan con «No…».'},
+ {id:'ava', s:0, t:'¿Amenaza, vulnerabilidad o ataque?', k:'g', n:9, d:[['Amenaza (puede pasar)',['Que un incendio se propague en el laboratorio','Que un intruso entre a la red','Que borren información por error','Que roben equipo del almacén','Llegar tarde a una cita','Que el dispositivo se infecte con malware']],['Vulnerabilidad (algo falta)',['La red no está bien instalada','La red es insegura','Los nuevos integrantes no están capacitados','Paredes sin pintura no flamable','No me sujeté del barandal','Falta personal que vigile el almacén','No contar con un respaldo']],['Ataque (ya pasó)',['El laboratorio se incendió','Entraron a la red y robaron datos','Me robaron la laptop','El ransomware cifró los archivos']]], h:'Vulnerabilidad = «falta de / carece de», aunque esté en pasado.'},
+ {id:'pdca', s:0, t:'Ciclo de Deming', k:'p', d:[['Plan','Planeación'],['Do','Protección'],['Check','Detección'],['Act','Reacción'],['Jerarquizar bienes y definir la política','Se hace en Plan'],['Llevar a cabo el plan (simulacros)','Se hace en Do'],['Monitorear y reportar','Se hace en Check'],['Analizar, decidir y cambiar','Se hace en Act']]},
+ {id:'ataques', s:0, t:'Ataques del flujo del bien', k:'p', d:[['A → ✕ no llega a B','Interrupción'],['A → B, y C saca copia','Intercepción'],['A → C (altera) → B','Modificación'],['C → B haciéndose pasar por A','Suplantación'],['El bien deja de estar disponible','Interrupción'],['Alguien no autorizado observa o escucha','Intercepción'],['Afecta la integridad','Modificación'],['Alguien se hace pasar por el emisor','Suplantación']], h:'A emisor · B receptor · C intruso. Dibújalos en papel al terminar.'},
+ {id:'pp', s:0, t:'Ordena las 11 partes del perfil de protección', k:'o', d:['Introducción','Descripción del TOE','Entorno de seguridad','Hipótesis','Amenazas','Políticas de la organización','Objetivos','Requerimientos','Justificación','Definición de la arquitectura','Implementación'], h:'Describir (3) → analizar (3) → decidir (3) → construir (2).'},
+ {id:'cc', s:0, t:'Criterios Comunes', k:'p', d:[['TOE','El objeto que se evalúa'],['PP','Requisitos para una clase de productos'],['ST','Lo que se quiere lograr con un producto'],['3 partes','Introducción/modelo · funcionales · garantía'],['3 públicos','Desarrolladores · evaluadores · usuarios'],['EAL1','Análisis básico'],['EAL7','El más estricto'],['ISO/IEC 15408','El número de los Criterios Comunes']]},
+ {id:'iso', s:0, t:'ISO 27000, 27001 y 27002', k:'g', d:[['27000',['Visión general y conceptos del SGSI']],['27001',['Requisitos del SGSI','Dice QUÉ hacer','Certificable','10 cláusulas','Viene de BS 7799 parte 2']],['27002',['Buenas prácticas','Dice CÓMO hacerlo','No certificable (guía)','4 categorías en 2022','Viene de BS 7799 parte 1']]]},
+ // Parte 1
+ {id:'preg', s:1, t:'Las 3 preguntas y las 4 conclusiones', k:'p', d:[['¿Qué se quiere proteger?','Bienes, y jerarquizarlos'],['¿De qué?','Amenazas y vulnerabilidades'],['¿Cómo?','Mecanismos de seguridad'],['Nunca hay seguridad al 100 %','Todo bien tiene vulnerabilidades'],['Es inversión, no gasto','La redundancia ahorra correcciones'],['El eslabón más débil','El ser humano'],['La seguridad es dinámica','Un ciclo continuo']]},
+ {id:'audit', s:1, t:'Niveles y hallazgos de auditoría', k:'p', d:[['1.er nivel','Interna: la propia organización'],['2.º nivel','Externa: evalúa, no certifica'],['3.er nivel','Externa: sí certifica'],['Oportunidad de mejora','El proceso funciona; sugerencia'],['Observación','Algo falla sin afectar la viabilidad'],['No conformidad','Incumplimiento; exige plan correctivo']]},
+ {id:'normas', s:1, t:'Normas y su dato', k:'p', d:[['TCSEC','Libro Naranja, EE. UU. 1983'],['ITSEC','Europa; f1–f10 y E0–E6'],['CTCPEC','Canadá; T0–T7'],['Criterios Comunes','Unifica a los anteriores; EAL'],['BS 7799','La británica de 1995'],['HIPAA','Datos médicos (EE. UU. 1996)'],['NIST','Instituto de EE. UU., no regulador'],['COBIT','Gobierno de TI, ISACA']], h:'Norma = obligatoria (NOM). Estándar = recomendación (NMX).'},
+ {id:'esquema', s:1, t:'Ordena el esquema de seguridad', k:'o', d:['Entorno','Hipótesis, amenazas, riesgos y políticas','Objetivos','Requerimientos','Implementación']},
+ {id:'serv', s:1, t:'Servicios de seguridad', k:'p', d:[['Confidencialidad','Solo para autorizados'],['Integridad','No se modifica sin permiso'],['Disponibilidad','Se accede cuando se necesita'],['Autenticación','Es quien dice ser'],['Control de acceso','Solo pasa lo permitido'],['No repudio','No se puede negar lo hecho']], h:'OSI 7498 = 5 servicios (sin disponibilidad); los estándares = 6.'},
+ {id:'autent', s:1, t:'Algo que se sabe, se tiene o se es', k:'g', d:[['Se sabe',['Contraseña','NIP']],['Se tiene',['Credencial','Tarjeta','Firma digital']],['Se es',['Huella','Iris']]]},
+ {id:'amen', s:1, t:'Clasificación de las amenazas', k:'g', d:[['Origen (5)',['Factor humano','Hardware','Red','Software','Desastres naturales']],['Por flujo del bien',['Intercepción','Interrupción','Modificación','Suplantación']],['Por objetivo',['Intencionadas','No intencionadas']],['Por lugar',['Internas','Externas']]], h:'Riesgo = ocurrencia × consecuencia.'},
+ {id:'anvul', s:1, t:'Análisis y escaneo de vulnerabilidades', k:'p', d:[['Estático','Examina sin ejecutar'],['Dinámico','Observa durante la ejecución'],['SCA','Bibliotecas y dependencias'],['Basado en red','Hosts, puertos y servicios'],['Revisión de configuración','Parámetros inseguros contra un estándar'],['SAST','El código fuente'],['DAST','La aplicación en ejecución']], h:'Tipos de vulnerabilidad (6): humana, red, natural, hardware, software, física.'},
+ {id:'cvss', s:1, t:'CVE, NVD y CVSS', k:'p', d:[['CVE','Identifica: CVE-AAAA-NNNN'],['NVD','Base de datos del NIST'],['CVSS','Puntúa severidad de 0 a 10'],['0.1 – 3.9','Bajo'],['4.0 – 6.9','Mediano'],['7.0 – 8.9','Alto'],['9.0 – 10','Crítico']], h:'Severidad no es riesgo.'},
+ // Parte 2
+ {id:'atq', s:2, t:'Clasificación y etapas del ataque', k:'g', d:[['Preparación (antes)',['Fijar objetivos, hora y lugar','Juntar dinero y recursos','La etapa más larga']],['Activación (durante)',['Las actividades que disparan el ataque','Se abre el adjunto que instala malware']],['Ejecución (después)',['Se observan los resultados','Balance de pérdidas']]], h:'No intencionado: solo activación y ejecución.'},
+ {id:'atacantes', s:2, t:'Atacantes', k:'p', d:[['Hacker','Lo mueve el reto técnico'],['Cracker','Ataca a cambio de algo'],['Hacktivista','Causas políticas o sociales'],['Script kiddie','Usa scripts ajenos sin entender'],['Sombrero blanco','Ético: reporta y corrige'],['Sombrero gris','Cambia de postura'],['Red Team','Ofensivo: imita al atacante'],['Blue Team','Defensivo: monitorea y responde']]},
+ {id:'intru', s:2, t:'Técnicas de intrusión', k:'g', n:12, d:[['Redes',['Escaneo de puertos','Man-in-the-Middle','Sniffing','DoS / DDoS']],['Software',['Exploits','Desbordamiento de búfer','Inyección SQL']],['Ingeniería social',['Phishing','Spear phishing','Pretexting']],['Malware',['Troyano','Ransomware','Spyware','Rootkit']],['Físicos',['Robo de equipos','Keylogger de hardware']]]},
+ {id:'mec', s:2, t:'Clasificación de los mecanismos', k:'g', d:[['Por importancia',['Requeridos','Discrecionales']],['Por cobertura',['Generales','Específicos']],['Por acción',['Preventivos','Correctivos','Detectores','Disuasivos']]], h:'La cuarta clasificación es por servicio.'},
+ {id:'controles', s:2, t:'Cómo actúa cada control', k:'p', d:[['Disuasivo','Convence de no hacerlo'],['Preventivo','Protege la vulnerabilidad'],['Detector','Descubre el ataque y activa el preventivo'],['Correctivo','Baja el impacto ya ocurrido']]},
+ {id:'princ', s:2, t:'Los 7 principios de las políticas', k:'p', d:[['Decir qué se permite o prohíbe','Autorización'],['Solo los accesos del puesto','Mínimo privilegio'],['No dejar lo crítico en una sola persona','Separación de funciones'],['Obligar a respaldar','Redundancia'],['Ser preventiva','Reducción del riesgo'],['Decir a quién le toca; va en todas','Responsabilidad individual'],['Está en la presentación; el audio no la explica','Auditoría']], h:'Son 7. No los confundas con los 14 principios de ética.'},
+ {id:'metod', s:2, t:'Ordena los 9 pasos para hacer políticas', k:'o', d:['Objetivos','Preparación','Redacción','Edición','Aprobación','Difusión','Revisión','Aplicación','Actualización']},
+ {id:'redac', s:2, t:'Políticas: grupo y redacción', k:'p', d:[['Filosofía prohibitiva','Todo prohibido excepto lo permitido'],['Filosofía permisiva','Todo permitido excepto lo prohibido'],['Representante jurídico','Que no contravenga leyes superiores'],['Psicólogos','El tono; sin sanciones absurdas'],['Usuario típico','Cómo lo entiende la gente'],['Cuándo se actualizan','Con cambios significativos, no por calendario'],['Quién las aprueba','La alta dirección']]},
+ {id:'modelos', s:2, t:'Modelos de seguridad', k:'p', d:[['Matriz de acceso','Sujetos, objetos y derechos'],['HRU','La matriz con condiciones'],['Take-Grant','Tomar y delegar derechos (grafo)'],['Bell-LaPadula','Multinivel, confidencialidad'],['Entropía','Grado de incertidumbre'],['Biba','Integridad: mismo nivel'],['Clark-Wilson','Transacciones bien formadas']]},
+ {id:'conting', s:2, t:'Ordena las fases del plan de contingencia', k:'o', d:['Evaluación','Planeación','Ejecución','Pruebas de viabilidad']},
+ {id:'drp', s:2, t:'DRP: los 3 subplanes', k:'g', d:[['Respaldo (antes)',['Copias en la nube','Revisar el extintor y capacitar']],['Emergencia (durante)',['Desconectar el servidor y avisar','Atacar el fuego']],['Recuperación (después)',['Restaurar el respaldo','Recargar extintor y reparar']]]},
+ // Parte 3
+ {id:'riesgo', s:3, t:'Ordena los 8 pasos del análisis de riesgos', k:'o', d:['Identificar y evaluar activos','Amenazas','Vulnerabilidades','Impacto','Controles en el lugar','Riesgos residuales','Controles adicionales','Informe del análisis'], h:'No los confundas con los 8 pasos de la auditoría.'},
+ {id:'term', s:3, t:'Riesgos: términos y costos', k:'p', d:[['Riesgo residual','El que queda tras las medidas'],['Cuantitativo','Números y costo'],['Cualitativo','Colores y palabras'],['ALE','Frecuencia × valor del activo'],['Ca','Costo de atacar'],['Cr','Costo de los recursos'],['Cs','Costo de la seguridad']], h:'Ca > Cr > Cs'},
+ {id:'tecn', s:3, t:'Técnicas y matriz de riesgos', k:'p', d:[['What if','¿Qué pasaría si…?'],['APR','Cuando el proyecto apenas comienza'],['5 porqués','Llegar a la causa raíz'],['FMEA','Frecuencia, gravedad y detección'],['Checklist','Hecho / no hecho'],['1 – 5','Riesgo bajo'],['6 – 12','Riesgo medio'],['15 – 25','Riesgo alto']]},
+ {id:'ai', s:3, t:'Auditoría informática y ética', k:'p', d:[['Eficiencia','Usar bien los recursos'],['Eficacia','Lograr los objetivos'],['Rentabilidad','Utilidad o beneficio'],['Seguridad','Preservar la CIA'],['Moral','Del latín mos, mores: costumbre'],['Código deontológico','Suplementa la ley'],['Auditor informático','ISO 27000, no ISO 9000']]}
+];
+
+var app = document.getElementById('app'), CLAVE = 'sib-arma', elegida = null;
+var hechos = {}; try { hechos = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) {}
+function guarda(id) { hechos[id] = 1; try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (e) {} }
+function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; }
+function mezcla(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function boton(texto, fn, clase) { var b = el('button', clase, texto); b.onclick = fn; return b; }
+function siguiente(desde) { for (var i = 1; i <= R.length; i++) { var r = R[(desde + i) % R.length]; if (!hechos[r.id] && !r.url) return r; } return null; }
+
+function inicio() {
+  app.innerHTML = ''; elegida = null; window.scrollTo(0, 0);
+  var a = el('a', null, '← Seguridad Informática Básica'); a.href = 'index.html'; app.appendChild(a);
+  app.appendChild(el('h1', null, 'Arma todo el curso'));
+  app.appendChild(el('p', null, 'No es para hacerlo de una sentada. Haz 3 retos, descansa y vuelve: tu avance se guarda en este navegador.'));
+  var n = R.filter(function (r) { return hechos[r.id]; }).length;
+  var av = el('div', 'avance'), i = el('i'); i.style.width = (100 * n / R.length) + '%'; av.appendChild(i); app.appendChild(av);
+  app.appendChild(el('p', null, n + ' de ' + R.length + ' retos completos'));
+  var s = siguiente(-1); if (s) app.appendChild(boton('▶ Siguiente reto: ' + s.t, function () { juega(s); }, 'principal'));
+  PARTES.forEach(function (nombre, p) {
+    app.appendChild(el('h2', null, nombre));
+    var l = el('div', 'lista');
+    R.filter(function (r) { return r.s === p; }).forEach(function (r) {
+      var b = el(r.url ? 'a' : 'button', 'boton' + (hechos[r.id] ? ' hecho' : ''));
+      b.appendChild(el('span', null, r.t)); b.appendChild(el('span', null, hechos[r.id] ? '✓' : '›'));
+      if (r.url) { b.href = r.url; b.onclick = function () { guarda(r.id); }; } else b.onclick = function () { juega(r); };
+      l.appendChild(b);
+    });
+    app.appendChild(l);
+  });
+  var f = el('div', 'acciones'); f.appendChild(boton('Borrar avance', function () { if (confirm('¿Borrar los retos completados?')) { hechos = {}; try { localStorage.removeItem(CLAVE); } catch (e) {} inicio(); } })); app.appendChild(f);
+}
+
+function ficha(texto, resp) { var f = el('div', 'ficha', texto); f.dataset.r = resp; f.addEventListener('pointerdown', agarra); f.addEventListener('click', function (e) { e.stopPropagation(); }); return f; }
+
+function juega(r) {
+  app.innerHTML = ''; elegida = null; window.scrollTo(0, 0);
+  app.appendChild(boton('← Todos los retos', inicio));
+  app.appendChild(el('h1', null, r.t));
+  app.appendChild(el('p', null, 'Arrastra cada ficha a su lugar (o toca la ficha y luego el lugar).' + (r.n ? ' Cada ronda salen fichas distintas.' : '')));
+  var bandeja = el('div', 'bandeja destino'), zona, fichas = [];
+  app.appendChild(bandeja);
+  function destino(d) { d.classList.add('destino'); d.addEventListener('click', function () { if (elegida) coloca(elegida, d); }); return d; }
+  destino(bandeja);
+  if (r.k === 'g') {
+    zona = el('div', 'grupos');
+    var todas = [];
+    r.d.forEach(function (g, i) { var c = destino(el('div', 'grupo')); c.dataset.r = i; c.appendChild(el('h3', null, g[0])); zona.appendChild(c); g[1].forEach(function (t) { todas.push([t, i]); }); });
+    todas = mezcla(todas); if (r.n) todas = todas.slice(0, r.n);
+    fichas = todas.map(function (x) { return ficha(x[0], x[1]); });
+  } else {
+    zona = el('div');
+    var filas = r.k === 'o' ? r.d.map(function (t, i) { return [(i + 1) + '.', t]; }) : mezcla(r.d);
+    filas.forEach(function (x) {
+      var fila = el('div', 'fila'), h = destino(el('div', 'hueco')); h.dataset.r = x[1];
+      fila.appendChild(el('span', null, x[0])); fila.appendChild(h);
+      if (r.k === 'o') fila.style.gridTemplateColumns = '48px 1fr';
+      zona.appendChild(fila);
+    });
+    fichas = mezcla(filas.map(function (x) { return ficha(x[1], x[1]); }));
+  }
+  fichas.forEach(function (f) { bandeja.appendChild(f); });
+  app.appendChild(zona);
+  var truco = el('div', 'truco', r.h || ''); truco.hidden = true; app.appendChild(truco);
+  var acc = el('div', 'acciones'), marca = el('span'); marca.id = 'marcador';
+  acc.appendChild(boton('Revisar', function () {
+    var bien = 0, puestas = 0;
+    fichas.forEach(function (f) {
+      var p = f.parentNode; if (p === bandeja) return; puestas++;
+      var ok = p.dataset.r === f.dataset.r; f.classList.add(ok ? 'bien' : 'mal'); if (ok) bien++;
+    });
+    marca.textContent = bien + ' / ' + fichas.length;
+    if (bien === fichas.length) { guarda(r.id); marca.textContent += ' 🎉 Completo'; if (r.h) truco.hidden = false; seg.hidden = false; }
+    else if (bien < puestas) marca.textContent += ' · pulsa «Reintentar errores»';
+  }, 'principal'));
+  acc.appendChild(boton('Reintentar errores', function () { app.querySelectorAll('.ficha.mal').forEach(function (f) { f.classList.remove('mal'); bandeja.appendChild(f); }); marca.textContent = ''; }));
+  acc.appendChild(boton('Ver respuestas', function () {
+    fichas.forEach(function (f) {
+      var d = [].filter.call(zona.querySelectorAll('.destino'), function (x) { return x.dataset.r === f.dataset.r && (r.k === 'g' || !x.firstChild || x.firstChild === f); })[0];
+      if (!d) return; if (r.k !== 'g' && f.parentNode === d) { } else { if (r.k !== 'g' && d.firstChild) bandeja.appendChild(d.firstChild); d.appendChild(f); }
+      f.classList.remove('mal'); f.classList.add('bien');
+    });
+    if (r.h) truco.hidden = false; marca.textContent = 'Estúdialo y pulsa «Otra vez».';
+  }));
+  acc.appendChild(boton('Otra vez', function () { juega(r); }));
+  var seg = boton('Siguiente reto ›', function () { var s = siguiente(R.indexOf(r)); s ? juega(s) : inicio(); }, 'principal'); seg.hidden = true;
+  acc.appendChild(seg); acc.appendChild(marca); app.appendChild(acc);
+}
+
+function suelta() { if (elegida) elegida.classList.remove('elegida'); elegida = null; }
+function coloca(f, d) {
+  suelta();
+  if (f.parentNode === d || f.classList.contains('bien')) return;
+  var origen = f.parentNode;
+  if (d.classList.contains('hueco') && d.firstChild) {
+    var otra = d.firstChild; if (otra.classList.contains('bien')) return;
+    otra.classList.remove('mal'); origen.appendChild(otra);
+  }
+  f.classList.remove('mal'); d.appendChild(f);
+}
+function agarra(ev) {
+  var f = ev.currentTarget; if (f.classList.contains('bien')) return;
+  ev.preventDefault();
+  var x0 = ev.clientX, y0 = ev.clientY, sombra = null, sobre = null;
+  function bajo(e) { var x = document.elementFromPoint(e.clientX, e.clientY); return x && x.closest('.destino'); }
+  function mueve(e) {
+    if (!sombra && Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+    if (!sombra) { suelta(); sombra = f.cloneNode(true); sombra.className = 'ficha fantasma'; document.body.appendChild(sombra); f.style.opacity = .3; }
+    sombra.style.left = e.clientX + 'px'; sombra.style.top = e.clientY + 'px';
+    if (e.clientY > innerHeight - 50) scrollBy(0, 14); else if (e.clientY < 30) scrollBy(0, -14);
+    if (sobre) sobre.classList.remove('encima'); sobre = bajo(e); if (sobre) sobre.classList.add('encima');
+  }
+  function fin(e) {
+    removeEventListener('pointermove', mueve); removeEventListener('pointerup', fin); removeEventListener('pointercancel', fin);
+    f.style.opacity = ''; if (sobre) sobre.classList.remove('encima');
+    if (sombra) { sombra.remove(); var d = e.type === 'pointerup' && bajo(e); if (d) coloca(f, d); }
+    else if (e.type === 'pointerup') {
+      if (elegida === f) suelta();
+      else if (elegida && f.parentNode.classList.contains('destino')) coloca(elegida, f.parentNode);
+      else { suelta(); elegida = f; f.classList.add('elegida'); }
+    }
+  }
+  addEventListener('pointermove', mueve); addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
+}
+inicio();
+</script>
+</body>
+</html>
