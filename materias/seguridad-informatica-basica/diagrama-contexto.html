@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIB · Arma el diagrama de contexto</title>
+<style>
+  :root { --c:#E8735C; --ok:#0a7a2f; --mal:#c40000; --azul:#0b46c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; background:#f6f4f1; color:#161616; }
+  main { max-width:1180px; margin:0 auto; }
+  a { color:var(--c); }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  p { margin:4px 0 10px; font-size:14px; }
+  .barra { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  button { font:inherit; font-size:14px; padding:8px 14px; border-radius:8px; border:1.5px solid #bbb; background:#fff; cursor:pointer; color:#161616; }
+  button.activo { background:#161616; border-color:#161616; color:#fff; }
+  button.principal { background:var(--c); border-color:var(--c); color:#fff; font-weight:600; }
+  #marcador { font-weight:600; font-size:15px; }
+  .bandejas { position:sticky; top:0; z-index:5; background:#f6f4f1; padding:6px 0; }
+  .bandeja { display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-height:46px; padding:6px 8px; border:1.5px dashed #bbb; border-radius:10px; margin-bottom:6px; }
+  .bandeja b { font-size:12px; text-transform:uppercase; color:#666; margin-right:4px; }
+  .ficha { touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; border-radius:8px; padding:6px 11px; font-size:14px; font-weight:600; border:2px solid #161616; background:#fff; line-height:1.15; text-align:center; }
+  .ficha.verbo { color:var(--azul); border-color:var(--azul); border-radius:20px; }
+  .ficha.elegida { background:#ffe96b; }
+  .ficha.fantasma { position:fixed; pointer-events:none; z-index:20; transform:translate(-50%,-50%) rotate(-2deg); box-shadow:0 6px 18px rgba(0,0,0,.25); }
+  .scroll { overflow-x:auto; background:#fff; border:1px solid #ddd; border-radius:12px; padding:10px; }
+  #lienzo { position:relative; width:100%; max-width:max(760px, calc((100vh - 270px) * 2.26)); margin:0 auto; min-width:760px; aspect-ratio:1180/522; container-type:inline-size; }
+  #lienzo svg { position:absolute; inset:0; width:100%; height:100%; }
+  .hueco { position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; border:2px dashed #999; background:#fff; cursor:pointer; }
+  .hueco.caja { width:18.7cqw; height:5.4cqw; border-radius:.9cqw; }
+  .hueco.verbo { width:13.2cqw; height:3.2cqw; border-radius:3cqw; border-color:#8aa3dc; }
+  .hueco.encima { background:#ffe96b; border-color:#161616; }
+  .hueco .ficha { width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:0 .4cqw; border-radius:inherit; font-size:1.65cqw; }
+  .hueco.caja .ficha { font-size:1.75cqw; }
+  .hueco.bien { border-style:solid; border-color:transparent; }
+  .hueco.bien .ficha { border-color:var(--ok); background:#d9f2d6; color:var(--ok); }
+  .hueco.mal .ficha { border-color:var(--mal); background:#ffe0dc; color:var(--mal); }
+  .hueco.dada .ficha { background:#ececec; cursor:default; }
+  #aviso { margin-top:10px; font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← Seguridad Informática Básica</a>
+  <h1>Arma el diagrama de contexto</h1>
+  <p>Las flechas ya están. Arrastra cada <b>sujeto</b> a un rectángulo y cada <span style="color:var(--azul);font-weight:600">relación</span> a un óvalo (o toca la ficha y luego el hueco). La cadena gruesa es la del ataque.</p>
+  <div class="barra">
+    <button data-modo="todo" class="activo">Todo</button>
+    <button data-modo="cajas">Solo sujetos</button>
+    <button data-modo="verbos">Solo relaciones</button>
+    <span style="flex:1"></span>
+    <button id="revisar" class="principal">Revisar</button>
+    <button id="quitar">Quitar errores</button>
+    <button id="respuestas">Ver respuestas</button>
+    <button id="reiniciar">Reiniciar</button>
+    <span id="marcador"></span>
+  </div>
+  <div class="bandejas">
+    <div class="bandeja" id="b-caja" data-tipo="caja"><b>Sujetos</b></div>
+    <div class="bandeja" id="b-verbo" data-tipo="verbo"><b>Relaciones</b></div>
+  </div>
+  <div class="scroll"><div id="lienzo"></div></div>
+  <div id="aviso"></div>
+</main>
+<script>
+var CAJAS = [['Propietarios',590,41],['Mecanismos',150,171],['Vulnerabilidades',150,391],['Riesgos',590,281],['Bienes',1030,281],['Amenazas',590,481],['Agentes amenazantes',1030,481]];
+// [verbo, x1, y1, x2, y2, etiqueta x, etiqueta y, cadena del ataque]
+var FLECHAS = [
+  ['implementan',480,41,180,138,320,91],['protegen',700,41,1010,248,860,148],['quieren bajar',590,72,590,248,590,158],
+  ['identifican',520,72,232,358,300,292],['pueden tener',110,202,110,358,110,280],['reducen',260,180,478,262,334,208],
+  ['aumentan',590,450,590,314,590,382],['dañan',682,450,938,314,810,382],['quieren dañar',1030,450,1030,314,1030,382],
+  ['provocan',920,481,702,481,811,481,1],['explotan',480,481,262,410,371,446,1],['ocasionan',260,374,478,298,386,330,1],['recaen en',700,281,918,281,809,281,1]
+];
+var lienzo = document.getElementById('lienzo'), modo = 'todo', elegida = null;
+
+function mezcla(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function dibuja() {
+  var s = '<svg viewBox="0 0 1180 522">';
+  FLECHAS.forEach(function (f) {
+    var g = f[7] ? 6 : 2.5, ang = Math.atan2(f[4] - f[2], f[3] - f[1]), l = f[7] ? 22 : 16;
+    var bx = f[3] - l * Math.cos(ang), by = f[4] - l * Math.sin(ang), dx = Math.sin(ang) * l * .55, dy = -Math.cos(ang) * l * .55;
+    s += '<line x1="' + f[1] + '" y1="' + f[2] + '" x2="' + bx + '" y2="' + by + '" stroke="#161616" stroke-width="' + g + '"/>';
+    s += '<polygon points="' + f[3] + ',' + f[4] + ' ' + (bx + dx) + ',' + (by + dy) + ' ' + (bx - dx) + ',' + (by - dy) + '" fill="#161616"/>';
+  });
+  return s + '</svg>';
+}
+
+function ficha(texto, tipo) {
+  var e = document.createElement('div');
+  e.className = 'ficha ' + tipo; e.textContent = texto; e.dataset.tipo = tipo;
+  e.addEventListener('pointerdown', agarra);
+  e.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  return e;
+}
+
+function hueco(resp, tipo, x, y) {
+  var h = document.createElement('div');
+  h.className = 'hueco ' + tipo; h.dataset.resp = resp; h.dataset.tipo = tipo;
+  h.style.left = (x / 11.8) + '%'; h.style.top = (y / 5.22) + '%';
+  h.addEventListener('click', function () { if (elegida) coloca(elegida, h); });
+  lienzo.appendChild(h);
+  if (modo !== 'todo' && modo !== tipo + 's') {
+    var f = ficha(resp, tipo); f.dataset.fija = 1; h.classList.add('dada'); h.appendChild(f);
+  }
+}
+
+function inicia() {
+  elegida = null;
+  lienzo.innerHTML = dibuja();
+  CAJAS.forEach(function (c) { hueco(c[0], 'caja', c[1], c[2]); });
+  FLECHAS.forEach(function (f) { hueco(f[0], 'verbo', f[5], f[6]); });
+  ['caja', 'verbo'].forEach(function (t) {
+    var b = document.getElementById('b-' + t);
+    b.querySelectorAll('.ficha').forEach(function (x) { x.remove(); });
+    b.style.display = (modo === 'todo' || modo === t + 's') ? '' : 'none';
+    if (b.style.display === '') mezcla((t === 'caja' ? CAJAS : FLECHAS).map(function (x) { return x[0]; })).forEach(function (n) { b.appendChild(ficha(n, t)); });
+  });
+  limpiaMarcas();
+}
+
+function limpiaMarcas() {
+  lienzo.querySelectorAll('.hueco').forEach(function (h) { h.classList.remove('bien', 'mal'); });
+  document.getElementById('marcador').textContent = '';
+  document.getElementById('aviso').textContent = '';
+}
+
+function suelta() { if (elegida) elegida.classList.remove('elegida'); elegida = null; }
+
+// destino: un hueco o una bandeja; si el hueco está ocupado, se intercambian
+function coloca(f, destino) {
+  suelta();
+  if (destino.dataset.tipo !== f.dataset.tipo || destino.classList.contains('dada')) return;
+  var origen = f.parentNode;
+  if (origen === destino) return;
+  if (destino.classList.contains('hueco')) {
+    var otra = destino.querySelector('.ficha');
+    if (otra) origen.appendChild(otra);
+  }
+  destino.appendChild(f);
+  limpiaMarcas();
+}
+
+function agarra(ev) {
+  var f = ev.currentTarget;
+  if (f.dataset.fija) return;
+  ev.preventDefault();
+  var x0 = ev.clientX, y0 = ev.clientY, sombra = null, sobre = null;
+  function mueve(e) {
+    if (!sombra && Math.hypot(e.clientX - x0, e.clientY - y0) < 6) return;
+    if (!sombra) { suelta(); sombra = f.cloneNode(true); sombra.className = 'ficha fantasma ' + f.dataset.tipo; document.body.appendChild(sombra); f.style.opacity = .3; }
+    sombra.style.left = e.clientX + 'px'; sombra.style.top = e.clientY + 'px';
+    if (sobre) sobre.classList.remove('encima');
+    sobre = bajo(e); if (sobre && sobre.classList.contains('hueco')) sobre.classList.add('encima');
+  }
+  function fin(e) {
+    window.removeEventListener('pointermove', mueve); window.removeEventListener('pointerup', fin); window.removeEventListener('pointercancel', fin);
+    f.style.opacity = '';
+    if (sobre) sobre.classList.remove('encima');
+    if (sombra) {
+      sombra.remove();
+      var d = e.type === 'pointerup' && bajo(e);
+      if (d) coloca(f, d);
+    } else if (e.type === 'pointerup') {          // fue un toque
+      if (elegida === f) suelta();
+      else if (elegida && f.parentNode.classList.contains('hueco')) coloca(elegida, f.parentNode);
+      else { suelta(); elegida = f; f.classList.add('elegida'); }
+    }
+  }
+  function bajo(e) { var el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest('.hueco, .bandeja'); }
+  window.addEventListener('pointermove', mueve); window.addEventListener('pointerup', fin); window.addEventListener('pointercancel', fin);
+}
+
+document.querySelectorAll('.bandeja').forEach(function (b) { b.addEventListener('click', function () { if (elegida) coloca(elegida, b); }); });
+document.querySelectorAll('[data-modo]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    modo = b.dataset.modo;
+    document.querySelectorAll('[data-modo]').forEach(function (x) { x.classList.toggle('activo', x === b); });
+    inicia();
+  });
+});
+document.getElementById('revisar').addEventListener('click', function () {
+  suelta(); var bien = 0, total = 0, vacios = 0;
+  lienzo.querySelectorAll('.hueco:not(.dada)').forEach(function (h) {
+    var f = h.querySelector('.ficha'); total++; h.classList.remove('bien', 'mal');
+    if (!f) { vacios++; return; }
+    var ok = f.textContent === h.dataset.resp; if (ok) bien++; h.classList.add(ok ? 'bien' : 'mal');
+  });
+  document.getElementById('marcador').textContent = bien + ' / ' + total;
+  document.getElementById('aviso').textContent = bien === total ? '🎉 ¡Completo! Reinicia y repítelo, o dibújalo en una hoja sin ver.' : 'Verde está bien, rojo no' + (vacios ? '; faltan ' + vacios + ' por llenar.' : '.');
+});
+document.getElementById('quitar').addEventListener('click', function () {
+  lienzo.querySelectorAll('.hueco.mal .ficha').forEach(function (f) { document.getElementById('b-' + f.dataset.tipo).appendChild(f); });
+  limpiaMarcas();
+});
+document.getElementById('respuestas').addEventListener('click', function () {
+  suelta(); lienzo.querySelectorAll('.hueco:not(.dada)').forEach(function (h) {
+    h.innerHTML = ''; h.appendChild(ficha(h.dataset.resp, h.dataset.tipo)); h.classList.remove('mal'); h.classList.add('bien');
+  });
+  document.querySelectorAll('.bandeja .ficha').forEach(function (f) { f.remove(); });
+  document.getElementById('marcador').textContent = '';
+  document.getElementById('aviso').textContent = 'Estúdialo y luego pulsa Reiniciar.';
+});
+document.getElementById('reiniciar').addEventListener('click', inicia);
+inicia();
+</script>
+</body>
+</html>
