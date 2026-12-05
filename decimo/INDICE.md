@@ -26,7 +26,7 @@ archivos hay en `-adicionales`. Material independiente del profesor: carpetas `*
 
 ## ASI — Administración de Servicios de Internet
 
-- **ASI-Material**: 22 archivos (ASI/ASI-Material/)
+- **ASI-Material**: 16 archivos (ASI/ASI-Material/)
 
 
 ### ASI-EjerciciosClase

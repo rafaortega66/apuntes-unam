@@ -353,6 +353,13 @@ contenido y colores): `python3 scripts/build_sib_libro.py` → `SIB-resumen-libr
 **Examen de práctica del final** (3 dic 2026): `materias/seguridad-informatica-basica/practica-final.html`, se genera con
 `python3 scripts/build_sib_practica.py` (bancos de preguntas dentro del script) — no editar a mano.
 
+## Segundo final de SIB: todo se guarda en el repo (4 dic 2026)
+
+Pedido del usuario: **cualquier cosa que se genere para preparar este examen queda en el repositorio, con commit y push**.
+Archivos en `decimo/SIB/SIB-Resumenes/SIB-Final2/`, páginas en `materias/seguridad-informatica-basica/`, y se enlazan en `final-2.html`
+de esa carpeta. El sitio es público: calificaciones y datos personales no van (copia privada en `~/Desktop/Fuera-del-sitio/SIB-final-2/`).
+Decir siempre al usuario dónde quedó cada archivo.
+
 ## Guías del examen final (17 nov 2026)
 
 `materias/<slug>/guia-final.html` (una por materia) y `guias-finales.html` (índice, enlazado en la portada) se **generan** con

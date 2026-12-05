@@ -1,0 +1,852 @@
+APUNTES DE LA PROFESORA - Seguridad Informática Básica (clases 7, 8, 10 y 12 a 21)
+
+
+==================== CLASE 07 (2026-09-22) ====================
+
+Apuntes sib 22/09/26
+
+Vulnerabilidades
+
+Identificar las vulnerabilidades
+-¿De qué se quiere proteger? (pregunta2)
+-El nivel de riesgo se determina analizando la relación entre las amenazas y las vulnerabilidades.
+-Un riesgo existe cuando una amenaza tiene una vulnerabilidad correspondiente, aunque hay áreas de alta vulnerabilidad que no tienen consecuencia si no presenta amenazas. 
+
+
+Definiciones 
+
+Vulnerabilidad:
+-Debilidad en los procedimientos de seguridad, diseño, implementación o control interno que podría ser explotada (accidental o intencionalmente) y que resulta en una brecha de seguridad o una violación de la política de seguridad de sistemas. 
+-Punto débil de cualquier bien
+-Talón de aquiles
+
+
+Tipo de vulnerabilidades
+
+Debilidades o aspectos atacables en un sistema, -> Humana, Red, Natural, Hardware, Software, Física
+
+
+¿Como identificar vulnerabilidades?
+-¿Qué hizo/hace falta?
+-¿Qué no se ha hecho/implementado/considerado?
+-¿Qué es lo que no se tiene?
+-¿Qué es lo que se ha omitida/se omitió?
+
+
+==================== CLASE 08 (2026-09-24) ====================
+
+Vulnerabilidades
+1. Amenazas NO son vulnerabilidades
+2. Amenazas EXPLOTAN (APROVECHAN) Vulnerabilidades
+3. Amenazas -> 1 vulnerabilidad o varias vulnerabilidades
+4. 1 Amenaza -> 1 vulnerabilidad o varias vulnerabilidades
+5. Las vulnerabilidades son omisiones, es algo que NO se ha tomado en cuenta, algo que falta, algo de lo que se carece
+
+EJEMPLO
+Activo				Amenaza(s)								Vulnerabilidades
+Teléfono celular	Que se rompa							No tiene buenos materiales, no tiene funda, por descuido, carece de mica protectora
+					Que lo roben
+					Que se caiga al aggua
+					Que se infle la batería y explote
+					Que se apague y ya no prenda
+					Que se formatee solo
+					Que se prenda
+					Que roben tarjetas
+
+Conclusiones
+-Una vulnerabilidad se identifica fácilmente si se analiza "qué es lo que NO se ha hecho?"
+-En la medida que se eliminen vulnerabilidades, se correrán menos riesgos, se contrarrestarán amenazas y entonces disminuirán los ataques.
+
+EJERCICIO. Si dice A se contesta con amenaza, si dice V contestar con vulnerabilidad
+Complete las siguientes aseveraciones con una amenaza o una vulnerabilidad según se pida
+Ej a) A No considerar cerrar bien la puera -> Que alguien pueda entrar a la casa y robar los bienes del interior
+Ej b) V Caere de las escaleras -> no me sujeté del barandal
+
+1.-V Que alguien entre en mi cuenta de Facebook -> No usar contraseña segura ni verificación de dos pasos
+
+2.-V Que alguien me suplante al hablar por teléfono -> No verificar la identidad de quien llama antes de dar información
+
+3.-A No seguir normas del cableado estructurado -> Que se generen fallas en la red, cortocircuitos o pérdida de conectividad.
+
+4.-A No lavarse las manos antes de comer -> Que me enferme por contaminación con bacterias o virus
+
+5.-A No tener en el dispositivo un antivirus -> Que el dispositivo se infecte con malware
+
+6.-V Resbalarse  en el pasillo de la Facultad de Ingeniería -> El piso está mojado y no hay señalización de advertencia
+
+7.-V Posibilidad de reprobrar algún examen -> No haber estudiado lo suficiente
+
+8.-A Confianza plena en lo que me dice mi amigo -> Que me dé información falsa y tome una decisión equivocada
+
+9.-V Llegar tarde a una cita -> No calcular bien el tiempo de traslado ni salir con anticipación
+
+10.-V Perder el proyecto final que estaba almacenado en mi 
+dispositivo -> No contar con un respaldo del proyecto
+
+11.-A No tener cuidado al instalar un cierto software en el 
+servidor -> Que el servidor se vea comprometido o infectado
+
+12.-A No salir con cubrebocas a la calle cuando estoy enfermo -> Que contagie mi enfermedad a otras personas
+
+13.-V Enfermarse de COVID -> No usar cubrebocas ni mantener sana distancia
+
+14.-A No contar con un respaldo -> Que se pierda la información importante de forma definitiva
+
+15.-V Perder el trabajo -> No cumplir con las responsabilidades laborales asignadas
+
+16.-A Carecer de los medios económicos -> Que no pueda cubrir mis necesidades básicas
+
+17.-V Quedarse sin red al momento de las sesiones en línea -> No contar con un respaldo de conexión (datos móviles)
+
+18.-V Perder la contraseña para ingresar a ágar algún servicio en 
+línea -> No usar un gestor de contraseñas ni guardarla de forma segura
+
+19.-A Falta de pintura no flamable en las paredes de la organización -> Que un incendio se propague con mayor facilidad
+
+20.-A Omitir las protecciones contra filtraciones en el techo -> Que se dañen equipos o documentos por filtraciones de agua
+
+
+
+==================== CLASE 10 (2026-10-01) ====================
+
+Escaneo de vulnerabilidades
+-Proceso automatizado o semiautomatizado para identificar vulnerabilidades y condiciones inseguras.
+-Puede realizarse sobre hosts, redes, sistemas operativos, servicios, aplicaciones o configuraciones.
+-Existen: Escaneo autenticado y escaneo no autenticado.
+Puede generar falsos positivos y falsos negativos; por ello, los resultados deben validarse. 
+
+Tipos de análisis de vulnerabilidades
+1.-Análisis estático: examinación sin ejecutar el sistema bajo análisis.
+2.-Análisis dinámico: observa del comportamiento durante su ejecución.
+3.-Análisis de composición de software (SCA): identifica componentes y sus vulnerabilidades conocidas.
+4.-Análisis basado en red: examina hosts, puertos, servicios y versiones.
+5.-Revisión de ocnfiguración: busca parámetros inseguros frente a una línea base o estándar.
+Los enfoques puedes combinarse para obtener una visión mas completa. 
+
+----------------
+
+Herramientas y fuentes de información
+-Escáneres de vulnerabilidades: ayudan a identificar problemas conocidos en sistemas, redes y aplicaciones.
+-DAST (Dynamic Application Security Testing): analiza aplicaciones en ejecución.
+-SAST (Static Application Security Testing): analiza el código fuente o representación del software.
+-SCA (Software Composition Analysis): analiza bibliotécs u dependencias.
+-Fuentes públicas: CVE, NVD, avisos de seguridad de fabricantes y bases de datos de vulnerabilidades.
+-Los resultados deben contratarse con versiones, configuraciones y evidencia del activo real.
+
+-----------------
+¿Qué es CVE?
+-CVE significa Common Vulnerabilities and Exposures.
+-Es un sistema para identificar y catalogar vulnerabilidades de ciberseguridad divulgadas públicamente.
+-Cada registro recibe un identificador único, por ejemplo: CVE-AAAA-NNNN.
+-El CVE funciona principalmente como identificador común; el registro puede incluir descripción, productos afestados y referencias
+- https://www.cvefind.com/es/
+
+-----------------
+¿Qué es la NVD?
+-La National Vulnerability Database (NVD) es un repositorio mantenido por NIST con información estructurada sobre vulnerabilidades.
+-Incluye información de apoyo para la gestión de vulnerabilidades.
+-Permite buscar registros CVE y consultar información técnica asociada.
+-En la práctica, CVE y NVD se complementan: CVE proporciona la identificación/catálogo y NVD agrega información de vulnerabilidad y evaluación.
+- https://nvd.nist.gov
+
+------------
+¿Qué es CVSS?
+-CVSS significa Common Vulnerability Scoring System.
+-Es un marco para expresar la severidad de la vulnerabilidad mediante una puntuación y un vector.
+-Las puntuaciones se expresan en una escala de 0.0 a 10.0.
+-Las métricas consideran características de la vulnerabilidad y sus posibles impactos.
+-CVSS expresa severidad, no equivale por sí solo al registro específico de una organización.
+-Por ello, una vulnerabilidad con CVSS alto no necesariamente tendrá la misma prioridad en todos los entornos.
+
+------------------
+INICIA TEMA 3
+
+"No busques el momento perfecto, solo busca el momento y hazlo perfecto." -Anónimo
+III. Identificación de ataques y técnicas de intrusión
+
+-Ataque: es la culminación de una amenaza. Es todo aquello que ya sucedió o está sucediendo y generó o está generando algún tipo de daño o pérdida.
+-Ataques lógicos: ciberataques, ataques informáticos.
+
+-Un ataque nunca debe minimizarse:
+	-Ataque lógico <--> Ataque físico
+-Al volverlo poco significativo/insignificante o no estar consciente de las implicaciones genera que se repita nuevamente.
+-PREVENIR ataques y en menor medida corregirlos.
+
+-¿Qué es mas costoso? ¿Prevenir un ataque o recuperarse de un ataque? R = Recuperación
+
+
+
+==================== CLASE 12 (2026-10-08) ====================
+
+Apuntes SIB clase 11 08/10/26
+
+
+--Pizarron-
+Clasificación de los ataques
+a) Por el objetivo o la intención
+	1.-Intencionado
+	2.-No intencionado
+b) Con base en el lugar donde se presentan
+	1.-Internos
+	2.-Externo
+c)Por lo evidente que son
+	1.-Pasivos -> (observación, lectura y escucha)
+	2.-Activos
+d) Por el flujo del bien
+	1.-Modificación
+	2.-Interrupción
+	3.-Interacción
+	4.-Suplantación/Falsificación
+
+
+---Proyector---
+Estapas o fases de un ataque
+Un ataque intencionado contempla tres etapas o fases principales:
+
+1.-Preparación o planteamiento: el método de ataque se plantea u otras preparaciones se realizan.
+Esta etapa se lleva a cabo ANTES de que se presente el ataque.
+Es en ella donde:
+a) Se identifican objetivos
+b) Se establecen los recursos humanos que participarán en el ataque
+c) Se decide hora, fecha y lugar para llevarlo a cabo
+d) Se diseña uno o varios planes alternativos por si el planteamiento prinicipal no sale como se esperaba
+e) Se consideran los recursos monetarios para auspiciar dicho ataque
+f) Se analizan otros recursos que intervendrán en el ataque (tiempo, medios de transporte, medios de comunicación, otros bienes como de cómputo, discos duros, usb, credenciales, vestuario etc.)
+g) Se define lo que se ganará con el ataque o lo que se perderá en caso de no ser exitoso
+
+2.-Activación: en esta etapa se realizan actividades que activan o disparan el ataque y por ende causan algún tipo de pérdida.
+Dichas actividades pueden ser muy significaticas o insignificativas aparentemente, sin embargo, pueden causar que se generen daños de manera encadenada.
+Esta etapa se lleva a cabo DURANTE el ataque.
+
+3.- Ejecución: en esta etapa se observan los resultados de llevar a cabo el ataque. 
+En esta etapa se lleva a cabo DESPUÉS del ataque.
+
+Un ataque no intencionado solo tiene 2 fases: activación y ejecución.
+
+Analizar el siguiente texto con las etapas anteriores, concluir y dar recomendaciones.
+Incidente en "SaludIntegral"
+-Red privada de clínicas y hospitales que gestiona expedientes médicos electrónicos, citas, y durante varios días, el sistema de citas presenta lentitud intermitente y acceso desde ubicaciones inusuales.
+-Personal médico reporta cierres de sesión inesperados y archivos que tardan en abrir.
+-Algunos equipos muestran actividad extraña después de revisar correos adjuntos.
+-Se detectan accesos a historiales clínicos en horarios no habituales con cuentas legítimas.
+Los servidores comienzan a intercambiar información de forma poco común.
+-Aparece tráfico constante hacia direcciones externas desconocidas.
+-Algunos expedientes presentan errores o cambios en sus nombres.
+-Los respaldos se retrasan sin explicación clara.
+-registros de actividad aparecen incompletos o desaparecen.
+-Finalmente, sistemas críticos se vuelven inestables y afectan la intención a paciente. 
+
+
+==================== CLASE 13 (2026-10-13) ====================
+
+Perpretadores o atacantes
+
+Otros términos: ciberdelincuentes, tercera entidad maliciosa, atacanta informático, agente atacante, delincuentes informáticos.
+
+Toda aquella entidad maliciosa o sujeto que causa daño o ha causado algún tipo de daño.
+
+Tipos:
+a) Internos/insiders
+b) Externos/outsiders
+
+Atacantes 	(símbolo diferente de) 	Atques
+Sujetos								Acciones
+
+Spammer								Spam
+Spooffer							Spoofing
+Ingeniero Social					Ingeniería social
+Phisher								Phishing
+Hackers								Hacking
+Cracker								
+Hackivistas							Hacktivista
+
+------------------------
+-Técnicas de intrusión.-
+------------------------
+Definició
+Mnétodos utilizados por atacantes para acceder, modificar o dañar sistemas informáticos sin autorización. Para mitigar las técnicas de intrusión es esencial implementar una combinación de medidad preventivas, correctivas y de monitoreo.
+-------
+-Tipos-
+-------
+1.-Ataque Basados en Redes
+-Escaneo de Puertos		-Man-in-the-Middle (MITM)	-Sniffing
+-Denegación de Servicio (DoS/DDos)
+
+Algunas técnicas de mitigación: Cortafuegos (Firewalls),IDS/IPS (Sistema de Detección y Prevención de intrusos), segmentación de Red.
+
+2.-Ataques Basados en Software y Sistemas
+-Exploits de Vulnerabilidades
+-Desbordamiento de Buffer
+-Inyección SQL
+
+Algunas técnicas de mitigación: Actualizaciones y Parches, Sandboxing.
+
+3.-Ataques Basados en Ingeniería Social
+-Phishing
+-Spear Phishing
+-Pretexting
+
+Algunas técnicas de mitigación: concienciación y capacitación, autenticación multifactor (MFA).
+
+
+==================== CLASE 14 (2026-10-15) ====================
+
+4. Ataques Basados en Malware
+-Troyanos	-Ransomware		-Spyware	-Rootkits
+Algunas técnicas de mitigación: antivirus y Antimalware, Lista Blanca de Aplicaciones. Control de dispositivos USB.
+
+5. Ataques Físicos
+-Robo de Dispositivos	-Keyloggers Hardware	-Inyección de Hardware Malicioso
+Algunas técnincas de mitigación: Control de Acceso Físico, Cifrado de Dispositivos, Bloqueo Automático de Sesión.
+
+Para mitigar las técnicas de intrusión en seguridad informática, es esencial implementar una combinación de medidad preventivas, correctivas y de monitoreo.
+
+Mecanismos de Seguridad
+
+Un mecanismo de seguridad (también llamado herramientas de seguridad o control) es una técnica, recomendación, actividad, consideración, objeto, animal o persona que se utiliza para implementar uno o varios servicios de seguridad, resumiendo: Es todo aquello que implementa varios servicios básicos de seguridad o combinaciones de estos servicios básicos.
+
+Por lo que los mecanismos de seguridad contestan la tercera pregunta de seguridad: ¿Cómo lo voy a proteger?
+
+Es importante considerar que no existe un único mecanismo capaz de proveer todos los servicios, por lo que, la relación entre los servicios de seguridad y los mecanismos de seguridad se observan en la siguiente tabla:
+----------------------------------------------------
+Servicios de seguridad 	| Mecanismos de seguridad	|
+			1		   	|			1			 	|
+			1			|			N 			 	|
+			N 			|			1				|
+			N 			|			M 				|
+-----------------------------------------------------
+
+
+---------------
+-Clasificación-
+---------------
+1.-Por el tipo de servicio que im plementa
+a)Confidencialidad 	b)Integridad 		c)Disponibilidad 	d)No repudio
+e)Autenticación		f)Control de accedo
+
+2.-Por su grado de importancia
+a)Requeridos: necesario. 
+b)Discrecionales: complementarios.
+
+3.-Por la cobertura o especificación
+a)Generales / Generalizados		b)Específicos (Modelo OSI)
+
+4.-Por su acción/actividad
+a)Preventivos		b)Correctivos	c)Detectores/Detectives		d)Disuasivos
+
+Diagrama en cuaderno***
+
+EJERCICIO DE CLASE EN PAREJAS
+Indique de qué tipo son los siguientes (considere las clasificaciones vistas), justifique brevemente su respuesta
+1.-Firma Digital
+2.-Candado
+3.-Chip en animales
+4.-Rejas en las ventanas
+5.-Vacuna contra el sarampión
+6.-Reglamentos
+7.-Lentes obscuros
+8.-Ingerir alimentos ricos en calcio
+9.-Beber agua sin exceder el límite
+10.-Limitar la ingesta de carbohidratos
+11.-Contraseñas
+12.-Uso de firewalls
+13.-Uso de VPN
+14.-Uso de cámaras de vigilancia
+15.-Empleo de penicilina.
+
+
+
+==================== CLASE 15 (2026-10-22) ====================
+
+IV. Políticas de seguridad informática de la organización.
+
+La política de seguridad, en el mundo real, es un comnjunto de leyes, reglas y prácticas que regulan la manera de dirigir, proteger y distribuir recursos en una organización para llevar a cabo los objetivos de seguridad dentro de la misma.
+
+Las políticas de seguridad son las reglas y procedimientos que regulan la forma en que una organización previene, protege y maneja los riesgos a los que se puede enfrentar. Permite identificar qué recursos son valiosos y qué medidas deben tomarse.
+
+Las políticas de seguridad informática (PSI) [tambiém políticas de seguridad de/en coḿputo (PSC)] se definen como la declaración general de principios, acuerdos, reglas y recomendaciones que permiten resguardar o proteger un recurso informático.
+
+Las políticas de seguridad tienen ciertas características:
+-> Documento con vigencia permanente, actualizarlo periódicamente.
+	-> Actualización
+		-> Cuando haya cambios significativos.
+			a)Cambio o giro
+			b)Adopción de nueva tecnología
+			c)Fusión de áreas
+			d)Separación de áreas
+			e)Cambios de puestos
+			f)Cambios en actividades
+			g)etc.
+-> Referencia para otros esquemas de seguridad en la organización.
+-> Enfocadas a la problemática particular de cada institución.
+-> Políticas con una estructura bien definida.
+-> Documento oficial por las autoridades y la comunidad.
+-> Claras, exactas, precisas y concisas.
+-> Establecen condiciones aceptables y no aceptables.
+-> Accesibles para toda la comunidad
+-> Aprobadas por la alta dirección y aplicar a todas las personas que laboran.
+
+Los objetivos que persiguen las políticas de seguridad se listan a continuación:
+1.-Definir controles en la organización
+2.-Estandarizar la seguridad humana y tecnológica
+3.-Establecer las relaciones de responsabilidad para el cumplimiento de tareas y las sanciones o premios.
+4.-Aclarar qué se protege y porqué
+5.-Indicar qué se va a permitir y qué se va a denegar
+6.-Poner las bases para resolver conflictos y bienes
+7.-Prevenir la prérdida de la información y bienes
+8.-Tener un uso adecuado y eficiente de los bienes
+
+Ventajas
+-> Se permite regular la adquisición de bienes en la organización
+-> Manejo de la excusa llamada ignoracia
+-> Manejo adecuado durante una auditoría
+-> Permite saber qué hacer en caso de eventualidades
+-> Permite saber qué hacer y qué no 
+-> Permite a las autoridades saber cómo reaccionar
+
+Características para redactar/diseñar políticas de seguridad
+1.-Reflejar los principios fundamentales
+	a)Autorización
+	b)Mínimo privilegio
+	c)Separación de bienes
+	d)Auditoría
+	e)Redundancia
+	f)Reducción del riesgo
+	g)Responsabilidad individual
+
+
+
+==================== CLASE 16 (2026-10-27) ====================
+
+2.-Seleccionar una filosofía
+a)Filosofía prohibitiva o restrictiva
+2.-Seleccionar una filosofía
+	a)Filosofía prohibitiva o restrictiva
+		"Todo está prohibido a expeción de lo que expresamente se permite"
+	b)Filosofía permisiva
+		"Todo está permitido a exepción de lo que expresamente se prohíbe"
+3.-Indicar fecha de entrada en rigor
+4.-Evitar redactar verbos en futuro
+5.-Evitar emplear la palabra NO -> Positiva
+6.-Toda regla debe tener asignado un dueño
+7.-Actualización
+8.-Redacción sin ambiguedades y uso de terminología conocida por toda persona
+9.-Concentrarse en la capacitación
+
+Diseño de políticas
+El diseño de políticas debe recaer en un grupo de personas. El gurpo de personas debe estar conformado por:
+1.-Persona con autoridad
+2.-Representante jurídico
+3.-Editor/Redactor
+4.-Psicólogos
+5.-Administradores de sistemas
+6.-Usuario típico
+
+En las políticas se acostumbra:
+a)Dividir en rubros y agrupar las políticas correspondientes a cada uno
+b)Considerar reglas/políticas con base en la jerarquía de puestos
+
+
+
+==================== CLASE 17 (2026-11-03) ====================
+
+La metodología para la creación de las políticas se basa en 9 pasos:
+
+1.- Planteamiento de objetivos
+
+2.- Preparación
+
+3.- Redacción
+
+4.- Edición
+
+5.- Aprobación -> Por una comisión
+
+6.-Difusión - > Quien recibe el original
+
+7.-Revisión -> 
+
+8.-Aplicación -> Aplicar la reglamentación
+
+9.-Actualización -> 
+
+
+
+El contenido de las políticas de seguridad considera lo siguiente:
+1.-Ámbito de aplicación
+2.-Análisis de riesgo
+3.-Enunciados de políticas
+4.-Sanciones
+5.-Sección de usos éticos de los recursos
+6.-Sección de procedimientos para el manejo de incidentes
+7.-Glosario de términos
+8.-Anexos
+
+Modelos de seguridad
+a)Modelo concreto: nombres puntuales.
+b)Modelo abstracto: sujetos, actividades, permisos, restricciones, etc.
+
+Modelo de control de acceso
+1.-Matriz de acceso: sujetos, derechos/obligaciones, objetos
+-----------------------------
+|LIZ	|NATALIA  |ITZEL	|	
+|PC 	|PIZARRÓN |TABLET	|
+|CELULAS|		  |MESA		|
+-----------------------------
+
+2.-Modelo HRU
+Condiciones
+
+3.-Modelo Take-Grant
+Reglas{[take, grant]}
+
+4.-Modelo Bell-LaPadulla
+-Política multinivel
+
+Modelo de flujo de información
+
+Teoría de la información
+*Entropía: Grado de incertidumbre
+
+EJ. Cuesti_nario
+	E___________
+-------------------------
+--Modelos de integridad--
+-------------------------
+a)Modelo Biba
+	Sujeto -> Activo 
+	Mismo nivel para manipular
+b)Modelo Clark-Wilson
+Integridad y confidencialidad al momento de manejar bienes
+
+----------------------------------------------------------------------------------|
+Plan te contingencia o Plan de contingencias o Protocolos de emergencia o         | Protocolos de eventualidades o Protocolos de recuperación o Recuperación de desastre
+------------------------------------------------------------------------------------
+Un plan de contingencia de seguridad contiene los pasos que se deben seguir, luego de un desastre, para recuperar, aunque sea en parte, la capacidad funcional de la organización
+
+Etapas o fases
+1.-Evaluación
+2.-Planeación
+3.-Ejecución
+4.-Pruebas de viabilidad
+
+Los planes de contingencias manejan 2 tipos de procedimientos
+a) Procedimientos preventivos	
+b) Procedimientos correctivos {planificados, no planificados}
+
+PRÓXIMA CLASE
+VENTAJAS Y DESVETAJAS
+
+
+
+
+==================== CLASE 18 (2026-11-05) ====================
+
+Disaster Recovery Plan (DRP)
+Planes de contingencias
+Cuenta con procedimientos {preventivos, correctivos}
+Considerar 3 subplanes
+
+1.El plan de respaldo
+Contempla las contramedidas preventivas antes de que se materialice una amenaza. Su finalidad es evitar dicha materialización.
+
+2.-El plan de emergencia
+Contempla las contramedidas necesarias durante la materialización de una amenaza, o inmediatamente después. Su finalidad es minimizar los efectos adversos de la amenaza.
+
+3.-El plan de recuperación
+Contempla las medidas necesarias después de materializada y controlada la amenaza. Su finalidad es restaurar el estado de las cosas tal y como se encontraban antes de la materialización de la amenaza.
+
+
+==================== CLASE 19 (2026-11-10) ====================
+
+Apuntes SIB 10/11/26
+
+Tema V.- Análisis de riesgos
+
+Contesta las 3 preguntas de seguridad
+1.-¿Qué quiero proteger?
+2.-¿De qué lo quiero proteger?
+3.-¿Cómo lo quiero proteger?
+
+En un proceso de ánalisis del riesgo debe considerarse la siguiente terminología:
+1.-Activo
+2.-Riesgo
+3.-Aceptación del riesgo
+4.-Análisis del riesgo: uso sistemático de información disponible para identificar las fuentes y para estimar qué tan seguido determinados eventos no deseados pueden ocurrir y la magnitud de sus consecuencias.
+
+Tabla 1.1 UN EJEMPLO DE LA CLASIFICACIÓN DEL RIESGO
+Cálculo del riesgo de
+ incidencias por año	Clasificación
+		0 					Ninguna
+		1-3					Baja
+		4-7					Media
+		8-14				Alta
+		15-19				Crítica
+		20-30				Extrema
+
+5.-Manejo del riesgo: proceso de identificación, control y minimización o eliminación de riesgos de seguridad que pueden adfectar sistemas de información, por un costo aceptable.
+
+6.-Evaluación del riesgo: comparación de los resultadosde un análisis del riesgo con los criterios estándares del riesgo u otros criterios de decisión.
+
+7.-Impacto: pérdida como resultado de la actividad de una amenaza.
+
+8.-Pérdida esperada: el impacto antícipado y negativo a los activos debido a una manifestación de la amenaza.
+
+9.-Vulnerabilidad
+
+10.-Amenaza
+
+11.-Riesgo residual: el nivel de riesgo que queda después de la consideración de todas las medidas necesarias, los niveles de vulnerabilidad y las amenazas relacionadas.
+
+12.-Control.
+
+Se requiere apoyo de la alta dirección quien debe informarle a todo el personal las actividades que se van a realizar, quiénes interactuarán con el personal, la disposición y disponibilidad que debe existir para que el análisis de riesgos sea exitoso.
+
+Un análisis de riesgos requiere de tiempo para que la información recabada sea veraz y lo más apegado posible a la realidad, de otra manera, esta información no permitirá un buen análisis y por ende la contestación a las preguntas de seguridad serían parciales o erróneas.
+
+Es importante tomar en cuenta que quien realiza el análisis de riesgos debe recabar la información adecuadamente, se pueden emplear las técnicas para ello
+a)Entrevistas		b)Cuestionarios		c)Checklist
+Sin embargo, siempre debe quedar evidencia de ello.
+
+AMENAZA AMENAZA AMENAZA
+	|		|		|
+	  VULNERABILIDAD
+	  -----------------CONTROLES
+	  		|
+	  	  ACTIVO
+	  	  	|
+	  	  IMPACTO->{DESTRUCCIÓN, DENEGACIÓN DE SERVICIOS,
+	  	  				REVELACIÓN, MODIFICACIÓN}
+
+Figura 1: Relaciones entre los elementos de un análisis de riesgo
+
+-------------------
+
+Tipos de análisis de riesgo
+Existen dos tipos esenciales del análisis del riesgo.
+
+1.-Análisis cuantitativo del riesgo
+Expectativa de Pérdida Anual (ALE) o Costo Anual Estimado (EAC), el cual es calculado para un cierto acontecimiento simplemente multiplicando la frecuencia de la ocurrencia de la amenaza por el valor del activo o clasificación del daño.
+*Estadísticas	*Proyecciones	*Aplicación de fórmulas matemáticas
+*Cálculos matemáticos	*Porcentajes	*Proyecciones	*Costo	*$$$
+
+2.-Análisis cualitativo del riesgo
+Cualidades: colores, figuras, palabras, etc.
+
+Ambos tipos del análisis del riesgo hacen uso de los siguientes elementos interrelacionados:
+a)Amenazas		b)Vulnerabilidades		c)Controles
+Disuasivos, preventivos, correctivos y detectores
+
+Continuidad de actividades		|	Color 	 |
+No hay evento 					|	Verde 	 |	Nada
+Eventualidades en 1 o 2 áreas	|	Amarillo |	Medio
+Eventualidades en mas de 3 		|	Rojo	 |	Mucho
+
+
+Análisis de riesgos
+Pasos del análisis del riesgo
+
+Cualquier análisis del riesgo de seguridad debe indicar:
+	-El actual nivel de riesgo
+	-Las consecuencias probables
+	-Qué hacer con el riesgo residual si es muy alto.
+
+El proceso de análisis del riesgo consiste en ocho pasos interrelacionados:
+
+¿Qué se quiere proteger?
+	1.-Identificar y evaluar los activos
+¿De qué se quiere proteger?
+	2.-Identificar las amenazas correspondientes
+	3.-Identificar/describir vulnerabilidades
+	4.-Determinar el impacto de la ocurrencia de una amenaza
+¿Cómo se va a proteger?
+5.-Controles en el lugar
+6.-Determinar los riesgos residuales (conclusiones)
+7.-Identificar los controles adicionales (recomendaciones)
+
+8.-Realizar el informe de análisis de riesgos
+
+¿Cada cuánto hacer un análisis de riesgos?
+Cada que haya cambios significativos
+
+Algunos departamentos -> Matriz FODAx
+
+
+==================== CLASE 20 (2026-11-12) ====================
+
+En cualquier análisis del riesgo deben tomarse en cuenta tres costos o valores fundamentales;
+
+1.-Costo del sistema informático o recursos (Cr)
+2.-Costo de los medios necesarios para atacat (Ca)
+3.-Costo de las medidas de seguridad necesarias (Cs)
+
+Para que la política de seguridad del sistema sea lógica, debe cumplirse la siguiente relación:
+
+Ca>Cr>Cs
+
+Gestión de Riesgos
+Enfoque estructurado para manejar las amenazas y vulnerabilidades relacionadas con los bienes a través de una serie de actividades que incluyen la identificación, y el análisis y la evaluación de riesgo, para luego establecer las estrategias de su tratamiento utilizando recursos de la organización.
+
+Proceso Crítico
+Se trata de aquellas actividades que una organización no puede dejar de llevar a cabo bajo ningún escenario de emergencia mayor. Es de suma importancia determinar el impacto al momento de que se presente alguna eventualidad en los procesos críticos.
+
+
+Escenarios de riesgo(s)
+-Descripción, análisis del entorno, describiendo detalladamente lo que puede suceder.
+-Identificar amenazas y vulnerabilidades. Decidir cambios, herramientas, etc. para sobrellevar o salir de la eventualidad.
+
+Técnicas rápidas que se emplean para evaluar los riesgos de un proyecto o un proceso
+1.-What if (¿Qué pasaría si...?)
+	Se forumlan preguntas que ayuden a visibilizar posibles problemas.
+2.-Análisis preliminar de riesgos (APR)
+	-Se utiliza para identificar posibles riesgos cuando el proyecto apenas está comenzando.
+	-Asentarlos en algún documento para que existan precedentes.
+3.-Cinco porqués
+	Se indica el problema y se plantean 5 preguntas relacionadas con él y se buscan las respuestas.
+4.-FMEA (Failure Mode and Effective Analysis - Análisis de Modo de Fallas y Efectos)
+	Consiste en identificar, clasificar y eliminar las fallas de los proyectos o de los procesos antes de que estas ocurran. La puntuación de los riesgog se determina teniendo en cuenta tres criterios: Frecuencia, gravedad y detección.
+5.-Lista de chequeo (checklist)(Listas de verificación)
+	Verifica que las medidas preventivas de los procesos de análisis y riesgo están siendo adoptadas. Se crea una lista con todos los riesgos que se han identificado y sus recomendaciones de prevención correspondientes. Frente a cada ítem se debe llenar una casilla con las tareas que ya fueron hechas y las que no.
+
+-------------------
+-Matriz De Riesgos-
+-------------------
+Los riesgos altos deben ir en rojo, los moderados en amarillo (ámbar) y los bajos en verde, también se pueden usar colores estrechamente ligados a ellos.
+
+El nivel de riesgo está dado por la fórmula:
+	
+	Probabilidad X Impactos = Nivel de Riesgo
+
+IMPACTO: ¿Que tan severos serían los resultados si ocurrieran los riesgos?
+PROBABILIDAD: ¿Cuál es la probabilidad de que ocurra el riesgo?
+
+											IMPACTO
+PROBABILIDAD	|---------------------------------------------------------------------------------------|
+				|				 | 1)Insignificante  2)Menor  3)Moderado  4)Importante   5)Catastrófico |
+				|5)Muy Probable  |        5			    10		  15		    20			    25      |
+				|4)Probable      |        4              8        12            16              20      |
+				|3)Posible       |        3              6         9            12              15      |
+				|2)No es posible |		  2              4         6             8              10      |
+				|1)Improbable    |        1              2         3             4               5      |
+				-------------------------------------------------------------------------------------------
+
+Rangos:
+Bajo (1-5): es probable que los eventos de bajo riesgo no sucedan y, si suceden, no tendrán consecuencias negativas.
+Medio (6-12): son una molestia y pueden causar contratiempos.
+Alto (15-25): tiene consecuencias graves.
+
+-----------
+-EJERCICIO-
+-----------
+Aplicar los conceptos de análisis de riesgo para evaluar y proponer estrategias de mitigación en el salón de clases
+
+1) Realizar el análisis de riesgos contemplando las fases generales
+	a) Definir 2 procesos críticos dentro del salón de clases
+	b) Identificar al menos 5 activos
+	c) Identificar al menos 2 amenazas y 2 vulnerabilidades de cada activo
+	d) Identificar al menos 2 escenarios de riesgo
+
+Realizar la evaluación y tratamiento del riesgo de solo 1 escenario de riesgo, indique de las 5 técnicas vistas cuál empleó y desarróllela, incluya su matriz de riesgo.
+
+
+==================== CLASE 21 (2026-11-17) ====================
+
+VI. Auditoría y Ética informática
+
+Auditoría informática
+
+La auditoría es un proceso de recoger, agrupar y evaluar evidencias para determinar si un sistema de información salvaguarda el activo empresarial, mantiene la integridad de lso datos, lleva a cabo eficazmente los fines de la organización y utiliza eficientemente los recursos.
+
+Los objetivos de la auditoría informática son:
+-El control de la función informática.
+-El análisis de la eficiencia de los Sistemas Informáticos.
+-La verificación del cumplimiento de la Normativa en este ámbito.
+-La revisión de la eficaz gestión de los recursos informáticos. 
+
+
+La auditoría informática cuenta con las siguientes carcaterísticas:
+	a) Eficiencia: utilizar recursos de forma adecuada.
+	b) Eficacia: alcanzar o lograr los objetivos propuestos.
+	c) Rentabilidad: generar suficiente unidad o beneficio. (ROI)
+	d) Seguridad: preservar la CIA.
+	-Cumplir estandarizaciones consideradas
+	-Entender por qué se siguen
+	-Estar al tanto de cuales son dichos estándares
+
+En general se siguen los siguientes pasos para llevar a cabo una auditoría:
+	1.-Planeación. Elaboración de los programas de trabajo.
+	2.-Trabajo de preliminares. Serie de entrevistar con el cliente.
+	3.-Diagnóstico administrativo. Panorámica de la empresa.
+	4.-Investigación previa. Problemática que fue expuesta por el cliente.
+
+	5.-Elaboración del programa de la AI. Planeación y tiempos.
+		Plan de auditoría
+			Auditores, objetivos, días, horarios
+	6.-Obtención de la Información. Información sobre el caso estudiado.
+	7.-Análisis, clasificación y evaluación de la información.
+	8.-Informe, elaboración y presentación del informe final.
+
+-------------------
+-ÉTICA INFORMÁTICA-
+-------------------
+
+Definiciones
+
+Ética: Teoría o ciencia del comportamiento moral de los hombres en sociedad, es decir, es la ciencia de una forma específica de conducta humana
+
+Moral: Procede del latín mos o mores, costumbre o costumbres, en el sentido de conjunto de normas o reglas 
+adquiridad por hábito.
+
+Gracias a las problemáticas generadas por la tecnología surge la ética informática.
+	a)Equipos de computo	No había Redes
+	b)Equipos de cómputo	Si hay Redes	No hay aplicaciones
+	c)Equipos de cómputo 	Si hay redes 	Si hay aplicaciones		No es Viral
+	d))Equipos de cómputo 	Si hay redes 	Si hay aplicaciones		Si es Viral
+
+Ética Informática:
+	+ Disciplina que analiza problemas éticos que son creados por la tecnología y por las personas que utilizan los avances de las tecnologías de la información
+	+ Es el análisis de la naturaleza y el impacto social de la tecnología informática y correspondiente formulación y justificación de políticas para un solo ético de dicha tecnología.
+
+
+Contenido de la ética informática:
+	+ Ética profesional general
+	+ Utilización de la información
+	+ Software como un bien o propiedad
+	+ Bienes informáticos como instrumento de actos potencialmente dañinos
+	+ Medios y amenazas de la informática
+	+ Dimensiones sociales de la información
+
+
+Código deontológico: Las asociaciones de profesionales de Informática y algunas empresas relacionadas con la informática han desarrollado códigos de la conducta profesional.
+
+Hoax.
+- Generación en ciertas organizaciones
+- Generación en ciertos países
+
+Funciones del código deontológico
+	+ Existencia de normas éticas para una profesión
+	+ Suplemento a la ley y sirven de ayuda a los cuerpos legislativos, administrativos y judiciales
+	+ Concienciación pública
+	+ Función soiológica ya que dan una identidad a los profesionistas como grupo que piensa de una determinada manera.
+	+ Fuente de evaluación pública de una profesión.
+	+ Permiten armonizar legislaciones o criterios divergentes existentes (o ausentes, en su caso) en los países individuales.
+
+Principios de la ética informática
+	+ El secreto profesional y la confidencialidad.
+	+ La responsabilidad profesional.
+	+ La lealtad hacia la empresa y al público usuario.
+	+ La dignidad, la honestidad y la honradez.
+	+ La preferencia del servicio al bien común y al bien público.
+	+ La preparación académica y continua.
+	+ La solidaridad profesional.
+	+ La integridad profesional.
+	+ El apoyar y practicar el derecho a proveer y recibir información.
+	+ EL transmitir datos con exactitud.
+	+ El evitar invasiones a la intimidad.
+	+ EL utilizar solamente justos u honestos medios en el ejercicio de la actividad profesional
+	+ El saber mostrar us competencia
+	+ El respeto y protección de la propiedad intelectual y los derechos de autor.
+
+Los mandamientos de la ética informática
+	http://cpsr.org/issues/ethics/cei/
+	+ Creación de decálogos
